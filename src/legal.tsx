@@ -402,6 +402,7 @@ export function LegalPage({ documentKey }: { documentKey: LegalDocumentKey }) {
           <a href="/privacy">Informativa privacy</a>
           <a href="/termini">Termini e condizioni</a>
           <a href="/note-legali">Note legali</a>
+          <a href="/cookie">Cookie</a>
         </nav>
       </article>
     </main>

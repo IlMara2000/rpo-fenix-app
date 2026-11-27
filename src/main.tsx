@@ -35,6 +35,9 @@ import {
 import { portalExport } from "./crm/portalExport";
 import { PortalMatrixPanel } from "./crm/PortalMatrixPanel";
 import { pageForPath } from "./crm/routes";
+import { ConsentProvider } from "./consent/ConsentProvider";
+import { CookiePage } from "./consent/CookiePage";
+import { CookieSettingsLink } from "./consent/CookieSettingsLink";
 import { LEGAL_ENTITY, LegalPage, legalDocumentFor } from "./legal";
 import { privateStorage, setStorageOwner, clearPrivateStorage } from "./lib/privateStorage";
 import { isCaptchaEnabled, mountCaptcha, readCaptchaToken, resetCaptcha } from "./lib/captcha";
@@ -1540,6 +1543,9 @@ function AppRouter() {
   const legalDocument = legalDocumentFor(path);
   if (legalDocument) return <LegalPage documentKey={legalDocument} />;
 
+  // Pagina cookie: pubblica, quindi resta fuori da AuthBoundary.
+  if (/^\/cookie\/?$/i.test(path)) return <CookiePage />;
+
   // Link di recupero password: la sessione nasce dal gettone nell'URL, quindi la
   // schermata resta fuori da AuthBoundary e non richiede un accesso già attivo.
   if (/^\/imposta-password\/?$/i.test(path)) return <ResetPasswordScreen navigate={navigate} />;
@@ -1909,6 +1915,8 @@ function Footer() {
         <a href="/privacy">Privacy Policy</a>
         <span aria-hidden="true"> · </span>
         <a href="/note-legali">Note legali</a>
+        <span aria-hidden="true"> · </span>
+        <CookieSettingsLink />
       </span>
     </footer>
   );
@@ -2487,6 +2495,8 @@ function LoginScreen({
               <a href="/termini">Termini e condizioni</a>
               <span aria-hidden="true"> · </span>
               <a href="/note-legali">Note legali</a>
+              <span aria-hidden="true"> · </span>
+              <CookieSettingsLink />
             </p>
           </form>
         )}
@@ -6982,6 +6992,8 @@ window.__fenixSuiteRoot = root;
 
 root.render(
   <StrictMode>
-    <AppRouter />
+    <ConsentProvider>
+      <AppRouter />
+    </ConsentProvider>
   </StrictMode>,
 );
