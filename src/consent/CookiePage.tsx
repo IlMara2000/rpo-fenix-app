@@ -69,6 +69,12 @@ const storageInventory: readonly StorageRow[] = [
     duration: "fino alla cancellazione",
   },
   {
+    name: "fenix-suite-crm-data-v2",
+    category: "necessari",
+    purpose: "Copia dei dati CRM in formato precedente, scritta durante la migrazione locale dei dati vecchi.",
+    duration: "fino alla cancellazione",
+  },
+  {
     name: "fenix-private:<utente>:fenix-suite-accounts-v1",
     category: "necessari",
     purpose: "Anagrafica degli account dell'agenzia, con ruoli e stato.",
