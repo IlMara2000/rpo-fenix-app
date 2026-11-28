@@ -222,15 +222,17 @@ Stato al 28 novembre 2026: tutte le voci di questa tabella risultano applicate (
 5. ✅ Pubblicare Privacy Policy e Termini, collegarli nel footer e nella checkbox *(fatto: `/privacy` e `/termini` da `src/legal.tsx`)*.
 6. ✅ Correggere o rimuovere il form contatti; correggere i claim della schermata di login *(fatto il 1 novembre 2026, §10)*.
 7. ✅ Aggiungere CSP e `Permissions-Policy` in `vercel.json` *(fatto, §10 e A4)*.
-8. ✅ `.gitignore` → `.env*` + `!.env.example` *(28 novembre 2026: `.env.local` e `.env.production.local` sono sul disco ma ignorati e non tracciati, `git ls-files` non li elenca — `git rm --cached` non serve)*. **Verifica su origin (28 novembre 2026):** `gh api repos/IlMara2000/rpo-fenix-app/commits/565db60` → 422 «No commit found», contenuti → 404, `git ls-remote origin` espone solo `main` e `git log origin/main -- .env.local` è vuoto: il commit non è raggiungibile su GitHub, quindi **la pulizia della storia remota non serve**. Restano la rotazione della chiave (§10, n. 1) e la scelta sulla branch locale `archivio/prototipo-nextjs`, che contiene ancora il commit.
+8. ✅ `.gitignore` → `.env*` + `!.env.example` *(28 novembre 2026: `.env.local` e `.env.production.local` sono sul disco ma ignorati e non tracciati, `git ls-files` non li elenca — `git rm --cached` non serve)*. **Verifica su origin (28 novembre 2026):** `gh api repos/IlMara2000/rpo-fenix-app/commits/565db60` → 422 «No commit found», contenuti → 404, `git ls-remote origin` espone solo `main` e `git log origin/main -- .env.local` è vuoto: il commit non è raggiungibile su GitHub, quindi **la pulizia della storia remota non serve**. Restano la rotazione della chiave (§10, n. 1). Il prototipo è stato archiviato fuori da git e la branch `archivio/prototipo-nextjs` è stata eliminata: la voce non segnala più una scelta aperta.
 
 **2-4 settimane**
-9. Decidere dove vivono i dati (cifratura locale o Supabase come fonte di verità).
+9. ✅ Prototipo Next.js archiviato fuori da git e branch `archivio/prototipo-nextjs` eliminata: la scelta non è più aperta, il commit non è più nel repository locale e la chiave OpenAI esposta resta da ruotare (§10, n. 1).
 10. Retention, export e cancellazione account.
 11. DPA con Supabase/Hugging Face, registro dei trattamenti, informativa ai dipendenti.
 12. Rimuovere il codice legacy degli account locali e i limiti di orario lato client.
 13. `npm audit` sul nuovo stack e aggiornamento dipendenze.
 14. Chiarire marchio e licenza (file LICENSE, denominazione unica).
+
+**Nota:** il codebase A (Next.js) con le sue 23 vulnerabilità è stato archiviato fuori da git il 28 novembre 2026 e non va più considerato nella pianificazione attiva.
 
 ---
 
@@ -256,11 +258,11 @@ Verifiche eseguite il 1 novembre 2026: `npm run typecheck`, `npm test` (6/6), `p
 
 ### Resta da fare (richiede te)
 
-1. **Ruotare `OPENAI_API_KEY`** e verificare i consumi: il valore è nel commit `565db60`, presente solo nella branch locale `archivio/prototipo-nextjs` (verificato il 28 novembre 2026: non raggiungibile su origin, quindi nessuna fuga pubblica nota — la rotazione resta prudente perché il valore è ancora in chiaro su questo disco).
+1. **Ruotare `OPENAI_API_KEY`** e verificare i consumi: il valore era nel commit `565db60`, archiviato fuori da git insieme al prototipo Next.js (branch `archivio/prototipo-nextjs` eliminata il 28 novembre 2026). Verificato il 28 novembre 2026: il commit non è raggiungibile su origin, quindi nessuna fuga pubblica nota — la rotazione resta prudente perché il valore è ancora in chiaro su questo disco.
 2. ✅ **`LEGAL_ENTITY` compilata** il 15 novembre 2026 in `src/legal.tsx` (JDT S.r.l., sede, P.IVA, REA, PEC, telefono): le pagine non mostrano più "Documento in bozza". Resta la validazione legale dei testi.
 3. **Applicare al progetto Supabase hostato** le impostazioni di `config.toml` (signup, conferma, password, sessioni) e verificare che `profiles` non consenta auto-attivazione.
 4. **Nominare i responsabili** (Supabase, Vercel, fornitori AI) e registrare il trattamento.
 5. **Cifrare o spostare su Supabase** i dati in `localStorage` (A3), rimuovere il codice legacy degli account locali (M4) e i limiti di orario lato client (M5).
 6. **Marchio e licenza**: una sola denominazione e un file `LICENSE` prima della distribuzione.
-7. Il codebase A (Next.js) resta invariato: contiene ancora il `.env.local` tracciato e le 23 vulnerabilità. Va archiviato, non riusato.
+7. ✅ Il codebase A (Next.js) è stato archiviato fuori da git il 28 novembre 2026 (tar.gz verificato, `.env.local` escluso) e la branch `archivio/prototipo-nextjs` è stata eliminata: non va riusato.
 
