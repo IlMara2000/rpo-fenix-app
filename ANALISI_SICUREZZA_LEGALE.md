@@ -250,7 +250,9 @@ Branch `fix/sicurezza-legale` (creato da `origin/main`; `main` locale non toccat
 | M6 | `x-real-ip` preferito, ultimo valore di `X-Forwarded-For`, salt configurabile | `api/client-context.js` — *superato il 28 novembre 2026: endpoint eliminato insieme al networkId in localStorage* |
 | §7 | Accenti con apostrofo corretti (`e'`, `piu'`, `gia'`, `cosi'`, `pero'`) anche nei copioni telefonici | `src/main.tsx`, `src/RpoTool.tsx`, `src/TelefonistaTool.tsx` |
 
-Verifiche eseguite: `npm run typecheck`, `npm test` (6/6), `python3 -m unittest` (13/13, inclusi 8 nuovi test sull'autenticazione Python), `npm run build`, `npm audit` → **0 vulnerabilità**. Controllo a runtime: `/privacy`, `/termini`, `/note-legali` e `/login` si renderizzano, nessun errore in console.
+Verifiche eseguite il 1 novembre 2026: `npm run typecheck`, `npm test` (6/6), `python3 -m unittest` (13/13, inclusi 8 nuovi test sull'autenticazione Python), `npm run build`, `npm audit` → **0 vulnerabilità**. Controllo a runtime: `/privacy`, `/termini`, `/note-legali` e `/login` si renderizzano, nessun errore in console.
+
+**Aggiornamento al 28 novembre 2026:** `npm test` → **123 test, 121 pass, 2 saltati, 0 falliti**; `npm run typecheck` → exit 0. Il «6/6» sopra resta il conteggio del 1 novembre, quando la suite era molto più piccola. `python3 -m unittest`, `npm run build` e `npm audit` non sono stati rieseguiti in questo aggiornamento.
 
 ### Resta da fare (richiede te)
 
