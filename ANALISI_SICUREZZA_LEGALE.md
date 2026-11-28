@@ -222,7 +222,7 @@ Stato al 28 novembre 2026: tutte le voci di questa tabella risultano applicate (
 5. ✅ Pubblicare Privacy Policy e Termini, collegarli nel footer e nella checkbox *(fatto: `/privacy` e `/termini` da `src/legal.tsx`)*.
 6. ✅ Correggere o rimuovere il form contatti; correggere i claim della schermata di login *(fatto il 1 novembre 2026, §10)*.
 7. ✅ Aggiungere CSP e `Permissions-Policy` in `vercel.json` *(fatto, §10 e A4)*.
-8. `.gitignore` → `.env*`, `git rm --cached .env.local`.
+8. ✅ `.gitignore` → `.env*` + `!.env.example` *(28 novembre 2026: `.env.local` e `.env.production.local` sono sul disco ma ignorati e non tracciati, `git ls-files` non li elenca — `git rm --cached` non serve)*. Resta valida la rotazione della chiave (§10, n. 1): il file è ancora nel commit `565db60`, raggiungibile in locale.
 
 **2-4 settimane**
 9. Decidere dove vivono i dati (cifratura locale o Supabase come fonte di verità).
