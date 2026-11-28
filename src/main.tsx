@@ -261,10 +261,6 @@ const deviceStorageKey = "fenix-suite-device-id";
 const migrationBackupKey = "fenix-suite-crm-pre-migration-v1";
 /** Copia integrale scritta prima di un import da Area159. */
 const importBackupKey = "fenix-suite-crm-pre-import-v1";
-const legacyCrmStorageKeys = [
-  "fenix-suite-crm-data",
-  "fenix-suite-crm-data-v1",
-];
 
 const roleOptions: UserRole[] = [
   "TITOLARE",
@@ -1394,51 +1390,6 @@ function getOrCreateDeviceId() {
       : `device-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   localStorage.setItem(deviceStorageKey, generated);
   return generated;
-}
-
-function removeLegacyUpdateBlocks() {
-  const removableKeys: string[] = [];
-  for (let index = 0; index < localStorage.length; index += 1) {
-    const key = localStorage.key(index);
-    if (
-      key &&
-      key !== migrationStorageKey &&
-      /^fenix-suite/i.test(key) &&
-      /(new-version|new_version|update-required|upgrade-required|migration-required|version-block)/i.test(key)
-    ) {
-      removableKeys.push(key);
-    }
-  }
-  removableKeys.forEach((key) => localStorage.removeItem(key));
-}
-
-function runNonBlockingLocalMigration() {
-  removeLegacyUpdateBlocks();
-
-  const currentData = localStorage.getItem(crmStorageKey);
-  if (!currentData || !safeJsonParse(currentData)) {
-    const legacyData = legacyCrmStorageKeys
-      .map((key) => localStorage.getItem(key))
-      .find((value) => value && safeJsonParse(value));
-    if (legacyData) {
-      localStorage.setItem(crmStorageKey, legacyData);
-    }
-  }
-
-  const savedSession = localStorage.getItem(sessionStorageKey);
-  const parsedSession = savedSession ? safeJsonParse(savedSession) as Partial<SessionUser> | null : null;
-  const accountForMigration = String(parsedSession?.email || accountEmail).toLowerCase();
-  const previousRecord = safeJsonParse(localStorage.getItem(migrationStorageKey) || "") as Partial<MigrationRecord> | null;
-  const migrationRecord: MigrationRecord = {
-    schemaVersion: crmSchemaVersion,
-    deviceId: getOrCreateDeviceId(),
-    networkId: String(previousRecord?.networkId || "pending"),
-    accountEmail: accountForMigration,
-    migratedAt: new Date().toISOString(),
-  };
-  localStorage.setItem(migrationStorageKey, JSON.stringify(migrationRecord));
-
-  saveAccounts(loadAccounts());
 }
 
 async function updateMigrationClientContext(accountForMigration: string) {
