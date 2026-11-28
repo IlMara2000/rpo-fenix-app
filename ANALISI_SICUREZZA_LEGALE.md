@@ -36,7 +36,7 @@ I problemi sono altrove e sono di tre tipi:
 
 1. **Un segreto reale finito in Git** (codebase A) — critico, da ruotare oggi.
 2. **Un vecchio stack senza alcuna autenticazione** che spende crediti OpenAI di tasca del proprietario e espone un tunnel verso Stable Diffusion WebUI — critico se ancora raggiungibile.
-3. **Zero presidi legali**: nessuna privacy policy pubblicata, consenso raccolto su un'informativa inesistente, footer con "Termini e condizioni | Privacy Policy" non cliccabili, un form contatti che finge di inviare i messaggi. Questa è la parte più scoperta di tutta la piattaforma.
+3. **Presidi legali presenti ma non validati**: privacy policy, termini e note legali sono pubblicati e linkati, la checkbox del form contatti rimanda all'informativa e il form prepara un messaggio reale. Restano le voci sostanziali — registro dei trattamenti, nomine a responsabile, retention, cifratura dei dati locali — e la validazione legale dei testi.
 
 ---
 
@@ -110,17 +110,21 @@ Il CRM salva nomi, telefoni, codici fiscali, note e dati catastali in `localStor
 
 **Azioni (in ordine di costo):** cifratura a riposo con WebCrypto e chiave derivata da passphrase; oppure spostare la fonte di verità su Supabase (già presente con RLS) e tenere il browser come cache effimera.
 
-### A4 — Nessuna Content Security Policy
+### A4 — Nessuna Content Security Policy — ✅ risolto il 28 novembre 2026
 
-`vercel.json` imposta `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`. Mancano **CSP** e `Permissions-Policy`. Con i token di sessione in `localStorage`, un XSS diventerebbe furto di sessione: non ho trovato `dangerouslySetInnerHTML` né `innerHTML` (bene), ma la CSP è la difesa in profondità che oggi non c'è.
+`vercel.json` imposta `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`. Mancavano **CSP** e `Permissions-Policy`. Con i token di sessione in `localStorage`, un XSS diventerebbe furto di sessione: non ho trovato `dangerouslySetInnerHTML` né `innerHTML` (bene), ma la CSP è la difesa in profondità che allora non c'era.
 
-### A5 — Privacy policy e termini: non esistono
+**Risoluzione:** `vercel.json` ora invia `Content-Security-Policy` (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, allowlist per Supabase, tile delle mappe, captcha), `Permissions-Policy` (camera, microfono, geolocalizzazione, pagamenti e USB negati) e `Strict-Transport-Security`. Fonte: il file di configurazione; **non** ho riverificato gli header con una richiesta HTTP al deploy.
 
-- `src/main.tsx:1903` — `<span>Termini e condizioni | Privacy Policy</span>`: è **testo semplice, non un link**. Non esiste alcuna pagina.
-- `src/main.tsx:1885` — "Ho letto e accetto la privacy policy": si raccoglie un consenso riferito a un documento **che non viene mostrato né linkato**.
-- `src/main.tsx:2005` — "Accesso riservato", ma non c'è alcuna informativa sul trattamento dei dati degli utenti interni.
+### A5 — Privacy policy e termini: non esistono — ✅ risolto il 28 novembre 2026
 
-Conseguenze: consenso invalido (art. 4(11) e art. 7 GDPR), informativa assente (art. 13/14), e per il D.Lgs. 70/2003 art. 7 mancano le informazioni obbligatorie sul prestatore del servizio (denominazione, sede, P.IVA, contatti).
+- `Footer` (`src/main.tsx`) — mostrava `<span>Termini e condizioni | Privacy Policy</span>`: **testo semplice, non un link**. Non esisteva alcuna pagina.
+- `ContactSection` (`src/main.tsx`) — la checkbox raccoglieva "Ho letto e accetto la privacy policy" riferita a un documento **che non veniva mostrato né linkato**.
+- `LoginScreen` (`src/main.tsx`) — "Accesso riservato", ma nessuna informativa sul trattamento dei dati degli utenti interni.
+
+Conseguenze: consenso invalido (art. 4(11) e art. 7 GDPR), informativa assente (art. 13/14), e per il D.Lgs. 70/2003 art. 7 mancavano le informazioni obbligatorie sul prestatore del servizio (denominazione, sede, P.IVA, contatti).
+
+**Risoluzione:** `src/legal.tsx` serve `/privacy`, `/termini` e `/note-legali`; `LEGAL_ENTITY` è compilata (JDT S.r.l., sede a Milano, P.IVA, REA, PEC), quindi le pagine non mostrano più "Documento in bozza". `Footer` linka le tre pagine e le impostazioni cookie, e la checkbox di `ContactSection` rimanda a `/privacy`. Resta da far validare i testi da un legale: pubblicare non equivale a essere conformi.
 
 ---
 
@@ -128,11 +132,11 @@ Conseguenze: consenso invalido (art. 4(11) e art. 7 GDPR), informativa assente (
 
 | # | Problema | Dove | Perché conta |
 |---|---|---|---|
-| M1 | **Il form contatti finge l'invio**: `onSubmit` aggiunge solo una classe CSS e mostra "Messaggio registrato."; nessun dato viene inviato | `src/main.tsx:1861-1891` | Raccoglie nome/email e un consenso senza finalità né informativa; il messaggio all'utente è falso. Rischio di pratica ingannevole (Codice del Consumo artt. 20-23) e di recensione negativa |
-| M2 | **Claim di sicurezza non veri**: "Sessione locale protetta" e "Dati salvati nel browser" | `src/main.tsx:2014`, `:2018` | L'autenticazione è Supabase cloud e i dati stanno in localStorage **non cifrato**: l'affermazione è fuorviante proprio sul punto più delicato |
+| M1 | **Il form contatti finge l'invio**: `onSubmit` aggiunge solo una classe CSS e mostra "Messaggio registrato."; nessun dato viene inviato | form contatti, `ContactSection.prepareRequest` (`src/main.tsx`) — *corretto il 1 novembre 2026, §10* | Raccoglie nome/email e un consenso senza finalità né informativa; il messaggio all'utente è falso. Rischio di pratica ingannevole (Codice del Consumo artt. 20-23) e di recensione negativa |
+| M2 | **Claim di sicurezza non veri**: "Sessione locale protetta" e "Dati salvati nel browser" | `LoginScreen` (`src/main.tsx`) — *claim corretti il 1 novembre 2026, §10* | L'autenticazione è Supabase cloud e i dati stanno in localStorage **non cifrato**: l'affermazione è fuorviante proprio sul punto più delicato |
 | M3 | **Terze parti e trasferimenti extra-UE non dichiarati**: immagini planimetrie, prompt e **nome del file** inviati a Hugging Face; auth/DB su Supabase | `api/planimetrie-3d.js` | Servono DPA (art. 28), informativa (art. 13) e base per il trasferimento (art. 44 ss.). Il nome del file può contenere dati del cliente |
-| M4 | **Codice legacy di gestione account**: hash SHA-256 senza salt in localStorage, "password provvisoria" generata e mostrata a schermo | `src/main.tsx:~5690-5920` | Tecnicamente morto (il login usa solo Supabase), ma è una mina: se qualcuno lo riattiva, l'autenticazione è insicura. SHA-256 non è una KDF per password |
-| M5 | **Limiti di orario account applicati solo lato client** (`accessStartHour`/`accessEndHour`) | `src/main.tsx:1145-1186` | Non sono un controllo di sicurezza: bypassabili. Se servono davvero, vanno imposti server-side |
+| M4 | **Codice legacy di gestione account**: hash SHA-256 senza salt in localStorage, "password provvisoria" generata e mostrata a schermo | `AccountsView.createAccount` e `AccountsView.resetPassword` (`src/main.tsx`) | Tecnicamente morto (il login usa solo Supabase), ma è una mina: se qualcuno lo riattiva, l'autenticazione è insicura. SHA-256 non è una KDF per password |
+| M5 | **Limiti di orario account applicati solo lato client** (`accessStartHour`/`accessEndHour`) | `getAccountAccessSchedule`, `normalizeAccessHour`, `AccountsView.changeAccessHour` (`src/main.tsx`) | Non sono un controllo di sicurezza: bypassabili. Se servono davvero, vanno imposti server-side |
 | M6 | **`/api/client-context`**: hash dell'IP con salt statico `fenix-network:`, primi 24 hex, usa il **primo** valore di `X-Forwarded-For` | `api/client-context.js` | Non è anonimizzazione (IPv4 si forza per dizionario in minuti); il primo XFF è controllabile dal client. Il "networkId" viene poi salvato in localStorage: dato non necessario (art. 5(1)(c)). **✅ Risolto il 28 novembre 2026**: l'endpoint è stato eliminato e il networkId non viene più salvato in localStorage (con lui sono spariti `fenix-suite-device-id` e `fenix-suite-migration-v3`, che nessuno leggeva) |
 | M7 | **Amplificazione costi AI**: la quota è 1 per richiesta, ma una singola richiesta può generare fino a ~7 chiamate a modelli diversi (testo, vision, poi 2 modelli text-to-image, poi image-text-to-image, poi replicate) | `api/planimetrie-3d.js`, `generateRenderImage` | Con 10 richieste/giorno per utente il costo per utente non è quello atteso. Aggiungere contatore per chiamata provider e un budget complessivo |
 | M8 | **Codebase A**: 23 vulnerabilità note, Next 14.1.0, config duplicate | vedi C2 | Se resta pubblico/deployato, è una superficie d'attacco inutile |
@@ -154,9 +158,9 @@ Conseguenze: consenso invalido (art. 4(11) e art. 7 GDPR), informativa assente (
 
 | Voce | Stato | Nota |
 |---|---|---|
-| Informativa privacy (art. 13/14) | ❌ assente | Richiesta in home, login, form contatti e nei confronti dei clienti delle agenzie |
-| Termini d'uso / EULA | ❌ assente | Il footer li nomina ma non esistono |
-| Info precontrattuali prestatore (D.Lgs. 70/2003 art. 7) | ❌ assente | Denominazione, sede, P.IVA, PEC |
+| Informativa privacy (art. 13/14) | ✅ pubblicata (28 nov 2026) | `/privacy` da `src/legal.tsx`, linkata da footer, form contatti e login. Da far validare legalmente |
+| Termini d'uso / EULA | ✅ pubblicati (28 nov 2026) | `/termini`, linkata dal footer |
+| Info precontrattuali prestatore (D.Lgs. 70/2003 art. 7) | ✅ pubblicate (28 nov 2026) | `/note-legali`, `LEGAL_ENTITY`: JDT S.r.l., sede, P.IVA 12598180961, REA MI-2671883, PEC |
 | Registro dei trattamenti (art. 30) | ❌ assente | CRM immobiliare + telemarketing = trattamento strutturato |
 | Nomine a responsabile (art. 28) | ❌ non documentate | Supabase, Hugging Face, Vercel |
 | Trasferimenti extra-UE (art. 44 ss.) | ❌ non dichiarati | Verificare la regione Supabase; HF/Vercel possono essere extra-UE |
@@ -165,7 +169,7 @@ Conseguenze: consenso invalido (art. 4(11) e art. 7 GDPR), informativa assente (
 | Dipendenti e controlli a distanza (Statuto dei Lavoratori art. 4) | ⚠️ da valutare | PWS, agenda, log chiamate con durata e note: se usati per valutare il personale serve accordo/provvedimento e informativa ai lavoratori |
 | Telemarketing / RPO | ⚠️ impianto ok, procedura da formalizzare | Il CRM ha i campi giusti (`privacyLegalBasis`, data consenso, versione informativa, revoca): vanno resi obbligatori e conservati come prova |
 | AI Act (Reg. UE 2024/1689) — trasparenza art. 50 | ⚠️ ok in UI | La planimetria arredata è contenuto generato: non deve essere presentata come foto reale dell'immobile in una scheda commerciale |
-| Cookie / storage policy | ⚠️ | Nessun tracker o analytics trovato: **non serve** un banner di consenso; serve però dichiarare lo storage tecnico (token di sessione) |
+| Cookie / storage policy | ✅ dichiarata (28 nov 2026) | `/cookie` con inventario reale: **nessun cookie**, 13 chiavi `localStorage` necessarie; banner di consenso presente. `tests/storage-inventory.test.js` tiene allineati codice e pagina |
 | Titolarità del marchio | ❌ da chiarire | Tre identità diverse: "FENIX GROUP", "REALINDI DEN SYSTEMS", repo `IlMara2000`. Verificare "FENIX GROUP" su UIBM/EUIPO |
 | Simbolo ® | ✅ risolto | Nel vecchio codice c'era "REALINDI®DEN"; nel nuovo è stato tolto. Corretto: usare ® per un marchio non registrato è illecito |
 | Licenze di terze parti | ✅ / ⚠️ | Font Google (OFL) e three.js (MIT) ok. Il vecchio tree includeva come submodule AUTOMATIC1111 stable-diffusion-webui (**AGPL-3.0**): se distribuito con un prodotto closed source sarebbe un problema. Oggi non è nel `main` |
@@ -177,17 +181,19 @@ Conseguenze: consenso invalido (art. 4(11) e art. 7 GDPR), informativa assente (
 
 | Testo attuale | Dove | Problema | Correzione |
 |---|---|---|---|
-| "Termini e condizioni \| Privacy Policy" | `src/main.tsx:1903` | Non è un link, non esiste la pagina | Pubblicare le due pagine e renderle link reali |
-| "Ho letto e accetto la privacy policy." | `:1885` | Consenso a un documento inesistente | Link all'informativa + testo "Ho letto l'informativa privacy" |
-| "Messaggio registrato." | `:1891` | Falso: nessun messaggio viene inviato | Collegare a un endpoint/email oppure rimuovere il form |
-| "Risposta rapida garantita" | `:1847` | Promessa non supportata da nulla | "Ti risponderemo entro 2 giorni lavorativi" (e mantenerlo) |
-| "Sessione locale protetta" | `:2014` | Falso: sessione cloud Supabase | "Accesso protetto con Supabase" |
-| "Dati salvati nel browser" | `:2018` | Vero ma da chiarire: non cifrati | "Dati operativi salvati sul dispositivo (non cifrati)" |
-| "La password non e' salvata in chiaro" | `:2052` | Refuso visibile (`e'` invece di `è`) | "La password non è salvata in chiaro" |
-| "preferisce che la richiami piu' avanti" | `TelefonistaTool.tsx:102` | Refuso in un copione letto ad alta voce al telefono | "più avanti" |
+| "Termini e condizioni \| Privacy Policy" | `Footer` (`src/main.tsx`) | Non è un link, non esiste la pagina | Pubblicare le due pagine e renderle link reali |
+| "Ho letto e accetto la privacy policy." | `ContactSection` (`src/main.tsx`) | Consenso a un documento inesistente | Link all'informativa + testo "Ho letto l'informativa privacy" |
+| "Messaggio registrato." | `ContactSection.prepareRequest` (`src/main.tsx`) | Falso: nessun messaggio viene inviato | Collegare a un endpoint/email oppure rimuovere il form |
+| "Risposta rapida garantita" | `ContactSection` (`src/main.tsx`) | Promessa non supportata da nulla | "Ti risponderemo entro 2 giorni lavorativi" (e mantenerlo) |
+| "Sessione locale protetta" | `LoginScreen` (`src/main.tsx`) | Falso: sessione cloud Supabase | "Accesso protetto con Supabase" |
+| "Dati salvati nel browser" | `LoginScreen` (`src/main.tsx`) | Vero ma da chiarire: non cifrati | "Dati operativi salvati sul dispositivo (non cifrati)" |
+| "La password non e' salvata in chiaro" | `LoginScreen` (`src/main.tsx`) | Refuso visibile (`e'` invece di `è`) | "La password non è salvata in chiaro" |
+| "preferisce che la richiami piu' avanti" | `objections` (`src/TelefonistaTool.tsx`) — *corretto il 1 novembre 2026* | Refuso in un copione letto ad alta voce al telefono | "più avanti" |
 | Testi a 8-10 px con opacità 10-20% (es. "In attesa di elaborazione", "Monitor di Sistema") | varie | Contrasto e dimensione sotto soglia leggibilità (WCAG 1.4.3/1.4.4) | Alzare a ≥12 px e opacità ≥60% |
 
 Nota: il codebase A usava "REALINDI®DEN SYSTEM" e "REALINDI®DEN SYSTEMS" in modo incoerente tra loro; nel B resta "REALINDI DEN SYSTEMS © 2026" (senza ®). Scegliere **una** denominazione e usarla ovunque.
+
+Stato al 28 novembre 2026: tutte le voci di questa tabella risultano applicate (§10); la verifica visiva non è stata rifatta in questo passaggio. Resta aperto solo il contrasto dei testi a 8-10 px.
 
 ---
 
@@ -214,10 +220,10 @@ Nota: il codebase A usava "REALINDI®DEN SYSTEM" e "REALINDI®DEN SYSTEMS" in mo
 3. Verificare che non esistano deploy attivi del vecchio stack; chiudere il tunnel ngrok.
 
 **Questa settimana**
-4. `requireActiveUser` su `/api/converter` e `/api/scanner`.
-5. Pubblicare Privacy Policy e Termini, collegarli nel footer e nella checkbox.
-6. Correggere o rimuovere il form contatti; correggere i claim della schermata di login.
-7. Aggiungere CSP e `Permissions-Policy` in `vercel.json`.
+4. ✅ `requireActiveUser` su `/api/converter` e `/api/scanner` *(fatto il 1 novembre 2026, §10)*.
+5. ✅ Pubblicare Privacy Policy e Termini, collegarli nel footer e nella checkbox *(fatto: `/privacy` e `/termini` da `src/legal.tsx`)*.
+6. ✅ Correggere o rimuovere il form contatti; correggere i claim della schermata di login *(fatto il 1 novembre 2026, §10)*.
+7. ✅ Aggiungere CSP e `Permissions-Policy` in `vercel.json` *(fatto, §10 e A4)*.
 8. `.gitignore` → `.env*`, `git rm --cached .env.local`.
 
 **2-4 settimane**
@@ -251,7 +257,7 @@ Verifiche eseguite: `npm run typecheck`, `npm test` (6/6), `python3 -m unittest`
 ### Resta da fare (richiede te)
 
 1. **Ruotare `OPENAI_API_KEY`** e verificare i consumi: il valore è nella storia di `main`.
-2. **Compilare `LEGAL_ENTITY`** in `src/legal.tsx` (ragione sociale, sede, P.IVA, REA, PEC, telefono). Finché ci sono segnaposto le pagine mostrano "Documento in bozza".
+2. ✅ **`LEGAL_ENTITY` compilata** il 15 novembre 2026 in `src/legal.tsx` (JDT S.r.l., sede, P.IVA, REA, PEC, telefono): le pagine non mostrano più "Documento in bozza". Resta la validazione legale dei testi.
 3. **Applicare al progetto Supabase hostato** le impostazioni di `config.toml` (signup, conferma, password, sessioni) e verificare che `profiles` non consenta auto-attivazione.
 4. **Nominare i responsabili** (Supabase, Vercel, fornitori AI) e registrare il trattamento.
 5. **Cifrare o spostare su Supabase** i dati in `localStorage` (A3), rimuovere il codice legacy degli account locali (M4) e i limiti di orario lato client (M5).
