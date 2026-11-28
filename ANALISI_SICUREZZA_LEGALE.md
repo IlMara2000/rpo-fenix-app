@@ -222,7 +222,7 @@ Stato al 28 novembre 2026: tutte le voci di questa tabella risultano applicate (
 5. ✅ Pubblicare Privacy Policy e Termini, collegarli nel footer e nella checkbox *(fatto: `/privacy` e `/termini` da `src/legal.tsx`)*.
 6. ✅ Correggere o rimuovere il form contatti; correggere i claim della schermata di login *(fatto il 1 novembre 2026, §10)*.
 7. ✅ Aggiungere CSP e `Permissions-Policy` in `vercel.json` *(fatto, §10 e A4)*.
-8. ✅ `.gitignore` → `.env*` + `!.env.example` *(28 novembre 2026: `.env.local` e `.env.production.local` sono sul disco ma ignorati e non tracciati, `git ls-files` non li elenca — `git rm --cached` non serve)*. Resta valida la rotazione della chiave (§10, n. 1): il file è ancora nel commit `565db60`, raggiungibile in locale.
+8. ✅ `.gitignore` → `.env*` + `!.env.example` *(28 novembre 2026: `.env.local` e `.env.production.local` sono sul disco ma ignorati e non tracciati, `git ls-files` non li elenca — `git rm --cached` non serve)*. **Verifica su origin (28 novembre 2026):** `gh api repos/IlMara2000/rpo-fenix-app/commits/565db60` → 422 «No commit found», contenuti → 404, `git ls-remote origin` espone solo `main` e `git log origin/main -- .env.local` è vuoto: il commit non è raggiungibile su GitHub, quindi **la pulizia della storia remota non serve**. Restano la rotazione della chiave (§10, n. 1) e la scelta sulla branch locale `archivio/prototipo-nextjs`, che contiene ancora il commit.
 
 **2-4 settimane**
 9. Decidere dove vivono i dati (cifratura locale o Supabase come fonte di verità).
@@ -256,7 +256,7 @@ Verifiche eseguite il 1 novembre 2026: `npm run typecheck`, `npm test` (6/6), `p
 
 ### Resta da fare (richiede te)
 
-1. **Ruotare `OPENAI_API_KEY`** e verificare i consumi: il valore è nella storia di `main`.
+1. **Ruotare `OPENAI_API_KEY`** e verificare i consumi: il valore è nel commit `565db60`, presente solo nella branch locale `archivio/prototipo-nextjs` (verificato il 28 novembre 2026: non raggiungibile su origin, quindi nessuna fuga pubblica nota — la rotazione resta prudente perché il valore è ancora in chiaro su questo disco).
 2. ✅ **`LEGAL_ENTITY` compilata** il 15 novembre 2026 in `src/legal.tsx` (JDT S.r.l., sede, P.IVA, REA, PEC, telefono): le pagine non mostrano più "Documento in bozza". Resta la validazione legale dei testi.
 3. **Applicare al progetto Supabase hostato** le impostazioni di `config.toml` (signup, conferma, password, sessioni) e verificare che `profiles` non consenta auto-attivazione.
 4. **Nominare i responsabili** (Supabase, Vercel, fornitori AI) e registrare il trattamento.
