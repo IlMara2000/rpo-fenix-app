@@ -42,7 +42,7 @@ test("Vercel serve il gestionale anche sui deep link, senza coprire API e asset"
   for (const path of ["/censimento/nominativi", "/impostazioni/aree-geografiche", "/crm", "/login"]) {
     assert.ok(pattern.test(path), `il rewrite deve coprire ${path}`);
   }
-  for (const path of ["/api/client-context", "/assets/index.js"]) {
+  for (const path of ["/api/planimetrie", "/assets/index.js"]) {
     assert.ok(!pattern.test(path), `il rewrite non deve coprire ${path}`);
   }
 });

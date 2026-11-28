@@ -225,19 +225,6 @@ type SessionUser = {
   source?: "local" | "supabase";
 };
 
-type ClientContext = {
-  networkId: string;
-  observedAt: string;
-};
-
-type MigrationRecord = {
-  schemaVersion: number;
-  deviceId: string;
-  networkId: string;
-  accountEmail: string;
-  migratedAt: string;
-};
-
 type CensusRingSegment = {
   key: string;
   label: string;
@@ -252,11 +239,8 @@ const accountPasswordHash = ""; // Local password authentication is disabled.
 const accountsStorageKey = "fenix-suite-accounts-v1";
 const sessionStorageKey = "fenix-suite-current-user-v1";
 const legacySessionKey = "fenix-suite-session";
-const crmSchemaVersion = 3;
 /** Dopo quanto si spegne da solo il messaggio di stato del gestionale. */
 const noticeAutoHideMs = 6000;
-const migrationStorageKey = "fenix-suite-migration-v3";
-const deviceStorageKey = "fenix-suite-device-id";
 /** Copia integrale scritta subito prima della conversione al nuovo modello. */
 const migrationBackupKey = "fenix-suite-crm-pre-migration-v1";
 /** Copia integrale scritta prima di un import da Area159. */
@@ -1378,48 +1362,6 @@ const initialCrmData: CrmData = {
   operationsModel: 0,
 };
 
-function getOrCreateDeviceId() {
-  const existing = localStorage.getItem(deviceStorageKey);
-  if (existing) {
-    return existing;
-  }
-
-  const generated =
-    typeof crypto.randomUUID === "function"
-      ? crypto.randomUUID()
-      : `device-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  localStorage.setItem(deviceStorageKey, generated);
-  return generated;
-}
-
-async function updateMigrationClientContext(accountForMigration: string) {
-  try {
-    const response = await fetch("/api/client-context", {
-      headers: {
-        Accept: "application/json",
-      },
-    });
-    if (!response.ok) {
-      return;
-    }
-    const context = await response.json() as ClientContext;
-    if (!context.networkId) {
-      return;
-    }
-    const previousRecord = safeJsonParse(localStorage.getItem(migrationStorageKey) || "") as Partial<MigrationRecord> | null;
-    const migrationRecord: MigrationRecord = {
-      schemaVersion: crmSchemaVersion,
-      deviceId: String(previousRecord?.deviceId || getOrCreateDeviceId()),
-      networkId: context.networkId,
-      accountEmail: accountForMigration.toLowerCase(),
-      migratedAt: String(previousRecord?.migratedAt || context.observedAt || new Date().toISOString()),
-    };
-    localStorage.setItem(migrationStorageKey, JSON.stringify(migrationRecord));
-  } catch {
-    // La migrazione locale resta valida anche se il contesto di rete non e disponibile.
-  }
-}
-
 function AuthBoundary({ children, path, navigate }: {
   children: ReactNode; path: string; navigate: (path: string, replace?: boolean) => void;
 }) {
@@ -1521,10 +1463,6 @@ function CrmApp() {
     const intervalId = window.setInterval(() => setClock(new Date()), 30000);
     return () => window.clearInterval(intervalId);
   }, []);
-
-  useEffect(() => {
-    void updateMigrationClientContext(sessionUser?.email || accountEmail);
-  }, [sessionUser?.email]);
 
   useEffect(() => {
     if (screen !== "workspace" || !sessionUser) {

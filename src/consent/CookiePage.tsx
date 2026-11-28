@@ -39,18 +39,6 @@ const storageInventory: readonly StorageRow[] = [
     duration: "fino all'uscita",
   },
   {
-    name: "fenix-suite-device-id",
-    category: "necessari",
-    purpose: "Identificativo casuale del browser, usato per collegare il dispositivo alla rete.",
-    duration: "fino alla cancellazione",
-  },
-  {
-    name: "fenix-suite-migration-v3",
-    category: "necessari",
-    purpose: "Ricorda versione dello schema, dispositivo e rete dell'ultima migrazione locale.",
-    duration: "fino alla cancellazione",
-  },
-  {
     name: "fenix-suite-active-module",
     category: "necessari",
     purpose: "Ultima area del gestionale aperta, per riaprirla al rientro.",
