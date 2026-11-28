@@ -12,37 +12,109 @@ import {
 } from "./consent";
 import { useConsent } from "./consentContext";
 
-type CookieRow = {
+type StorageRow = {
   readonly name: string;
   readonly category: ConsentCategory;
-  readonly provider: string;
   readonly purpose: string;
   readonly duration: string;
 };
 
-// MODELLO: sostituisci queste righe con i cookie che il sito imposta davvero.
-// Se aggiungi un cookie e non lo elenchi qui, questa pagina dice una cosa falsa.
-const cookieInventory: readonly CookieRow[] = [
+/**
+ * Inventario reale: il sito non imposta cookie, solo chiavi localStorage.
+ * Le voci sono quelle scritte dal codice (src/main.tsx, src/pws/storage.ts,
+ * src/TelefonistaTool.tsx, src/censimento/*, src/consent/consent.ts).
+ * Se aggiungi una chiave e non la elenchi qui, questa pagina dice una cosa falsa.
+ */
+const storageInventory: readonly StorageRow[] = [
   {
     name: "fenix-cookie-consent-v1",
     category: "necessari",
-    provider: "Fenix Suite",
-    purpose: "Conserva le scelte cookie fatte in questa pagina.",
-    duration: "12 mesi",
+    purpose: "Conserva le scelte fatte nel banner e in questa pagina.",
+    duration: "fino alla cancellazione",
   },
   {
-    name: "fenix_session",
+    name: "fenix-suite-current-user-v1",
     category: "necessari",
-    provider: "Fenix Suite",
-    purpose: "Tiene aperta la sessione dopo l'accesso.",
-    duration: "sessione",
+    purpose: "Tiene l'utente collegato tra una pagina e l'altra; viene rimosso all'uscita.",
+    duration: "fino all'uscita",
   },
   {
-    name: "fenix_prefs",
-    category: "preferenze",
-    provider: "Fenix Suite",
-    purpose: "Ricorda lingua e viste scelte.",
-    duration: "12 mesi",
+    name: "fenix-suite-device-id",
+    category: "necessari",
+    purpose: "Identificativo casuale del browser, usato per collegare il dispositivo alla rete.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-suite-migration-v3",
+    category: "necessari",
+    purpose: "Ricorda versione dello schema, dispositivo e rete dell'ultima migrazione locale.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-suite-active-module",
+    category: "necessari",
+    purpose: "Ultima area del gestionale aperta, per riaprirla al rientro.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-suite-active-page",
+    category: "necessari",
+    purpose: "Ultima pagina aperta dentro l'area, per riaprirla al rientro.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-map-coordinates",
+    category: "necessari",
+    purpose: "Vecchie coordinate della mappa: vengono ricopiate una volta sui record degli immobili.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:fenix-suite-accounts-v1",
+    category: "necessari",
+    purpose: "Anagrafica degli account dell'agenzia, con ruoli e stato.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:fenix-suite-crm-data-v2",
+    category: "necessari",
+    purpose: "Dati del gestionale: immobili, richieste, contatti, attività, obiettivi.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:fenix-suite-pws-v1",
+    category: "necessari",
+    purpose: "Piani giornalieri dell'area PWS.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:fenix-telefonista-calls-v1",
+    category: "necessari",
+    purpose: "Registro delle chiamate dell'area telefonista.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:fenix-telefonista-draft-v1",
+    category: "necessari",
+    purpose: "Bozza della chiamata in corso, per non perdere le note.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:cyborg-cens-local-v1",
+    category: "necessari",
+    purpose: "Censimento locale dell'area Cyborg: record e sessioni di lavoro.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:fenix-suite-crm-pre-migration-v1",
+    category: "necessari",
+    purpose: "Copia di sicurezza dei dati CRM scritta prima di una migrazione.",
+    duration: "fino alla cancellazione",
+  },
+  {
+    name: "fenix-private:<utente>:fenix-suite-crm-pre-import-v1",
+    category: "necessari",
+    purpose: "Copia di sicurezza dei dati CRM scritta prima di un import da Area159.",
+    duration: "fino alla cancellazione",
   },
 ];
 
@@ -71,6 +143,11 @@ export function CookiePage() {
       <h1>Cookie</h1>
       <p>
         {describeChoices(state)} Ultima scelta: {formatSavedAt(state)}.
+      </p>
+      <p>
+        Il sito non imposta cookie propri né di terze parti, e non usa servizi di statistica
+        o marketing. Le informazioni che servono a farti ritrovare i dati al rientro restano
+        nel browser come chiavi <code>localStorage</code>, gestite direttamente da Fenix Suite.
       </p>
 
       <section aria-labelledby="fcb-page-title">
@@ -116,31 +193,34 @@ export function CookiePage() {
       </section>
 
       <section aria-labelledby="fcb-inventory-title">
-        <h2 id="fcb-inventory-title">Cookie usati dal sito</h2>
+        <h2 id="fcb-inventory-title">Cookie e archivi locali usati dal sito</h2>
         <table className="fcb-table">
           <thead>
             <tr>
               <th>Nome</th>
               <th>Categoria</th>
-              <th>Fornitore</th>
               <th>Finalità</th>
               <th>Durata</th>
             </tr>
           </thead>
           <tbody>
-            {cookieInventory.map((row) => (
+            {storageInventory.map((row) => (
               <tr key={row.name}>
                 <td>
                   <code>{row.name}</code>
                 </td>
                 <td>{labelFor(row.category)}</td>
-                <td>{row.provider}</td>
                 <td>{row.purpose}</td>
                 <td>{row.duration}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p className="fcb-note">
+          Le voci con il prefisso <code>fenix-private:&lt;utente&gt;:</code> sono separate per
+          account: restano in questo browser e diventano leggibili solo dopo l'accesso con
+          quell'account.
+        </p>
       </section>
 
       <p>

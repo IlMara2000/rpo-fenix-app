@@ -138,6 +138,14 @@ html {
   border-collapse: collapse;
   font-size: 0.86rem;
 }
+.fcb-table code {
+  overflow-wrap: anywhere;
+}
+.fcb-note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: #5a534a;
+}
 .fcb-table th,
 .fcb-table td {
   text-align: left;
