@@ -62,7 +62,7 @@ Il valore ha lunghezza e prefisso (`sk-…`, 179 caratteri) coerenti con una chi
 2. Controllare i log di consumo OpenAI per attività anomale.
 3. `.gitignore`: sostituire `.env` con `.env*` + `!.env.example`.
 4. `git rm --cached .env.local`.
-5. Se il commit è stato pushato: ripulire la storia (BFG / git-filter-repo) e considerare la chiave compromessa in ogni caso.
+5. ~~Se il commit è stato pushato: ripulire la storia (BFG / git-filter-repo)~~ — **verificato il 28 novembre 2026:** `565db60` non è raggiungibile su origin (422 sull'API, contenuti 404, sul remoto c'è solo `main`), quindi la storia remota **non** va riscritta. La chiave va comunque considerata compromessa: il valore resta in chiaro su questo disco.
 
 ### C2 — Codebase A: API senza autenticazione e tunnel ngrok
 
