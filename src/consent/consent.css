@@ -1,8 +1,21 @@
+/* Lo spazio lo scrive il provider/banner con --fcb-banner-space: senza, su schermi bassi
+   il banner fisso copre il fondo pagina e i clic su footer e pulsanti non arrivano. */
+body {
+  padding-bottom: var(--fcb-banner-space, 0px);
+}
+/* Anche lo scroll portato su un elemento (focus da tastiera, ancore) deve fermarsi
+   sopra il banner, non dietro: senza, il pulsante resta nascosto e non cliccabile. */
+html {
+  scroll-padding-bottom: var(--fcb-banner-space, 0px);
+}
+
 .fcb-banner {
   position: fixed;
   z-index: 9999;
   inset-inline: 0;
   bottom: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
   background: #12100f;
   color: #f7f3ec;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -139,5 +152,22 @@
   }
   .fcb-actions .fcb-button {
     flex: 1 1 auto;
+  }
+}
+
+/* Telefono in orizzontale: meno respiro, così i comandi restano sopra la piega. */
+@media (max-height: 480px) {
+  .fcb-inner {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .fcb-text {
+    font-size: 0.82rem;
+  }
+  .fcb-option {
+    font-size: 0.82rem;
+  }
+  .fcb-button {
+    padding: 8px 14px;
   }
 }

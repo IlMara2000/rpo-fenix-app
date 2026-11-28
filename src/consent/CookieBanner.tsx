@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   choiceFor,
   consentCategories,
@@ -24,10 +24,31 @@ export function CookieBanner() {
   } = useConsent();
 
   const [draft, setDraft] = useState<ConsentChoices>(() => normalizeChoices(state?.choices));
+  const bannerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setDraft(normalizeChoices(state?.choices));
   }, [state, preferencesOpen]);
+
+  // Il banner è fisso: riserva nel documento la sua altezza, altrimenti copre il fondo
+  // della pagina (per esempio la voce cookie nel footer del login) e il clic non arriva.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    const node = bannerRef.current;
+    if (!node) {
+      root.style.removeProperty("--fcb-banner-space");
+      return;
+    }
+    const apply = () => root.style.setProperty("--fcb-banner-space", `${node.offsetHeight}px`);
+    apply();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(apply);
+    observer?.observe(node);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--fcb-banner-space");
+    };
+  }, [bannerOpen, preferencesOpen]);
 
   if (!bannerOpen && !preferencesOpen) return null;
 
@@ -39,6 +60,7 @@ export function CookieBanner() {
 
   return (
     <section
+      ref={bannerRef}
       className="fcb-banner"
       role="dialog"
       aria-labelledby="fcb-title"
