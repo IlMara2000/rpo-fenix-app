@@ -77,9 +77,9 @@ Il valore ha lunghezza e prefisso (`sk-…`, 179 caratteri) coerenti con una chi
 
 ## 3. Problemi alti
 
-### A1 — Registrazione aperta = accesso alla suite interna
+### A1 — Registrazione aperta = accesso alla suite interna — ✅ risolto in configurazione il 28 novembre 2026
 
-`supabase/config.toml` (codebase B):
+All'analisi `supabase/config.toml` (codebase B) conteneva:
 
 ```
 enable_signup = true
@@ -88,13 +88,11 @@ minimum_password_length = 6
 password_requirements = ""            # nessun requisito di complessità
 ```
 
-Il flusso di login (`src/main.tsx`, `submitLogin`) crea il profilo se non esiste, e la policy `profiles_insert_own` consente `role = 'AGENTE'`, `status = 'Attivo'`. Quindi: chiunque possa registrarsi su Supabase ottiene un account **attivo** e entra nella piattaforma, pur vedendo solo i propri dati grazie alle RLS.
+Il flusso di login (`LoginScreen.submitLogin`, `src/main.tsx`) crea il profilo se non esiste, e la policy `profiles_insert_own` consente `role = 'AGENTE'`, `status = 'Attivo'`. Quindi chiunque potesse registrarsi su Supabase otteneva un account **attivo** e entrava nella piattaforma, pur vedendo solo i propri dati grazie alle RLS. Non era una fuga di dati altrui, ma accesso non autorizzato a uno strumento "riservato", consumo delle quote AI e della quota Hugging Face, in contraddizione con "Accesso riservato" nella schermata di login.
 
-Non è una fuga di dati altrui, ma è: accesso non autorizzato a uno strumento "riservato", consumo delle quote AI (10/giorno per utente) e della quota Hugging Face, uso delle API RPO. Ed è in contraddizione diretta con "Accesso riservato" scritto nella schermata di login.
+**Risoluzione:** oggi `config.toml` ha `enable_signup = false` (anche per email e SMS), `enable_anonymous_sign_ins = false`, `enable_confirmations = true`, `minimum_password_length = 12`, `password_requirements = "lower_upper_letters_digits_symbols"`, sessioni con `timebox = "12h"` e `inactivity_timeout = "2h"`. L'insert del profilo mancante in `submitLogin` resta, ma senza signup pubblico non è raggiungibile da estranei.
 
-**Da verificare in dashboard Supabase:** Authentication → Sign In / Providers → "Allow new users to sign up". Se è attivo, è il punto da chiudere per primo.
-
-**Azioni:** disattivare il signup pubblico; creare gli utenti solo via invito/admin; `enable_confirmations = true`; password minima 12 con requisiti; captcha; creare il profilo lato server (o con `status = 'Sospeso'` finché un admin non lo attiva).
+**Ancora aperto:** il captcha è presente solo come blocco commentato in `config.toml`, quindi non è attivo; e queste sono le impostazioni locali — vanno applicate al progetto Supabase hostato (§10, «Resta da fare» n. 3).
 
 ### A2 — `/api/converter` e `/api/scanner` non richiedono autenticazione
 
@@ -146,7 +144,7 @@ Conseguenze: consenso invalido (art. 4(11) e art. 7 GDPR), informativa assente (
 ## 5. Rilievi minori / igiene
 
 - Nessun rate limit né captcha sul login: la protezione dal brute force è delegata a Supabase → abilitare il captcha.
-- `HSTS` non è in `vercel.json`: Vercel lo aggiunge di default sui domini propri, ma è meglio dichiararlo esplicitamente.
+- `HSTS` è dichiarato in `vercel.json` (`Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`). *(Rilievo storico del 1 novembre 2026: allora mancava.)*
 - `api/cyborg/import-census.js`: CORS di default `"*"` se `CYBORG_ALLOWED_ORIGINS` non è impostata, e fallback su `allowedOrigins[0]` invece di rifiutare. Il token è confrontato in modo timing-safe e `redirect: "error"` è corretto: la parte solida c'è, il default CORS è troppo permissivo. *(Rilievo storico: l'endpoint è stato dismesso a novembre 2026 e ora risponde 410 senza leggere il corpo, senza token e senza inoltri.)*
 - `Cache-Control: no-store` presente sulle API: corretto.
 - Preferenze UI (`fenix-suite-active-module/page`) in localStorage: innocuo.
