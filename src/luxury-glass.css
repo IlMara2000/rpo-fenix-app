@@ -29,13 +29,11 @@
   --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
-/* ---- Fondali: luce calda d'ambiente invece di nero piatto ---- */
-body {
-  background:
-    radial-gradient(1100px 560px at 10% -10%, rgba(125, 38, 53, 0.34), transparent 60%),
-    radial-gradient(900px 620px at 90% 0%, rgba(216, 184, 120, 0.10), transparent 55%),
-    linear-gradient(180deg, #150b12 0%, #0a0810 26rem, var(--bg) 100%);
-}
+/* ---- Fondali: luce calda d'ambiente invece di nero piatto ----
+   Nessuna regola sul body: ogni rotta monta uno shell a piena altezza (.login-screen, .pws-shell,
+   .telefonista-shell, .rpo-shell, .plan-shell, .suite-selector-shell, .workspace-shell) che lo copre
+   col proprio gradiente — verificato, forzare il background del body non cambia un pixel. Il body
+   resta sul gradiente scuro di styles.css. */
 
 .pws-shell,
 .telefonista-shell,
