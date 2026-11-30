@@ -44,29 +44,31 @@ export type FloorPlan3DRequest = {
   roomCount: number;
 };
 
+// Palette chiusa nero/rosso/bianco: le stanze si distinguono per luminosità
+// del grigio (tutte nel nero) e la cucina resta l'unico accento rosso.
 const roomColors: Record<string, string> = {
-  soggiorno: "#293242",
-  cucina: "#3a2f27",
-  camera: "#2b344f",
-  bagno: "#203b3f",
-  studio: "#332c49",
-  ingresso: "#34343a",
-  corridoio: "#303136",
-  terrazzo: "#344535",
-  lavanderia: "#273a36",
-  ripostiglio: "#3d3330",
+  soggiorno: "#1a1a1f",
+  cucina: "#7f1d1d",
+  camera: "#26262e",
+  bagno: "#101014",
+  studio: "#32323a",
+  ingresso: "#1e1e24",
+  corridoio: "#141418",
+  terrazzo: "#3c3c46",
+  lavanderia: "#222228",
+  ripostiglio: "#18181d",
 };
 
 const furnitureColors: Record<string, string> = {
-  divano: "#b94949",
-  tavolo: "#d6b06d",
-  letto: "#e7e3da",
-  armadio: "#8f969f",
-  cucina: "#c9c1b3",
-  sanitari: "#f4f7f8",
-  doccia: "#93c5fd",
-  scrivania: "#d7b98d",
-  verde: "#6fa878",
+  divano: "#cc2b2b",
+  tavolo: "#ff6b6b",
+  letto: "rgba(255, 255, 255, 0.88)",
+  armadio: "rgba(255, 255, 255, 0.592)",
+  cucina: "rgba(255, 255, 255, 0.745)",
+  sanitari: "rgba(255, 255, 255, 0.965)",
+  doccia: "rgba(255, 255, 255, 0.784)",
+  scrivania: "#ff6b6b",
+  verde: "rgba(255, 255, 255, 0.547)",
 };
 
 function clamp(value: number, min: number, max: number) {
@@ -179,7 +181,7 @@ export function createFallbackFloorPlan(request: FloorPlan3DRequest, source: Flo
         width: Number(Math.max(1.8, width - 0.18).toFixed(2)),
         depth: Number(Math.max(1.8, depth - 0.18).toFixed(2)),
         height: 0.08,
-        color: roomColors[type] ?? "#303136",
+        color: roomColors[type] ?? "rgba(0, 0, 0, 1)",
         furniture: furnitureForRoom(type),
       };
     });
@@ -235,7 +237,7 @@ export function normalizeFloorPlan3D(input: unknown, fallbackRequest: FloorPlan3
         width: clamp(Number(item.width) || 3, 1.4, 16),
         depth: clamp(Number(item.depth) || 3, 1.4, 16),
         height: clamp(Number(item.height) || 0.08, 0.04, 0.2),
-        color: typeof item.color === "string" ? item.color : roomColors[type] ?? "#303136",
+        color: typeof item.color === "string" ? item.color : roomColors[type] ?? "rgba(0, 0, 0, 1)",
         furniture: furniture.slice(0, 12).map((furnitureItem, furnitureIndex) => {
           const piece = furnitureItem as Partial<Furniture3D>;
           return {
@@ -246,7 +248,7 @@ export function normalizeFloorPlan3D(input: unknown, fallbackRequest: FloorPlan3
             width: clamp(Number(piece.width) || 0.8, 0.2, 5),
             depth: clamp(Number(piece.depth) || 0.8, 0.2, 5),
             height: clamp(Number(piece.height) || 0.5, 0.05, 2.4),
-            color: typeof piece.color === "string" ? piece.color : "#d7b98d",
+            color: typeof piece.color === "string" ? piece.color : "#ff6b6b",
             rotation: Number(piece.rotation) || 0,
           };
         }),

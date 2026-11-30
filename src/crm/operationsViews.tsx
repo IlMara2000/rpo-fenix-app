@@ -1182,7 +1182,7 @@ export function OfficesView({ data, onCommit, onAction }: Pick<OperationsViewPro
               address: values.address,
               phone: values.phone,
               manager: values.manager,
-              color: "#ff675d",
+              color: "#ff6b6b",
               active: values.active === "No" ? "No" : "Si",
               updatedAt: nowLabel(),
             };

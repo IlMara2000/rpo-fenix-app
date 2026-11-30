@@ -47,7 +47,7 @@ export function defaultOffice(): OfficeRecord {
     address: "",
     phone: "",
     manager: "",
-    color: "#ff675d",
+    color: "#ff6b6b",
     active: "Si",
     updatedAt: "Sede iniziale",
   };

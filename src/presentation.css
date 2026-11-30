@@ -89,23 +89,23 @@
 }
 
 .workspace-shell select option {
-  color: #f8f8fa !important;
-  background: #17181d !important;
+  color: rgba(255, 255, 255, 0.976) !important;
+  background: rgba(0, 0, 0, 1) !important;
 }
 
 .workspace-shell .census-ring > div {
   border-color: rgba(255, 255, 255, 0.14) !important;
-  color: #f8f8fa !important;
-  background: #17181d !important;
+  color: rgba(255, 255, 255, 0.976) !important;
+  background: rgba(0, 0, 0, 1) !important;
 }
 
 .workspace-shell .census-ring strong,
 .workspace-shell .census-ring span {
-  color: #f8f8fa !important;
+  color: rgba(255, 255, 255, 0.976) !important;
 }
 
 .workspace-shell .census-ring small {
-  color: rgba(248, 248, 250, 0.62) !important;
+  color: rgba(255, 255, 255, 0.605) !important;
 }
 
 @media (max-width: 720px) {

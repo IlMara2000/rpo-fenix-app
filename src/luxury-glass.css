@@ -3,24 +3,24 @@
 
 :root {
   color-scheme: dark;
-  --bg: #07060a;
-  --bg-red: #1b0d13;
-  --surface: rgba(24, 22, 30, 0.55);
-  --surface-strong: rgba(30, 27, 36, 0.74);
+  --bg: rgba(0, 0, 0, 1);
+  --bg-red: #7f1d1d;
+  --surface: rgba(0, 0, 0, 0.55);
+  --surface-strong: rgba(0, 0, 0, 0.74);
   --surface-soft: rgba(255, 255, 255, 0.06);
   --line: rgba(255, 255, 255, 0.14);
-  --line-red: rgba(216, 184, 120, 0.34);
-  --text: #f7f2e7;
-  --muted: #c6bfb1;
-  --muted-2: #948d80;
-  --red: #c8453f;
-  --red-dark: #7c2630;
-  --red-soft: rgba(216, 184, 120, 0.12);
-  --shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
-  --gold: #d8b878;
-  --gold-light: #f3e2b6;
-  --gold-deep: #a8823f;
-  --wine: #7d2635;
+  --line-red: rgba(255, 107, 107, 0.34);
+  --text: rgba(255, 255, 255, 0.937);
+  --muted: rgba(255, 255, 255, 0.735);
+  --muted-2: rgba(255, 255, 255, 0.541);
+  --red: #cc2b2b;
+  --red-dark: #7f1d1d;
+  --red-soft: rgba(255, 107, 107, 0.12);
+  --shadow: 0 30px 90px #08080a;
+  --accent: #cc2b2b;
+  --accent-light: #ff8b8b;
+  --accent-dark: #8f1d1d;
+  --wine: #7f1d1d;
   --glass: rgba(255, 255, 255, 0.055);
   --glass-strong: rgba(255, 255, 255, 0.09);
   --glass-border: rgba(255, 255, 255, 0.14);
@@ -42,18 +42,19 @@
 .suite-selector-shell,
 .login-screen {
   background:
-    radial-gradient(1100px 520px at 8% -6%, rgba(125, 38, 53, 0.40), transparent 60%),
-    radial-gradient(900px 600px at 92% 2%, rgba(216, 184, 120, 0.10), transparent 55%),
-    linear-gradient(180deg, #140a11 0%, #0a0810 30rem, var(--bg) 100%) !important;
+    radial-gradient(1100px 520px at 8% -6%, rgba(127, 29, 29, 0.4), transparent 60%),
+    radial-gradient(900px 600px at 92% 2%, rgba(255, 107, 107, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 30rem, var(--bg) 100%) !important;
 }
 
-/* Il workspace sotto 1024px usa un tema chiaro dedicato in styles.css: la pelle scura resta desktop. */
+/* Il workspace usa la palette nero/rosso/bianco a ogni larghezza: questo è il fondale della pelle desktop,
+   mentre sotto 1024px valgono le regole dedicate in styles.css. */
 @media (min-width: 1025px) {
   .workspace-shell {
     background:
-      radial-gradient(1100px 520px at 8% -6%, rgba(125, 38, 53, 0.40), transparent 60%),
-      radial-gradient(900px 600px at 92% 2%, rgba(216, 184, 120, 0.10), transparent 55%),
-      linear-gradient(180deg, #140a11 0%, #0a0810 30rem, var(--bg) 100%) !important;
+      radial-gradient(1100px 520px at 8% -6%, rgba(127, 29, 29, 0.4), transparent 60%),
+      radial-gradient(900px 600px at 92% 2%, rgba(255, 107, 107, 0.1), transparent 55%),
+      linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 30rem, var(--bg) 100%) !important;
   }
 
   .workspace-shell .workspace-content {
@@ -61,10 +62,10 @@
   }
 
   .workspace-shell .workspace-navigation {
-    background: rgba(10, 8, 14, 0.72) !important;
+    background: rgba(0, 0, 0, 0.72) !important;
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     backdrop-filter: blur(18px) saturate(150%);
-    box-shadow: 0 3px 24px rgba(0, 0, 0, 0.5) !important;
+    box-shadow: 0 3px 24px #08080a !important;
   }
 
   .workspace-shell .area-topbar {
@@ -112,30 +113,30 @@
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)) !important;
   border: 1px solid var(--glass-border) !important;
   box-shadow:
-    0 18px 44px rgba(0, 0, 0, 0.4),
+    0 18px 44px #08080a,
     inset 0 1px 0 var(--glass-highlight) !important;
 }
 
 .login-form {
   background: rgba(255, 255, 255, 0.02) !important;
-  border-color: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
 .topbar {
-  background: rgba(18, 14, 22, 0.55) !important;
+  background: rgba(0, 0, 0, 0.55) !important;
   -webkit-backdrop-filter: blur(26px) saturate(160%);
   backdrop-filter: blur(26px) saturate(160%);
 }
 
 .app-sidebar {
-  background: rgba(12, 10, 16, 0.62) !important;
+  background: rgba(0, 0, 0, 0.62) !important;
   border-right: 1px solid var(--glass-border) !important;
   -webkit-backdrop-filter: blur(26px) saturate(160%);
   backdrop-filter: blur(26px) saturate(160%);
 }
 
-/* Riga d'oro sottile come firma di lusso sulle superfici principali. */
+/* Filo rosso come firma sulle superfici principali. */
 .dashboard-preview,
 .access-section,
 .process-band,
@@ -157,7 +158,7 @@
   right: 12%;
   height: 1px;
   content: "";
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0.55;
   pointer-events: none;
 }
@@ -180,13 +181,13 @@
 
 .hero-copy h1 > span:first-child,
 .login-copy h1 > span:first-child {
-  background: linear-gradient(120deg, #fffaf0 10%, var(--gold-light) 55%, var(--gold) 100%);
+  background: linear-gradient(120deg, #ffffff 10%, var(--accent-light) 55%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* ---- Accenti champagne ---- */
+/* ---- Accenti rossi ---- */
 .system-label,
 .pws-hero span,
 .pws-title span,
@@ -206,32 +207,32 @@
 .telefonista-call-list svg,
 .contact-strip svg,
 .process-steps svg {
-  color: var(--gold) !important;
+  color: var(--accent) !important;
 }
 
 .suite-selector-label {
-  border-color: rgba(216, 184, 120, 0.42) !important;
-  color: var(--gold-light) !important;
-  background: rgba(8, 6, 10, 0.6) !important;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--glass-highlight) !important;
+  border-color: rgba(255, 107, 107, 0.42) !important;
+  color: var(--accent-light) !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 24px 80px #08080a, inset 0 1px 0 var(--glass-highlight) !important;
 }
 
 .suite-program-card {
-  border-color: rgba(216, 184, 120, 0.28) !important;
+  border-color: rgba(255, 107, 107, 0.28) !important;
 }
 
 .suite-program-card:hover {
-  border-color: rgba(216, 184, 120, 0.65) !important;
-  box-shadow: 0 30px 90px rgba(125, 38, 53, 0.35), inset 0 1px 0 var(--glass-highlight) !important;
+  border-color: rgba(255, 107, 107, 0.65) !important;
+  box-shadow: 0 30px 90px rgba(127, 29, 29, 0.35), inset 0 1px 0 var(--glass-highlight) !important;
 }
 
 .suite-program-icon {
-  color: #221606 !important;
-  background: linear-gradient(160deg, var(--gold-light), var(--gold) 58%, var(--gold-deep)) !important;
-  box-shadow: 0 18px 42px rgba(168, 130, 63, 0.34) !important;
+  color: #ffffff !important;
+  background: linear-gradient(160deg, var(--accent-light), var(--accent) 58%, var(--accent-dark)) !important;
+  box-shadow: 0 18px 42px rgba(204, 43, 43, 0.34) !important;
 }
 
-/* ---- Bottoni: oro satinato per le azioni primarie, vetro per le secondarie ---- */
+/* ---- Bottoni: rosso pieno per le azioni primarie, vetro per le secondarie ---- */
 .form-button,
 .secondary-action,
 .back-link,
@@ -253,10 +254,10 @@
 .telefonista-actions button:first-child,
 .telefonista-history button,
 .telefonista-script-lines span {
-  background: linear-gradient(180deg, var(--gold-light), var(--gold) 55%, var(--gold-deep)) !important;
-  border: 1px solid rgba(216, 184, 120, 0.75) !important;
-  color: #221606 !important;
-  box-shadow: 0 16px 40px rgba(168, 130, 63, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  background: linear-gradient(180deg, #d94b4b, #a81f1f) !important;
+  border: 1px solid rgba(255, 107, 107, 0.75) !important;
+  color: #ffffff !important;
+  box-shadow: 0 16px 40px rgba(204, 43, 43, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
   text-shadow: none !important;
 }
 
@@ -268,7 +269,7 @@
 .pws-auth button:hover,
 .telefonista-actions button:first-child:hover,
 .telefonista-history button:hover {
-  box-shadow: 0 22px 54px rgba(168, 130, 63, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 22px 54px rgba(204, 43, 43, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
 }
 
 .pws-suggestion-actions button.secondary {
@@ -282,8 +283,8 @@
 .back-link:hover,
 .form-button:hover,
 .rpo-secondary:hover {
-  border-color: rgba(216, 184, 120, 0.55) !important;
-  background: rgba(216, 184, 120, 0.10) !important;
+  border-color: rgba(255, 107, 107, 0.55) !important;
+  background: rgba(255, 107, 107, 0.1) !important;
 }
 
 /* ---- Campi: vetro con bordo che si accende d'oro ---- */
@@ -293,20 +294,20 @@ textarea {
   background: rgba(255, 255, 255, 0.05) !important;
   border: 1px solid var(--glass-border) !important;
   color: var(--text) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: inset 0 1px 2px #08080a !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: rgba(216, 184, 120, 0.72) !important;
-  box-shadow: 0 0 0 3px rgba(216, 184, 120, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(255, 107, 107, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.18), inset 0 1px 2px #08080a !important;
   outline: none !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: rgba(247, 242, 231, 0.42) !important;
+  color: rgba(255, 255, 255, 0.394) !important;
 }
 
 @media (min-width: 1025px) {
@@ -330,14 +331,14 @@ textarea::placeholder {
     background: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid var(--glass-border) !important;
     color: var(--text) !important;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+    box-shadow: inset 0 1px 2px #08080a !important;
   }
 
   .workspace-shell .quick-form input:focus-visible,
   .workspace-shell .quick-form select:focus-visible,
   .workspace-shell .quick-form textarea:focus-visible {
-    border-color: rgba(216, 184, 120, 0.72) !important;
-    box-shadow: 0 0 0 3px rgba(216, 184, 120, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    border-color: rgba(255, 107, 107, 0.72) !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.18), inset 0 1px 2px #08080a !important;
     outline: none !important;
   }
 }
@@ -372,28 +373,28 @@ textarea::placeholder {
 .telefonista-checklist button.checked,
 .desktop-nav a:hover,
 .login-link:hover {
-  border-color: rgba(216, 184, 120, 0.45) !important;
+  border-color: rgba(255, 107, 107, 0.45) !important;
   color: var(--text) !important;
-  background: linear-gradient(135deg, rgba(216, 184, 120, 0.16), rgba(125, 38, 53, 0.22)) !important;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.16), rgba(127, 29, 29, 0.22)) !important;
 }
 
 .login-link {
-  border-color: rgba(216, 184, 120, 0.34) !important;
-  background: rgba(14, 12, 18, 0.55) !important;
+  border-color: rgba(255, 107, 107, 0.34) !important;
+  background: rgba(0, 0, 0, 0.55) !important;
 }
 
 /* ---- Dettagli: barre di avanzamento, badge e divisori ---- */
 .telefonista-progress-bar span {
-  background: linear-gradient(90deg, var(--gold-light), var(--gold-deep)) !important;
+  background: linear-gradient(90deg, var(--accent-light), var(--accent-dark)) !important;
 }
 
 .feature-card::after {
-  background: linear-gradient(90deg, transparent, rgba(216, 184, 120, 0.55)) !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 107, 107, 0.55)) !important;
 }
 
 .footer {
-  border-top: 1px solid rgba(216, 184, 120, 0.18) !important;
-  color: rgba(247, 242, 231, 0.46) !important;
+  border-top: 1px solid rgba(255, 107, 107, 0.18) !important;
+  color: rgba(255, 255, 255, 0.431) !important;
 }
 
 /* ---- Fallback: senza backdrop-filter il vetro diventa più opaco, non illeggibile ---- */
@@ -425,12 +426,12 @@ textarea::placeholder {
   .plan-ai-panel,
   .suite-program-card,
   .area-card {
-    background: rgba(24, 22, 30, 0.9) !important;
+    background: rgba(0, 0, 0, 0.9) !important;
   }
 
   @media (min-width: 1025px) {
     .workspace-shell .workspace-panel {
-      background: rgba(24, 22, 30, 0.9) !important;
+      background: rgba(0, 0, 0, 0.9) !important;
     }
   }
 }

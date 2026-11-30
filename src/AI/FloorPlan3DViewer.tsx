@@ -16,11 +16,11 @@ type CanvasRenderState = {
   offsetY: number;
 };
 
-const wallColor = "#4a4a48";
-const wallEdge = "#242424";
-const woodBase = "#caa477";
-const tileBase = "#c7b9a6";
-const balconyBase = "#b9b0a2";
+const wallColor = "rgba(0, 0, 0, 1)";
+const wallEdge = "rgba(0, 0, 0, 1)";
+const woodBase = "#ff6b6b";
+const tileBase = "#ff6b6b";
+const balconyBase = "rgba(255, 255, 255, 0.68)";
 
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number) {
   const r = Math.min(radius, width / 2, height / 2);
@@ -49,7 +49,7 @@ function addNoise(ctx: CanvasRenderingContext2D, width: number, height: number) 
   ctx.globalAlpha = 0.045;
   for (let index = 0; index < 1800; index += 1) {
     const shade = 120 + Math.floor(Math.random() * 80);
-    ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+    ctx.fillStyle = `rgba(0, 0, 0, 1)`;
     ctx.fillRect(Math.random() * width, Math.random() * height, 1, 1);
   }
   ctx.restore();
@@ -57,14 +57,14 @@ function addNoise(ctx: CanvasRenderingContext2D, width: number, height: number) 
 
 function drawWood(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) {
   const gradient = ctx.createLinearGradient(x, y, x + width, y + height);
-  gradient.addColorStop(0, "#d8b98b");
+  gradient.addColorStop(0, "#ff6b6b");
   gradient.addColorStop(0.5, woodBase);
-  gradient.addColorStop(1, "#b98454");
+  gradient.addColorStop(1, "#cc2b2b");
   ctx.fillStyle = gradient;
   ctx.fillRect(x, y, width, height);
 
   ctx.save();
-  ctx.strokeStyle = "rgba(92, 58, 34, 0.24)";
+  ctx.strokeStyle = "rgba(127, 29, 29, 0.24)";
   ctx.lineWidth = 1;
   const plank = Math.max(12, Math.min(24, width / 10));
   for (let px = x + plank; px < x + width; px += plank) {
@@ -87,7 +87,7 @@ function drawTiles(ctx: CanvasRenderingContext2D, x: number, y: number, width: n
   ctx.fillStyle = tileBase;
   ctx.fillRect(x, y, width, height);
   ctx.save();
-  ctx.strokeStyle = "rgba(80, 70, 62, 0.2)";
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.2)";
   ctx.lineWidth = 1;
   const tile = Math.max(26, Math.min(42, Math.min(width, height) / 3));
   for (let px = x; px <= x + width; px += tile) {
@@ -126,14 +126,14 @@ function drawRoomFloor(ctx: CanvasRenderingContext2D, room: Room3D, rect: Return
 function drawPlant(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.fillStyle = "#795a38";
+  ctx.fillStyle = "#7f1d1d";
   ctx.beginPath();
   ctx.arc(0, 0, radius * 0.62, 0, Math.PI * 2);
   ctx.fill();
   for (let index = 0; index < 14; index += 1) {
     const angle = (Math.PI * 2 * index) / 14;
     ctx.rotate(angle);
-    ctx.fillStyle = index % 2 ? "#456d30" : "#5f8a3f";
+    ctx.fillStyle = index % 2 ? "rgba(0, 0, 0, 1)" : "rgba(0, 0, 0, 1)";
     ctx.beginPath();
     ctx.ellipse(radius * 0.42, 0, radius * 0.58, radius * 0.16, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -144,19 +144,19 @@ function drawPlant(ctx: CanvasRenderingContext2D, x: number, y: number, radius: 
 
 function drawBed(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) {
   ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
+  ctx.shadowColor = "#08080a";
   ctx.shadowBlur = 16;
   ctx.shadowOffsetY = 9;
   roundedRect(ctx, x, y, width, height, 10);
-  ctx.fillStyle = "#d8c8ae";
+  ctx.fillStyle = "#ff6b6b";
   ctx.fill();
   ctx.shadowColor = "transparent";
   roundedRect(ctx, x + width * 0.08, y + height * 0.06, width * 0.38, height * 0.2, 8);
-  ctx.fillStyle = "#f2eee5";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.924)";
   ctx.fill();
   roundedRect(ctx, x + width * 0.54, y + height * 0.06, width * 0.38, height * 0.2, 8);
   ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,0.22)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
   ctx.fillRect(x + width * 0.08, y + height * 0.34, width * 0.84, height * 0.54);
   ctx.restore();
 }
@@ -164,13 +164,13 @@ function drawBed(ctx: CanvasRenderingContext2D, x: number, y: number, width: num
 function drawWardrobe(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) {
   ctx.save();
   const gradient = ctx.createLinearGradient(x, y, x + width, y);
-  gradient.addColorStop(0, "#7d5838");
-  gradient.addColorStop(0.5, "#a36f43");
-  gradient.addColorStop(1, "#6e4a2e");
+  gradient.addColorStop(0, "#cc2b2b");
+  gradient.addColorStop(0.5, "#cc2b2b");
+  gradient.addColorStop(1, "#7f1d1d");
   ctx.fillStyle = gradient;
   roundedRect(ctx, x, y, width, height, 4);
   ctx.fill();
-  ctx.strokeStyle = "rgba(45, 28, 17, 0.35)";
+  ctx.strokeStyle = "rgba(127, 29, 29, 0.35)";
   ctx.lineWidth = 1.5;
   const parts = Math.max(2, Math.floor(width / 40));
   for (let i = 1; i < parts; i += 1) {
@@ -184,13 +184,13 @@ function drawWardrobe(ctx: CanvasRenderingContext2D, x: number, y: number, width
 
 function drawSofa(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) {
   ctx.save();
-  ctx.fillStyle = "#b38d70";
+  ctx.fillStyle = "#ff6b6b";
   roundedRect(ctx, x, y, width, height, 12);
   ctx.fill();
-  ctx.fillStyle = "#d6beaa";
+  ctx.fillStyle = "#ff6b6b";
   roundedRect(ctx, x + 8, y + 8, width - 16, height - 16, 10);
   ctx.fill();
-  ctx.strokeStyle = "rgba(79, 54, 42, 0.28)";
+  ctx.strokeStyle = "rgba(127, 29, 29, 0.28)";
   ctx.strokeRect(x + width / 2, y + 9, 1, height - 18);
   ctx.restore();
 }
@@ -199,13 +199,13 @@ function drawBathroom(ctx: CanvasRenderingContext2D, rect: ReturnType<typeof toR
   const unit = Math.min(rect.width, rect.height);
   ctx.save();
   roundedRect(ctx, rect.x + 12, rect.y + 12, unit * 0.32, unit * 0.32, 3);
-  ctx.fillStyle = "rgba(255,255,255,0.42)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
   ctx.fill();
-  ctx.strokeStyle = "#7c7c78";
+  ctx.strokeStyle = "rgba(0, 0, 0, 1)";
   ctx.stroke();
   ctx.beginPath();
   ctx.arc(rect.x + rect.width * 0.58, rect.y + rect.height * 0.24, unit * 0.12, 0, Math.PI * 2);
-  ctx.fillStyle = "#f7f5ef";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.953)";
   ctx.fill();
   ctx.stroke();
   ctx.beginPath();
@@ -221,7 +221,7 @@ function drawBathroom(ctx: CanvasRenderingContext2D, rect: ReturnType<typeof toR
 
 function drawDoor(ctx: CanvasRenderingContext2D, rect: ReturnType<typeof toRect>, side: "bottom" | "right") {
   ctx.save();
-  ctx.strokeStyle = "#554a3f";
+  ctx.strokeStyle = "rgba(0, 0, 0, 1)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   if (side === "bottom") {
@@ -260,7 +260,7 @@ function drawFurniture(ctx: CanvasRenderingContext2D, room: Room3D, rect: Return
   if (room.type.includes("cucina")) {
     drawWardrobe(ctx, rect.x + pad, rect.y + pad, rect.width - pad * 2, Math.min(34, rect.height * 0.18));
     roundedRect(ctx, rect.x + rect.width * 0.34, rect.y + rect.height * 0.42, rect.width * 0.32, rect.height * 0.2, 8);
-    ctx.fillStyle = "#c7a36f";
+    ctx.fillStyle = "#ff6b6b";
     ctx.fill();
     return;
   }
@@ -268,7 +268,7 @@ function drawFurniture(ctx: CanvasRenderingContext2D, room: Room3D, rect: Return
   if (room.type.includes("terrazzo") || room.type.includes("balcone")) {
     drawPlant(ctx, rect.x + rect.width * 0.18, rect.y + rect.height * 0.48, Math.min(18, rect.height * 0.18));
     drawPlant(ctx, rect.x + rect.width * 0.82, rect.y + rect.height * 0.48, Math.min(18, rect.height * 0.18));
-    ctx.fillStyle = "#6d7f45";
+    ctx.fillStyle = "rgba(0, 0, 0, 1)";
     roundedRect(ctx, rect.x + rect.width * 0.28, rect.y + rect.height * 0.68, rect.width * 0.44, rect.height * 0.16, 10);
     ctx.fill();
     return;
@@ -277,7 +277,7 @@ function drawFurniture(ctx: CanvasRenderingContext2D, room: Room3D, rect: Return
   if (room.type.includes("soggiorno")) {
     drawSofa(ctx, rect.x + pad, rect.y + rect.height * 0.25, rect.width * 0.48, rect.height * 0.24);
     roundedRect(ctx, rect.x + rect.width * 0.6, rect.y + rect.height * 0.42, rect.width * 0.2, rect.height * 0.16, 8);
-    ctx.fillStyle = "#b98952";
+    ctx.fillStyle = "#cc2b2b";
     ctx.fill();
     drawPlant(ctx, rect.x + rect.width * 0.82, rect.y + rect.height * 0.24, Math.min(18, rect.width * 0.06));
     return;
@@ -290,7 +290,7 @@ function drawLabel(ctx: CanvasRenderingContext2D, room: Room3D, rect: ReturnType
   const label = room.name.replace(/\s+\d+$/, "").toUpperCase();
   const fontSize = Math.max(13, Math.min(28, Math.min(rect.width, rect.height) * 0.13));
   ctx.save();
-  ctx.fillStyle = "rgba(26, 24, 22, 0.84)";
+  ctx.fillStyle = "rgba(0, 0, 0, 0.84)";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = `600 ${fontSize}px Arial, sans-serif`;
@@ -313,7 +313,7 @@ function renderMarketingPlan(canvas: HTMLCanvasElement, plan: FloorPlan3D) {
   canvas.height = Math.floor(cssHeight * pixelRatio);
   ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-  ctx.fillStyle = "#f7f4ee";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.951)";
   ctx.fillRect(0, 0, cssWidth, cssHeight);
   addNoise(ctx, cssWidth, cssHeight);
 
@@ -324,10 +324,10 @@ function renderMarketingPlan(canvas: HTMLCanvasElement, plan: FloorPlan3D) {
   const state = { ctx, scale, offsetX, offsetY };
 
   ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.24)";
+  ctx.shadowColor = "#08080a";
   ctx.shadowBlur = 22;
   ctx.shadowOffsetY = 14;
-  ctx.fillStyle = "rgba(0,0,0,0.12)";
+  ctx.fillStyle = "#08080a";
   ctx.fillRect(offsetX, offsetY, plan.width * scale, plan.depth * scale);
   ctx.restore();
 
@@ -366,7 +366,7 @@ function drawWoodWash(ctx: CanvasRenderingContext2D, x: number, y: number, width
   ctx.globalAlpha = 0.34;
   drawWood(ctx, x, y, width, height);
   ctx.globalAlpha = 0.18;
-  ctx.fillStyle = "#f7f0e5";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.933)";
   ctx.fillRect(x, y, width, height);
   ctx.restore();
 }
@@ -382,7 +382,7 @@ function renderFaithfulUploadedPlan(canvas: HTMLCanvasElement, image: HTMLImageE
   canvas.height = Math.floor(cssHeight * pixelRatio);
   ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-  ctx.fillStyle = "#f7f4ee";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.951)";
   ctx.fillRect(0, 0, cssWidth, cssHeight);
   addNoise(ctx, cssWidth, cssHeight);
 
@@ -394,7 +394,7 @@ function renderFaithfulUploadedPlan(canvas: HTMLCanvasElement, image: HTMLImageE
   const drawY = (cssHeight - drawHeight) / 2;
 
   ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.2)";
+  ctx.shadowColor = "#08080a";
   ctx.shadowBlur = 24;
   ctx.shadowOffsetY = 14;
   drawWoodWash(ctx, drawX, drawY, drawWidth, drawHeight);
@@ -439,7 +439,7 @@ function renderFaithfulUploadedPlan(canvas: HTMLCanvasElement, image: HTMLImageE
   const lineCtx = lineCanvas.getContext("2d");
   if (!lineCtx) return;
 
-  lineCtx.fillStyle = "rgba(62, 63, 62, 0.88)";
+  lineCtx.fillStyle = "rgba(0, 0, 0, 0.88)";
   const point = Math.max(1, Math.round(sample.width / 560));
   for (let y = 0; y < sample.height; y += point) {
     for (let x = 0; x < sample.width; x += point) {
@@ -454,7 +454,7 @@ function renderFaithfulUploadedPlan(canvas: HTMLCanvasElement, image: HTMLImageE
   ctx.restore();
 
   ctx.save();
-  ctx.filter = "drop-shadow(0 2px 2px rgba(0,0,0,0.22))";
+  ctx.filter = "drop-shadow(0 2px 2px #08080a)";
   ctx.drawImage(lineCanvas, drawX, drawY, drawWidth, drawHeight);
   ctx.restore();
 
@@ -465,7 +465,7 @@ function renderFaithfulUploadedPlan(canvas: HTMLCanvasElement, image: HTMLImageE
   ctx.restore();
 
   ctx.save();
-  ctx.strokeStyle = "rgba(255,255,255,0.78)";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
   ctx.lineWidth = 1.2;
   ctx.strokeRect(drawX, drawY, drawWidth, drawHeight);
   ctx.restore();

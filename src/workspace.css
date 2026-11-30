@@ -4,7 +4,7 @@
 .login-brand, .workspace-shell .area-topbar-brand { padding: 10px 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
 .login-brand .fenix-official-logo { width: min(260px, 100%); }
 .workspace-shell, .workspace-shell .app-main { overflow: clip !important; }
-.workspace-shell .workspace-navigation { position: sticky; top: 0; z-index: 100; background: #101116; box-shadow: 0 3px 14px #0004; }
+.workspace-shell .workspace-navigation { position: sticky; top: 0; z-index: 100; background: rgba(0, 0, 0, 1); box-shadow: 0 3px 14px #0004; }
 .workspace-shell .area-topbar { position: relative !important; height: 62px !important; min-height: 62px !important; padding: 8px 24px !important; box-shadow: none !important; }
 .workspace-shell .app-sidebar { position: relative !important; top: auto !important; box-shadow: none !important; }
 .workspace-shell .module-nav { padding: 0 20px !important; }
@@ -14,29 +14,29 @@
 .workspace-shell .area-side-pages { padding: 4px 24px 8px !important; gap: 6px !important; }
 /* Velo ai bordi: mostra che moduli e sottomenu continuano oltre il taglio. */
 .workspace-shell .area-side-pages[data-more-left="true"][data-more-right="true"],
-.workspace-shell .module-nav[data-more-left="true"][data-more-right="true"] { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }
+.workspace-shell .module-nav[data-more-left="true"][data-more-right="true"] { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); }
 .workspace-shell .area-side-pages[data-more-right="true"]:not([data-more-left="true"]),
-.workspace-shell .module-nav[data-more-right="true"]:not([data-more-left="true"]) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); }
+.workspace-shell .module-nav[data-more-right="true"]:not([data-more-left="true"]) { -webkit-mask-image: linear-gradient(to right, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #08080a calc(100% - 28px), transparent 100%); }
 .workspace-shell .area-side-pages[data-more-left="true"]:not([data-more-right="true"]),
-.workspace-shell .module-nav[data-more-left="true"]:not([data-more-right="true"]) { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px); mask-image: linear-gradient(to right, transparent 0, #000 28px); }
+.workspace-shell .module-nav[data-more-left="true"]:not([data-more-right="true"]) { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px); mask-image: linear-gradient(to right, transparent 0, #08080a 28px); }
 /* Fasi telefonata: stessa striscia orizzontale su mobile. */
-.telefonista-phase-nav[data-more-left="true"][data-more-right="true"] { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }
-.telefonista-phase-nav[data-more-right="true"]:not([data-more-left="true"]) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); }
-.telefonista-phase-nav[data-more-left="true"]:not([data-more-right="true"]) { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px); mask-image: linear-gradient(to right, transparent 0, #000 28px); }
+.telefonista-phase-nav[data-more-left="true"][data-more-right="true"] { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); }
+.telefonista-phase-nav[data-more-right="true"]:not([data-more-left="true"]) { -webkit-mask-image: linear-gradient(to right, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #08080a calc(100% - 28px), transparent 100%); }
+.telefonista-phase-nav[data-more-left="true"]:not([data-more-right="true"]) { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px); mask-image: linear-gradient(to right, transparent 0, #08080a 28px); }
 .workspace-shell .area-side-pages button { min-width: auto !important; min-height: 32px !important; padding: 0 12px !important; font-size: 11px !important; text-transform: none !important; letter-spacing: 0 !important; }
-.workspace-shell .workspace-content { padding: 16px 24px 32px !important; min-height: 0 !important; background: #0d1016 !important; }
+.workspace-shell .workspace-content { padding: 16px 24px 32px !important; min-height: 0 !important; background: rgba(0, 0, 0, 1) !important; }
 .workspace-shell .dashboard-programs { margin: 0 0 10px; gap: 6px; }
 .workspace-shell .dashboard-programs a { padding: 7px 10px; border-radius: 7px; font-size: 11px; box-shadow: none; }
 .workspace-shell .workspace-status { min-height: 28px !important; padding: 4px 0 !important; margin-bottom: 12px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
-.workspace-shell .workspace-status span { font-size: 12px !important; color: #aeb6c3 !important; }
+.workspace-shell .workspace-status span { font-size: 12px !important; color: rgba(255, 255, 255, 0.724) !important; }
 .workspace-shell .workspace-status.is-quiet { justify-content: flex-end !important; }
-.workspace-shell .module-heading { margin: 0 0 16px !important; padding: 0 0 12px !important; gap: 12px !important; border-bottom: 1px solid #ffffff16 !important; }
+.workspace-shell .module-heading { margin: 0 0 16px !important; padding: 0 0 12px !important; gap: 12px !important; border-bottom: 1px solid rgba(255, 255, 255, 0.086) !important; }
 .workspace-shell .module-heading h1 { margin: 3px 0 5px !important; font-size: 24px !important; line-height: 1.2 !important; }
 .workspace-shell .module-heading p { margin: 0 !important; font-size: 13px !important; line-height: 1.5 !important; }
 .workspace-shell .system-label { font-size: 10px !important; }
 .workspace-shell .workspace-grid { display: grid !important; grid-template-columns: repeat(12,minmax(0,1fr)) !important; gap: 14px !important; align-items: start !important; }
 .workspace-shell .workspace-grid > .workspace-grid { grid-column: 1 / -1 !important; }
-.workspace-shell .workspace-panel { min-width: 0; min-height: 0 !important; border-radius: 10px !important; background: #141820 !important; box-shadow: none !important; border: 1px solid #ffffff18 !important; overflow: hidden; }
+.workspace-shell .workspace-panel { min-width: 0; min-height: 0 !important; border-radius: 10px !important; background: rgba(0, 0, 0, 1) !important; box-shadow: none !important; border: 1px solid rgba(255, 255, 255, 0.094) !important; overflow: hidden; }
 .workspace-shell .workspace-panel > header { min-height: 44px !important; padding: 10px 14px !important; gap: 12px; background: transparent !important; }
 .workspace-shell .workspace-panel h2 { font-size: 14px !important; line-height: 1.35; }
 .workspace-shell .workspace-panel > header button { flex-shrink: 0; width: auto !important; }
@@ -48,23 +48,23 @@
 .workspace-shell .panel-filter > summary::-webkit-details-marker { display: none; }
 .workspace-shell .panel-filter > summary svg:last-child { margin-left: auto; transition: transform .15s; }
 .workspace-shell .panel-filter[open] > summary svg:last-child { transform: rotate(90deg); }
-.workspace-shell .panel-filter[open] > summary { border-bottom: 1px solid #ffffff16; }
+.workspace-shell .panel-filter[open] > summary { border-bottom: 1px solid rgba(255, 255, 255, 0.086); }
 .workspace-shell .panel-filter > summary:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
 .workspace-shell .quick-form { display: grid !important; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) !important; gap: 12px !important; padding: 14px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; align-items: end; }
-.workspace-shell .quick-form label { display: grid; gap: 5px; min-width: 0; font-size: 11px !important; letter-spacing: .02em !important; text-transform: none !important; color: #bec6d2 !important; }
-.workspace-shell .quick-form input, .workspace-shell .quick-form select, .workspace-shell .quick-form textarea { width: 100%; min-width: 0; min-height: 36px !important; padding: 7px 10px !important; border-radius: 6px !important; font-size: 13px !important; font-weight: 450 !important; line-height: 1.4 !important; background: #1d232d !important; border: 1px solid #ffffff24 !important; }
+.workspace-shell .quick-form label { display: grid; gap: 5px; min-width: 0; font-size: 11px !important; letter-spacing: .02em !important; text-transform: none !important; color: rgba(255, 255, 255, 0.784) !important; }
+.workspace-shell .quick-form input, .workspace-shell .quick-form select, .workspace-shell .quick-form textarea { width: 100%; min-width: 0; min-height: 36px !important; padding: 7px 10px !important; border-radius: 6px !important; font-size: 13px !important; font-weight: 450 !important; line-height: 1.4 !important; background: rgba(0, 0, 0, 1) !important; border: 1px solid rgba(255, 255, 255, 0.141) !important; }
 .workspace-shell .quick-form input:focus-visible, .workspace-shell .quick-form select:focus-visible, .workspace-shell .quick-form textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
 .workspace-shell .quick-form input[type=checkbox] { width: 18px; min-height: 18px !important; height: 18px; accent-color: var(--red); }
 .workspace-shell .quick-form textarea { min-height: 78px !important; resize: vertical; }
 .workspace-shell .quick-form .wide { grid-column: 1 / -1; }
 .workspace-shell .quick-form > button { justify-self: start; align-self: end; width: auto !important; min-width: 110px; }
 .workspace-shell .quick-form.structured-form { grid-template-columns: repeat(2,minmax(0,1fr)) !important; align-items: start; }
-.workspace-shell .structured-form > details { min-width: 0; padding: 12px !important; border: 1px solid #ffffff12; border-radius: 8px; background: #ffffff02; }
+.workspace-shell .structured-form > details { min-width: 0; padding: 12px !important; border: 1px solid rgba(255, 255, 255, 0.071); border-radius: 8px; background: #08080a; }
 .workspace-shell .structured-form > details > summary { cursor: pointer; font-weight: 650; font-size: 13px; margin-bottom: 10px; }
-.workspace-shell .structured-form > details > p { font-size: 12px; color: #a5afbd; margin: 0 0 12px; }
+.workspace-shell .structured-form > details > p { font-size: 12px; color: rgba(255, 255, 255, 0.694); margin: 0 0 12px; }
 .workspace-shell .structured-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 12px; }
 .workspace-shell .structured-form > button { grid-column: 1 / -1; }
-.workspace-shell .structured-form > .form-error { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border: 1px solid #f87171; border-radius: 8px; font-size: 12px; line-height: 1.5; color: #fecaca; background: #7f1d1d33; }
+.workspace-shell .structured-form > .form-error { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border: 1px solid #ff6b6b; border-radius: 8px; font-size: 12px; line-height: 1.5; color: #ff6b6b; background: rgba(127, 29, 29, 0.2); }
 .workspace-shell .table-wrap { width: 100%; overflow-x: auto; margin: 0 !important; border-radius: 0 !important; }
 .workspace-shell table { width: 100%; }
 .workspace-shell th, .workspace-shell td { padding: 10px 12px !important; font-size: 12px !important; }
@@ -99,58 +99,58 @@
 .workspace-shell .module-heading { min-height: 0 !important; }
 .workspace-shell .workspace-panel.panel-filter > summary {
   margin: 0 !important; padding: 11px 14px !important;
-  color: #e4e9f0 !important; background: transparent !important; border-radius: 0 !important;
+  color: rgba(255, 255, 255, 0.918) !important; background: transparent !important; border-radius: 0 !important;
 }
 .workspace-shell .workspace-panel.panel-filter > .filter-content { margin: 0 !important; padding: 0 !important; color: inherit !important; }
 .workspace-shell .workspace-panel > .tool-grid { margin: 0 !important; padding: 12px 14px !important; }
 .workspace-shell .workspace-panel .tool-grid .tool-button {
   display: inline-flex !important; align-items: center; gap: 8px;
-  min-height: 34px !important; background: #242b36 !important; border: 1px solid #ffffff26 !important;
+  min-height: 34px !important; background: rgba(0, 0, 0, 1) !important; border: 1px solid rgba(255, 255, 255, 0.149) !important;
 }
 .workspace-shell .workspace-panel .tool-grid .tool-button > svg:last-child { display: none; }
 .workspace-shell .workspace-panel > .quick-form { margin: 0 !important; padding: 14px !important; }
 .workspace-shell .workspace-panel > .table-wrap { margin: 0 !important; padding: 0 !important; }
 .workspace-shell .workspace-panel > header { margin: 0 !important; }
 .workspace-shell .workspace-panel > .pipeline { margin: 0 !important; padding: 14px !important; gap: 10px !important; }
-.workspace-shell .pipeline > div { min-width: 0; padding: 12px !important; border-radius: 8px !important; background: #1d232d !important; color: #e4e9f0 !important; border: 1px solid #ffffff18 !important; box-shadow: none !important; }
-.workspace-shell .pipeline span, .workspace-shell .pipeline small { color: #bec6d2 !important; }
-.workspace-shell .pipeline strong { color: #f8f8fa !important; }
+.workspace-shell .pipeline > div { min-width: 0; padding: 12px !important; border-radius: 8px !important; background: rgba(0, 0, 0, 1) !important; color: rgba(255, 255, 255, 0.918) !important; border: 1px solid rgba(255, 255, 255, 0.094) !important; box-shadow: none !important; }
+.workspace-shell .pipeline span, .workspace-shell .pipeline small { color: rgba(255, 255, 255, 0.784) !important; }
+.workspace-shell .pipeline strong { color: rgba(255, 255, 255, 0.976) !important; }
 @media(max-width:600px) {
   .workspace-shell .quick-form input, .workspace-shell .quick-form select, .workspace-shell .quick-form textarea { font-size: 16px !important; min-height: 40px !important; }
   .workspace-shell .quick-form input[type=checkbox] { min-height: 18px !important; }
 }
 .workspace-shell .workspace-panel > .census-phase-grid { padding: 12px 14px !important; margin: 0 !important; display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 10px; }
-.workspace-shell .census-phase-grid > article { padding: 12px !important; min-height: 0 !important; background: #1d232d !important; border: 1px solid #ffffff18 !important; border-radius: 8px !important; box-shadow: none !important; }
-.workspace-shell .census-phase-grid > article.active { border-color: var(--red) !important; background: #322128 !important; }
-.workspace-shell .census-phase-grid strong { color: #f8f8fa !important; font-size: 22px !important; }
-.workspace-shell .census-phase-grid small { color: #bec6d2 !important; font-size: 12px !important; line-height: 1.4; }
+.workspace-shell .census-phase-grid > article { padding: 12px !important; min-height: 0 !important; background: rgba(0, 0, 0, 1) !important; border: 1px solid rgba(255, 255, 255, 0.094) !important; border-radius: 8px !important; box-shadow: none !important; }
+.workspace-shell .census-phase-grid > article.active { border-color: var(--red) !important; background: #7f1d1d !important; }
+.workspace-shell .census-phase-grid strong { color: rgba(255, 255, 255, 0.976) !important; font-size: 22px !important; }
+.workspace-shell .census-phase-grid small { color: rgba(255, 255, 255, 0.784) !important; font-size: 12px !important; line-height: 1.4; }
 .workspace-shell .filter-content > .filter-reset { margin: 12px 14px 0; }
 
 /* --- Censimento mixabile: colonna strumenti + area di lavoro --- */
 .workspace-shell .census-mix-shell { display: grid; grid-template-columns: 208px minmax(0,1fr); gap: 14px; align-items: start; }
-.workspace-shell .census-sites { position: sticky; top: 76px; display: grid; gap: 4px; padding: 12px 10px; border: 1px solid #ffffff18; border-radius: 10px; background: #141820; }
-.workspace-shell .census-sites-title { margin: 0 0 6px; padding: 0 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #8b95a4; }
-.workspace-shell .census-site-link { display: flex !important; align-items: center; gap: 8px; width: 100% !important; justify-content: flex-start !important; padding: 9px 10px !important; min-height: 38px !important; border-radius: 7px !important; background: transparent !important; box-shadow: none !important; color: #cdd4de !important; text-align: left; text-decoration: none !important; }
+.workspace-shell .census-sites { position: sticky; top: 76px; display: grid; gap: 4px; padding: 12px 10px; border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 10px; background: rgba(0, 0, 0, 1); }
+.workspace-shell .census-sites-title { margin: 0 0 6px; padding: 0 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.594); }
+.workspace-shell .census-site-link { display: flex !important; align-items: center; gap: 8px; width: 100% !important; justify-content: flex-start !important; padding: 9px 10px !important; min-height: 38px !important; border-radius: 7px !important; background: transparent !important; box-shadow: none !important; color: rgba(255, 255, 255, 0.837) !important; text-align: left; text-decoration: none !important; }
 /* Solo l'etichetta si accorcia con i puntini: il suggerimento va a capo. */
 .workspace-shell .census-site-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .workspace-shell .census-site-link svg:last-child:not(:first-child) { opacity: .55; flex: 0 0 auto; }
-.workspace-shell .census-site-link:hover, .workspace-shell .census-site-link:focus-visible { background: #ffffff0f !important; color: #fff !important; }
-.workspace-shell .census-site-link.is-active { background: #ffffff1a !important; color: #fff !important; box-shadow: inset 2px 0 0 var(--red) !important; }
+.workspace-shell .census-site-link:hover, .workspace-shell .census-site-link:focus-visible { background: rgba(255, 255, 255, 0.059) !important; color: #ffffff !important; }
+.workspace-shell .census-site-link.is-active { background: rgba(255, 255, 255, 0.102) !important; color: #ffffff !important; box-shadow: inset 2px 0 0 var(--red) !important; }
 /* Suggerimento della voce: compare subito, dentro l'app, accanto alla colonna. */
 .workspace-shell .census-site-link { position: relative; }
-.workspace-shell .census-site-hint { position: absolute; left: calc(100% + 10px); top: 0; z-index: 30; display: none; width: 250px; overflow: visible; white-space: normal; padding: 9px 11px; border: 1px solid #ffffff20; border-radius: 8px; background: #0b0e13; box-shadow: 0 12px 32px #00000066; color: #d7dee7; font-size: 11.5px; line-height: 1.55; text-align: left; }
+.workspace-shell .census-site-hint { position: absolute; left: calc(100% + 10px); top: 0; z-index: 30; display: none; width: 250px; overflow: visible; white-space: normal; padding: 9px 11px; border: 1px solid rgba(255, 255, 255, 0.125); border-radius: 8px; background: rgba(0, 0, 0, 1); box-shadow: 0 12px 32px #08080a; color: rgba(255, 255, 255, 0.875); font-size: 11.5px; line-height: 1.55; text-align: left; }
 .workspace-shell .census-site-hint.is-open { display: block; }
 /* Strumento che non può stare in una pagina: si legge prima di aprirlo. */
-.workspace-shell .census-site-tag { flex: 0 0 auto; padding: 1px 5px; border: 1px solid #f0c67455; border-radius: 4px; background: #f0c6741f; color: #f0c674; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+.workspace-shell .census-site-tag { flex: 0 0 auto; padding: 1px 5px; border: 1px solid rgba(255, 107, 107, 0.333); border-radius: 4px; background: rgba(255, 107, 107, 0.122); color: #ff6b6b; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
 .workspace-shell .census-mix-main { min-width: 0; }
 .workspace-shell .census-mix-shell.is-split .census-mix-main { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,340px); gap: 14px; align-items: start; }
-.workspace-shell .census-site-panel { display: flex; flex-direction: column; min-width: 0; border: 1px solid #ffffff18; border-radius: 10px; background: #141820; overflow: hidden; }
-.workspace-shell .census-site-panel > header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #ffffff16; }
+.workspace-shell .census-site-panel { display: flex; flex-direction: column; min-width: 0; border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 10px; background: rgba(0, 0, 0, 1); overflow: hidden; }
+.workspace-shell .census-site-panel > header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.086); }
 .workspace-shell .census-site-panel > header strong { font-size: 13px; }
-.workspace-shell .census-site-panel > header span { font-size: 11px; color: #9aa4b2; }
+.workspace-shell .census-site-panel > header span { font-size: 11px; color: rgba(255, 255, 255, 0.651); }
 .workspace-shell .census-site-actions { display: flex; gap: 8px; margin-left: auto; }
-.workspace-shell .census-site-actions a, .workspace-shell .census-site-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px !important; padding: 5px 10px !important; border-radius: 6px !important; font-size: 11px !important; background: #ffffff0f !important; color: #dbe2ea !important; text-decoration: none; }
-.workspace-shell .census-site-frame { width: 100%; height: clamp(560px, calc(100svh - 190px), 940px); border: 0; background: #fff; }
+.workspace-shell .census-site-actions a, .workspace-shell .census-site-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px !important; padding: 5px 10px !important; border-radius: 6px !important; font-size: 11px !important; background: rgba(255, 255, 255, 0.059) !important; color: rgba(255, 255, 255, 0.888) !important; text-decoration: none; }
+.workspace-shell .census-site-frame { width: 100%; height: clamp(560px, calc(100svh - 190px), 940px); border: 0; background: #ffffff; }
 /* Strumento incorporato: il sito prende l'area di lavoro, il gestionale la colonna. */
 .workspace-shell .census-mix-shell.is-embed-split .census-mix-main { grid-template-columns: minmax(0,1fr) minmax(0,380px); }
 .workspace-shell .census-analysis { min-width: 0; max-height: 78vh; overflow-y: auto; }
@@ -172,27 +172,27 @@
 }
 /* Barra azioni dentro un pannello */
 .workspace-shell .panel-toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 0; }
-.workspace-shell .toolbar-button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px !important; padding: 6px 12px !important; border-radius: 7px !important; font-size: 11px !important; background: #ffffff0f !important; color: #dbe2ea !important; }
-.workspace-shell .toolbar-button:hover, .workspace-shell .toolbar-button:focus-visible { background: #ffffff1f !important; color: #fff !important; }
+.workspace-shell .toolbar-button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px !important; padding: 6px 12px !important; border-radius: 7px !important; font-size: 11px !important; background: rgba(255, 255, 255, 0.059) !important; color: rgba(255, 255, 255, 0.888) !important; }
+.workspace-shell .toolbar-button:hover, .workspace-shell .toolbar-button:focus-visible { background: rgba(255, 255, 255, 0.122) !important; color: #ffffff !important; }
 /* Mappa immobiliare */
 .workspace-shell .property-map { display: grid; gap: 12px; padding: 12px 14px 14px; }
-.workspace-shell .property-map-canvas { width: 100%; height: min(68vh, 720px); border-radius: 8px; border: 1px solid #ffffff18; background: #e9edf2; overflow: hidden; }
+.workspace-shell .property-map-canvas { width: 100%; height: min(68vh, 720px); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.094); background: rgba(255, 255, 255, 0.931); overflow: hidden; }
 .workspace-shell .property-map-canvas:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.workspace-shell .property-map-pin { display: block; width: 16px; height: 16px; padding: 0; margin: 0; appearance: none; border-radius: 50%; background: var(--red); border: 2px solid #0d1016; box-shadow: 0 0 0 2px #ffffff88; cursor: pointer; }
+.workspace-shell .property-map-pin { display: block; width: 16px; height: 16px; padding: 0; margin: 0; appearance: none; border-radius: 50%; background: var(--red); border: 2px solid rgba(0, 0, 0, 1); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.533); cursor: pointer; }
 .workspace-shell .property-map-pin:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.workspace-shell .property-map-credit { margin: 0; font-size: 11px; color: #9aa4b2; }
-.workspace-shell .property-map-credit a { color: #cbd5e1; text-decoration: underline; }
-.workspace-shell .property-map-empty, .workspace-shell .property-map-message { margin: 0; font-size: 12px; color: #b9c2cf; }
-.workspace-shell .property-map-message { color: #f0c674; }
-.workspace-shell .property-map-missing { display: grid; gap: 8px; padding: 12px; border: 1px solid #ffffff12; border-radius: 8px; background: #ffffff04; }
+.workspace-shell .property-map-credit { margin: 0; font-size: 11px; color: rgba(255, 255, 255, 0.651); }
+.workspace-shell .property-map-credit a { color: rgba(255, 255, 255, 0.839); text-decoration: underline; }
+.workspace-shell .property-map-empty, .workspace-shell .property-map-message { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.769); }
+.workspace-shell .property-map-message { color: #ff6b6b; }
+.workspace-shell .property-map-missing { display: grid; gap: 8px; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.071); border-radius: 8px; background: rgba(255, 255, 255, 0.016); }
 .workspace-shell .property-map-missing > strong { font-size: 12px; }
 .workspace-shell .property-map-missing ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.workspace-shell .property-map-missing li { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #c7cfda; }
+.workspace-shell .property-map-missing li { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.818); }
 .workspace-shell .property-map-missing li span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .workspace-shell .property-map-missing li button { flex: 0 0 auto; min-height: 30px !important; padding: 5px 10px !important; font-size: 11px !important; }
 .workspace-shell .property-map-missing li .property-map-actions { flex: 0 0 auto; display: flex; gap: 6px; overflow: visible; }
 .workspace-shell .property-map-canvas.is-placing, .workspace-shell .property-map-canvas.is-placing .maplibregl-canvas { cursor: crosshair; }
-.workspace-shell .property-map-hint { margin: 0; font-size: 12px; color: #f0c674; }
+.workspace-shell .property-map-hint { margin: 0; font-size: 12px; color: #ff6b6b; }
 .workspace-shell .maplibregl-ctrl-attrib { font-size: 10px; }
 .workspace-shell .maplibregl-popup-content { font: inherit; font-size: 12px; padding: 8px 10px; }
 .workspace-shell .maplibregl-ctrl-group button { min-height: 0 !important; }
@@ -251,35 +251,35 @@
 .workspace-shell .census-cyborg-view[hidden] { display: none; }
 .workspace-shell .census-cyborg-view.is-column .cyborg-frame { height: max(560px, calc(100svh - 320px)); }
 /* Riquadro di un sito che vieta di essere incorniciato: spiega e offre la scheda. */
-.workspace-shell .census-site-blocked { display: grid; gap: 12px; justify-items: start; padding: 26px 22px; font-size: 12.5px; line-height: 1.6; color: #b9c2cf; }
-.workspace-shell .census-site-blocked-icon { color: #f0c674; }
-.workspace-shell .census-site-blocked > strong { font-size: 13.5px; color: #fff; }
+.workspace-shell .census-site-blocked { display: grid; gap: 12px; justify-items: start; padding: 26px 22px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.769); }
+.workspace-shell .census-site-blocked-icon { color: #ff6b6b; }
+.workspace-shell .census-site-blocked > strong { font-size: 13.5px; color: #ffffff; }
 .workspace-shell .census-site-blocked p { margin: 0; max-width: 62ch; }
-.workspace-shell .census-site-blocked code { font-size: 11.5px; color: #f0c674; }
-.workspace-shell .census-site-blocked > a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px !important; padding: 7px 14px !important; border-radius: 7px !important; background: var(--red) !important; color: #fff !important; font-size: 12px !important; text-decoration: none; }
-.workspace-shell .census-site-blocked-note { font-size: 11.5px; color: #8b95a4; }
-.workspace-shell .cyborg-workspace { border: 1px solid #ffffff18; border-radius: 10px; overflow: hidden; background: #141820; }
+.workspace-shell .census-site-blocked code { font-size: 11.5px; color: #ff6b6b; }
+.workspace-shell .census-site-blocked > a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px !important; padding: 7px 14px !important; border-radius: 7px !important; background: var(--red) !important; color: #ffffff !important; font-size: 12px !important; text-decoration: none; }
+.workspace-shell .census-site-blocked-note { font-size: 11.5px; color: rgba(255, 255, 255, 0.594); }
+.workspace-shell .cyborg-workspace { border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 10px; overflow: hidden; background: rgba(0, 0, 0, 1); }
 .workspace-shell .cyborg-workspace > header, .workspace-shell .cyborg-import-preview, .workspace-shell .cyborg-local-db, .workspace-shell .cyborg-sessions, .workspace-shell .cyborg-automation { padding: 16px; }
-.workspace-shell .cyborg-local-db, .workspace-shell .cyborg-sessions, .workspace-shell .cyborg-automation { border-top: 1px solid #ffffff18; display: grid; gap: 10px; }
+.workspace-shell .cyborg-local-db, .workspace-shell .cyborg-sessions, .workspace-shell .cyborg-automation { border-top: 1px solid rgba(255, 255, 255, 0.094); display: grid; gap: 10px; }
 .workspace-shell .cyborg-workspace h3 { margin: 0; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
 .workspace-shell .cyborg-workspace p { font-size: 12px; line-height: 1.6; margin: 0; }
-.workspace-shell .cyborg-workspace button { margin: 4px 8px 4px 0; padding: 8px 12px; border: 1px solid #ffffff30; border-radius: 6px; color: inherit; background: #ffffff10; cursor: pointer; }
+.workspace-shell .cyborg-workspace button { margin: 4px 8px 4px 0; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.188); border-radius: 6px; color: inherit; background: rgba(255, 255, 255, 0.063); cursor: pointer; }
 .workspace-shell .cyborg-workspace button:disabled { opacity: 0.45; cursor: not-allowed; }
-.workspace-shell .cyborg-workspace input[type="text"] { margin-left: 6px; padding: 7px 10px; border: 1px solid #ffffff30; border-radius: 6px; color: inherit; background: #0f172a; font-size: 12px; }
+.workspace-shell .cyborg-workspace input[type="text"] { margin-left: 6px; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, 0.188); border-radius: 6px; color: inherit; background: rgba(0, 0, 0, 1); font-size: 12px; }
 .workspace-shell .cyborg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.workspace-shell .cyborg-import-preview { border-block: 1px solid #38bdf8; }
-.workspace-shell .cyborg-table-wrap { overflow: auto; max-height: 420px; border: 1px solid #ffffff18; border-radius: 8px; }
+.workspace-shell .cyborg-import-preview { border-block: 1px solid rgba(255, 255, 255, 0.596); }
+.workspace-shell .cyborg-table-wrap { overflow: auto; max-height: 420px; border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 8px; }
 .workspace-shell .cyborg-records-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-.workspace-shell .cyborg-records-table th, .workspace-shell .cyborg-records-table td { padding: 6px 8px; border-bottom: 1px solid #ffffff12; text-align: left; white-space: nowrap; }
-.workspace-shell .cyborg-records-table th { position: sticky; top: 0; background: #1b2130; }
+.workspace-shell .cyborg-records-table th, .workspace-shell .cyborg-records-table td { padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.071); text-align: left; white-space: nowrap; }
+.workspace-shell .cyborg-records-table th { position: sticky; top: 0; background: rgba(0, 0, 0, 1); }
 .workspace-shell .cyborg-session-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.workspace-shell .cyborg-session-list li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid #ffffff18; border-radius: 8px; background: #10151d; }
+.workspace-shell .cyborg-session-list li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 8px; background: rgba(0, 0, 0, 1); }
 .workspace-shell .cyborg-session-list li > div:first-child { display: grid; gap: 2px; font-size: 12px; }
-.workspace-shell .cyborg-frame { width: 100%; height: max(720px, calc(100svh - 260px)); border: 0; background: #0f172a; }
+.workspace-shell .cyborg-frame { width: 100%; height: max(720px, calc(100svh - 260px)); border: 0; background: rgba(0, 0, 0, 1); }
 
 .workspace-shell .vault-archive { display: grid; gap: 22px; min-width: 0; }
 .workspace-shell .vault-form { display: grid; gap: 16px; }
-.workspace-shell .vault-step { display: grid; gap: 12px; padding: 16px; border: 1px solid #ffffff18; border-radius: 10px; background: #141820; }
+.workspace-shell .vault-step { display: grid; gap: 12px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 10px; background: rgba(0, 0, 0, 1); }
 .workspace-shell .vault-step h3,
 .workspace-shell .vault-section h3 { margin: 0; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
 .workspace-shell .vault-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -291,9 +291,9 @@
 .workspace-shell .vault-section-head { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
 .workspace-shell .vault-section-head small { font-size: 11px; opacity: 0.7; }
 .workspace-shell .vault-feedback { margin: 0; padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.6; }
-.workspace-shell .vault-feedback.error { border: 1px solid #f87171; color: #fecaca; background: #7f1d1d33; }
-.workspace-shell .vault-feedback.ok { border: 1px solid #4ade80; color: #bbf7d0; background: #14532d33; }
-.workspace-shell .vault-warning { margin: 0; font-size: 12px; line-height: 1.6; color: #fde68a; }
+.workspace-shell .vault-feedback.error { border: 1px solid #ff6b6b; color: #ff6b6b; background: rgba(127, 29, 29, 0.2); }
+.workspace-shell .vault-feedback.ok { border: 1px solid rgba(255, 255, 255, 0.58); color: rgba(255, 255, 255, 0.851); background: rgba(0, 0, 0, 0.2); }
+.workspace-shell .vault-warning { margin: 0; font-size: 12px; line-height: 1.6; color: #ff6b6b; }
 
 /* Prossimi passi: card a tutta larghezza sopra la dashboard di Oggi. */
 .workspace-shell .area-actions-card { margin: 0 0 16px; }
@@ -301,20 +301,20 @@
 
 /* Anteprima della migrazione: conteggi e dettaglio prima di applicare. */
 .workspace-shell .migration-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; padding: 12px 0 4px; }
-.workspace-shell .migration-stat { padding: 10px 12px; border: 1px solid #ffffff18; border-radius: 8px; background: #1d232d; }
-.workspace-shell .migration-stat strong { display: block; font-size: 20px; line-height: 1.1; color: #f8f8fa; }
-.workspace-shell .migration-stat span { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #9aa4b2; }
+.workspace-shell .migration-stat { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 8px; background: rgba(0, 0, 0, 1); }
+.workspace-shell .migration-stat strong { display: block; font-size: 20px; line-height: 1.1; color: rgba(255, 255, 255, 0.976); }
+.workspace-shell .migration-stat span { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.651); }
 .workspace-shell .migration-detail { display: grid; gap: 4px; padding: 4px 0 12px; }
-.workspace-shell .migration-detail h3 { margin: 8px 0 0; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #9aa4b2; }
-.workspace-shell .migration-detail ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12px; color: #dbe2ea; }
-.workspace-shell .migration-detail p { margin: 6px 0 0; font-size: 12px; color: #dbe2ea; }
+.workspace-shell .migration-detail h3 { margin: 8px 0 0; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.651); }
+.workspace-shell .migration-detail ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12px; color: rgba(255, 255, 255, 0.888); }
+.workspace-shell .migration-detail p { margin: 6px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.888); }
 .workspace-shell .migration-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 2px; }
-.workspace-shell .migration-actions .toolbar-button.is-primary { background: var(--red) !important; color: #fff !important; border-color: transparent !important; }
+.workspace-shell .migration-actions .toolbar-button.is-primary { background: var(--red) !important; color: #ffffff !important; border-color: transparent !important; }
 
 /* Riepilogo economico: importi a destra e incolonnati (cifre a larghezza fissa). */
 .workspace-shell .table-wrap .align-right { text-align: right !important; font-variant-numeric: tabular-nums; }
 /* La riga Totale chiude la tabella invece di mescolarsi ai dati. */
-.workspace-shell .table-wrap tr.row-total td { border-top: 1px solid #ffffff2e !important; font-weight: 700 !important; color: #f8f8fa !important; }
+.workspace-shell .table-wrap tr.row-total td { border-top: 1px solid rgba(255, 255, 255, 0.18) !important; font-weight: 700 !important; color: rgba(255, 255, 255, 0.976) !important; }
 /* Postilla del pannello: piu' piccola e attaccata alla tabella che spiega.
    Il grigio attenuato arriva gia' dalla regola dei paragrafi nei pannelli. */
 .workspace-shell .panel-note { margin: 8px 14px 12px !important; font-size: 11px !important; line-height: 1.5; }
