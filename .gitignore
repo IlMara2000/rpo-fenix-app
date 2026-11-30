@@ -1,23 +1,36 @@
 node_modules/
 dist/
-.vercel/
-.playwright-cli/
-test-results/
-.DS_Store
-*.log
-.env*
-!.env.example
-
-__pycache__/
-*.py[cod]
-output/
-
-# backup locali pre-consolidazione
-.backup-*.tar.gz
-
-# artefatti locali degli strumenti
 .freebuff/
+.env
+.env.local
+.env.production.local
+.env.test
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.ico
+*.ttf
+*.woff
+*.woff2
+*.eot
+*.otf
+*.wasm
+*.map
+*.har
+public/.DS_Store
+src/.DS_Store
+__pycache__/
+.pytest_cache/
+.cypress/
+tests/__pycache__/
+.server/
+.vercel/
 .cloud-attachments/
+.backup-consolidazione-*
 
-# Esportazioni reali da Area159: dati personali, restano su questo computer
-imports/
+# Script di verifica temporanei (non parte del prodotto)
+scripts/check-authenticated-shells.js
+scripts/verifica-suite-crm.html
