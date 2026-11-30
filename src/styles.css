@@ -4463,6 +4463,10 @@ td {
 
 .rpo-footer {
   margin-top: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   color: rgba(255, 255, 255, 0.2);
   font-size: 0.58rem;
   font-weight: 850;

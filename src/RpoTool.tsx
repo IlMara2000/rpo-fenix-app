@@ -581,6 +581,7 @@ export function RpoTool({ onNavigate }: RpoToolProps) {
 
       <footer className="rpo-footer">
         <span>Fenix Group © 2026</span>
+        <span>·</span>
         <a href="/cookie">Cookie</a>
       </footer>
     </main>
