@@ -928,6 +928,22 @@ p {
   margin: 0;
 }
 
+body .site-shell h2,
+body .site-shell h3,
+body .site-shell p,
+body .footer-legal,
+body .login-legal,
+body .legal-footer-links,
+body .legal-footer-links a,
+body .form-hint,
+body .footer-legal a {
+  margin: 0 0 0.5em;
+}
+
+body .site-shell h2,
+body .site-shell h3 {
+  line-height: 1.18;
+}
 h1 {
   margin-top: 20px;
   font-size: clamp(3.4rem, 5.3vw, 5.8rem);
@@ -1575,6 +1591,8 @@ textarea:focus {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .privacy-check a:hover,
@@ -10965,6 +10983,7 @@ tbody tr:hover {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
+  margin: 0 0 0.5em;
 }
 
 /* ------------------------------------------------------------------
