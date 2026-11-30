@@ -27,3 +27,15 @@ export async function authHeaders(): Promise<Record<string, string>> {
   }
   return { Authorization: `Bearer ${token}` };
 }
+
+/**
+ * Header per gli endpoint RPO, che accettano anche un ospite.
+ * Senza sessione restituisce {}: decide il server (200 o 401).
+ * authHeaders() resta quella che lancia, per gli strumenti che
+ * richiedono un account: lì l'errore immediato è voluto.
+ */
+export async function publicAuthHeaders(): Promise<Record<string, string>> {
+  const session = supabase ? await supabase.auth.getSession() : null;
+  const token = session?.data.session?.access_token;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}

@@ -106,6 +106,8 @@ import "./workspace.css";
 import "./luxury-glass.css";
 import { PlanimetrieTool } from "./PlanimetrieTool";
 import { RpoTool } from "./RpoTool";
+import { rendersForGuest, requiresSession } from "./routePolicy";
+import { SessionProvider } from "./session";
 import { TelefonistaTool } from "./TelefonistaTool";
 import { PwsTool } from "./PwsTool";
 import {
@@ -1404,7 +1406,7 @@ function AuthBoundary({ children, path, navigate }: {
   }, [revision]);
   useEffect(() => {
     if (checking) return;
-    if (!user && path !== "/login") {
+    if (!user && requiresSession(path)) {
       if (/^\/(crm|pws|rpo|telefonista|planimetrie)(\/|$)/i.test(path) || pageForPath(path)) {
         setReturnTo(window.location.pathname + window.location.search + window.location.hash);
       }
@@ -1414,9 +1416,10 @@ function AuthBoundary({ children, path, navigate }: {
     }
   }, [checking, user, path, returnTo]);
   if (checking || (user && (path === "/login" || path === "/"))) return <main className="login-screen">Verifica accesso…</main>;
+  if (!user && rendersForGuest(path)) return <SessionProvider hasSession={false}>{children}</SessionProvider>;
   if (!user) return <LoginScreen notice="Accedi per usare Fenix Suite."
     onSuccess={() => setRevision(value => value + 1)} />;
-  return <div key={`${user.id}:${user.role}`}>{children}</div>;
+  return <div key={`${user.id}:${user.role}`}><SessionProvider hasSession>{children}</SessionProvider></div>;
 }
 
 function AppRouter() {
@@ -1620,6 +1623,14 @@ function AccessSection({ onLogin }: { onLogin: () => void }) {
         </p>
       </div>
       <div className="access-grid">
+        <a className="access-card access-card-button" href="/rpo">
+          <span className="access-icon" aria-hidden="true">
+            <ShieldCheck size={26} strokeWidth={1.8} />
+          </span>
+          <span>
+            <strong>RPO TOOL</strong>
+          </span>
+        </a>
         <button
           className="access-card access-card-button"
           type="button"
@@ -2390,6 +2401,11 @@ function LoginScreen({
             </p>
           </form>
         )}
+        <a className="rpo-entry-link" href="/rpo">
+          <ShieldCheck size={18} />
+          RPO TOOL
+          <span>si apre senza account</span>
+        </a>
       </section>
     </main>
   );

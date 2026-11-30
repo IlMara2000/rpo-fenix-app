@@ -96,6 +96,18 @@ def require_active_user(headers):
     return {"id": str(user_id), "email": user.get("email") or ""}
 
 
+def optional_active_user(headers):
+    """Come require_active_user, ma senza token restituisce None (ospite).
+
+    Con un token presente la verifica resta identica: sessione valida e
+    profilo con status "Attivo". Un ospite non ha un token, non un token rotto:
+    se il token c'è ed è scaduto, la risposta è 401 come prima.
+    """
+    if not _bearer_token(headers):
+        return None
+    return require_active_user(headers)
+
+
 def send_auth_error(handler, error):
     body = json.dumps({"error": error.message}).encode("utf-8")
     handler.send_response(error.status_code)

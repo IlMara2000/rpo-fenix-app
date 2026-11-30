@@ -1668,6 +1668,88 @@ textarea:focus {
   box-shadow: var(--shadow);
 }
 
+/* Accesso diretto a RPO TOOL dalla schermata di accesso. */
+.rpo-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line-red);
+  border-radius: 999px;
+  color: #ffffff;
+  background: rgba(14, 15, 19, 0.72);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.rpo-entry-link:hover,
+.rpo-entry-link:focus-visible {
+  background: rgba(201, 79, 79, 0.2);
+}
+
+/* Il sottotitolo dice all'ospite che non servono credenziali: testo
+   normale, separato da un bordo sottile, senza maiuscole forzate. */
+.rpo-entry-link span {
+  padding-left: 0.6rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.78;
+}
+
+/* Sotto i 580px la pillola non ci sta: diventa un blocco a due righe. */
+@media (max-width: 580px) {
+  .rpo-entry-link {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+    padding: 0.6rem 1rem;
+    border-radius: 18px;
+    text-align: center;
+  }
+
+  .rpo-entry-link span {
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* Il pannello è una griglia a due colonne: da ultimo figlio, il link
+   occupa una riga propria, sotto copy e form. Niente order: la posizione
+   in DOM è già quella visiva, quindi la tabulazione resta coerente. */
+.login-panel > .rpo-entry-link {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+/* Le card erano pensate per <button>: l'ancora ha bisogno di due righe. */
+a.access-card {
+  font: inherit;
+  text-decoration: none;
+}
+
+/* Logo non interattivo in RPO (ospite o sessione non nota): stessa misura
+   del logo-pulsante, altrimenti si renderizza a dimensione naturale. */
+.rpo-logo-static {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rpo-logo-static img {
+  width: min(100%, 280px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.8));
+}
+
 .login-copy {
   display: grid;
   align-content: center;

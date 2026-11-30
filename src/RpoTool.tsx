@@ -21,7 +21,8 @@ import {
   type DividerResult,
   type SplitterResult,
 } from "./rpoLogic";
-import { authHeaders } from "./lib/supabase";
+import { publicAuthHeaders } from "./lib/supabase";
+import { useHasSession } from "./session";
 
 async function responseError(response: Response): Promise<string> {
   const text = await response.text();
@@ -44,8 +45,6 @@ type ToolStatus = {
 type RpoToolProps = {
   onNavigate: (path: string) => void;
 };
-
-const showRpoLinkedTools = false;
 
 const tutorialCopy = [
   {
@@ -91,6 +90,11 @@ export function RpoTool({ onNavigate }: RpoToolProps) {
     tone: "idle",
   });
   const [loading, setLoading] = useState(false);
+
+  // RPO si apre anche senza sessione: il valore arriva da AuthBoundary e, qui
+  // dentro, è già noto al primo render (nessun link che compare in ritardo).
+  const hasSession = useHasSession();
+  const showRpoLinkedTools = hasSession === true;
   const [tutorialStep, setTutorialStep] = useState<number | null>(null);
 
   const [converterFile, setConverterFile] = useState<File | null>(null);
@@ -164,7 +168,7 @@ export function RpoTool({ onNavigate }: RpoToolProps) {
       formData.append("excel", converterFile);
       const response = await fetch("/api/converter", {
         method: "POST",
-        headers: await authHeaders(),
+        headers: await publicAuthHeaders(),
         body: formData,
       });
 
@@ -190,7 +194,7 @@ export function RpoTool({ onNavigate }: RpoToolProps) {
       formData.append("output", "txt");
       const response = await fetch("/api/converter", {
         method: "POST",
-        headers: await authHeaders(),
+        headers: await publicAuthHeaders(),
         body: formData,
       });
 
@@ -215,7 +219,7 @@ export function RpoTool({ onNavigate }: RpoToolProps) {
       formData.append("txt", txtZipFile);
       const response = await fetch("/api/converter", {
         method: "POST",
-        headers: await authHeaders(),
+        headers: await publicAuthHeaders(),
         body: formData,
       });
 
@@ -274,7 +278,7 @@ export function RpoTool({ onNavigate }: RpoToolProps) {
       formData.append("excel", scannerExcel);
       const response = await fetch("/api/scanner", {
         method: "POST",
-        headers: await authHeaders(),
+        headers: await publicAuthHeaders(),
         body: formData,
       });
 
@@ -295,14 +299,22 @@ export function RpoTool({ onNavigate }: RpoToolProps) {
 
   return (
     <main className="rpo-shell" data-tour-open={tutorialOpen ? "true" : "false"}>
-      <button className="rpo-back-button" type="button" onClick={() => onNavigate("/")}>
-        <ArrowLeft size={16} />
-        Torna indietro
-      </button>
-      <header className="rpo-header">
-        <button className="rpo-logo-button" type="button" onClick={() => onNavigate("/")}>
-          <img src="/logo.png" alt="Fenix Group" />
+      {hasSession === true ? (
+        <button className="rpo-back-button" type="button" onClick={() => onNavigate("/")}>
+          <ArrowLeft size={16} />
+          Torna indietro
         </button>
+      ) : null}
+      <header className="rpo-header">
+        {hasSession === true ? (
+          <button className="rpo-logo-button" type="button" onClick={() => onNavigate("/")}>
+            <img src="/logo.png" alt="Fenix Group" />
+          </button>
+        ) : (
+          <span className="rpo-logo-static">
+            <img src="/logo.png" alt="Fenix Group" />
+          </span>
+        )}
         <div className="rpo-status" data-tone={status.tone} ref={statusRef}>
           {loading ? <Loader2 size={18} className="spin" /> : <CheckCircle2 size={18} />}
           <span>{status.message}</span>
