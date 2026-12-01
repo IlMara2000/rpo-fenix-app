@@ -10220,10 +10220,13 @@ tbody tr:hover {
     linear-gradient(180deg, #7f1d1d 0, rgba(0, 0, 0, 1) 260px, rgba(0, 0, 0, 1) 100%) !important;
 }
 
+@media (max-width: 1024px) {
 .workspace-shell .app-main {
   display: block !important;
 }
+}
 
+@media (max-width: 1024px) {
 .workspace-shell .area-topbar {
   position: sticky !important;
   top: 0 !important;
@@ -10243,6 +10246,7 @@ tbody tr:hover {
   box-shadow: 0 18px 44px #08080a !important;
   backdrop-filter: blur(18px) !important;
   margin-bottom: 0 !important;
+}
 }
 
 /* Un solo elenco di moduli (nella barra laterale): qui resta solo il menu programmi. */
@@ -10332,6 +10336,7 @@ tbody tr:hover {
   text-transform: uppercase !important;
 }
 
+@media (max-width: 1024px) {
 .workspace-shell .area-workspace-frame {
   display: block !important;
   min-height: calc(100vh - 76px) !important;
@@ -10359,11 +10364,13 @@ tbody tr:hover {
   box-shadow: 0 18px 38px #08080a !important;
   overflow: hidden !important;
 }
+}
 
 .workspace-shell .area-user-card {
   display: none !important;
 }
 
+@media (max-width: 1024px) {
 .workspace-shell .module-nav {
   display: flex !important;
   flex-direction: row !important;
@@ -10421,6 +10428,7 @@ tbody tr:hover {
   overflow: visible !important;
   text-overflow: clip !important;
   white-space: normal !important;
+}
 }
 
 .workspace-shell .area-side-pages {
@@ -10847,6 +10855,7 @@ tbody tr:hover {
 
 /* Program shortcuts remain separate from CRM navigation. */
 
+@media (max-width: 1024px) {
 /* Compact module navigation; labels appear on hover and keyboard focus. */
 .workspace-shell .module-nav button {
   flex: 0 0 auto !important;
@@ -10870,6 +10879,7 @@ tbody tr:hover {
 .workspace-shell .module-nav button:focus-visible {
   outline: 2px solid var(--red) !important;
   outline-offset: -3px !important;
+}
 }
 
 /* Documenti legali (privacy, termini, note legali) */
