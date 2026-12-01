@@ -6,14 +6,77 @@
 .workspace-shell, .workspace-shell .app-main { overflow: clip !important; }
 .workspace-shell { min-width: 0; }
 .workspace-shell .area-workspace-frame { min-width: 0; }
-.workspace-shell .workspace-navigation { position: sticky; top: 0; z-index: 100; background: rgba(0, 0, 0, 1); box-shadow: 0 3px 14px #0004; }
-.workspace-shell .area-topbar { position: relative !important; height: 62px !important; min-height: 62px !important; padding: 8px 24px !important; box-shadow: none !important; }
-.workspace-shell .app-sidebar { position: relative !important; top: auto !important; box-shadow: none !important; }
-.workspace-shell .module-nav { padding: 0 20px !important; }
-.workspace-shell .module-nav button { min-width: 48px !important; min-height: 44px !important; padding: 10px 14px !important; }
-.workspace-shell .module-nav button span { display: none !important; width: auto !important; white-space: nowrap !important; }
-.workspace-shell .module-nav button:hover span, .workspace-shell .module-nav button:focus-visible span { display: inline !important; }
-.workspace-shell .area-side-pages { padding: 4px 24px 8px !important; gap: 6px !important; }
+/* Navigazione: desktop = colonna fissa a sinistra, mobile = due strisce orizzontali.
+   Il contenitore unico (.workspace-navigation) si scioglie nella griglia: topbar in alto,
+   elenco moduli a sinistra, contenuto a destra. */
+@media (min-width: 1025px) {
+  .workspace-shell .app-main {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "topbar topbar" "sidebar content";
+    align-content: start;
+    min-height: 100vh;
+  }
+
+  .workspace-shell .workspace-navigation { display: contents; }
+
+  .workspace-shell .area-topbar {
+    grid-area: topbar;
+    position: sticky;
+    top: 0;
+    z-index: 130;
+    height: 62px;
+    min-height: 62px;
+    padding: 8px 24px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(18, 18, 18, 0.97);
+    box-shadow: none;
+  }
+
+  /* La colonna sta nell'altezza disponibile: sotto la topbar, mai oltre lo schermo. */
+  .workspace-shell .app-sidebar {
+    grid-area: sidebar;
+    align-self: start;
+    position: sticky;
+    top: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: auto;
+    height: calc(100dvh - 62px);
+    max-height: calc(100dvh - 62px);
+    min-height: 0;
+    padding: 10px 10px 16px;
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(16, 16, 16, 0.97);
+    box-shadow: none;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  /* Solo la lista dei moduli scorre: le pagine del modulo restano sempre a vista. */
+  .workspace-shell .module-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .workspace-shell .area-workspace-frame { grid-area: content; min-width: 0; }
+}
+
+.workspace-shell .module-nav button { min-height: 40px !important; padding: 8px 10px !important; }
+.workspace-shell .module-nav button span { display: inline !important; width: auto !important; white-space: nowrap !important; }
 /* Velo ai bordi: mostra che moduli e sottomenu continuano oltre il taglio. */
 .workspace-shell .area-side-pages[data-more-left="true"][data-more-right="true"],
 .workspace-shell .module-nav[data-more-left="true"][data-more-right="true"] { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); }
@@ -326,3 +389,45 @@
 .workspace-shell .table-wrap tr.clickable { cursor: pointer; }
 .workspace-shell .table-wrap tr.clickable:hover td { background: rgba(255, 255, 255, 0.06) !important; }
 .workspace-shell .table-wrap tr.clickable:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+
+/* Etichette di gruppo e pagine del modulo: valgono a ogni larghezza. */
+.workspace-shell .module-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.workspace-shell .module-group + .module-group { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.workspace-shell .module-group-label { display: block; margin: 0 0 3px; padding: 0 10px; color: rgba(255, 255, 255, 0.66); font-size: 10px; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+.workspace-shell .module-group-label small { display: block; margin-top: 1px; color: rgba(255, 255, 255, 0.45); font-size: 9.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
+
+@media (min-width: 1025px) {
+  .workspace-shell .module-nav button { display: flex !important; align-items: center; justify-content: flex-start !important; gap: 10px; width: 100% !important; min-width: 0 !important; border: 1px solid transparent !important; border-radius: 9px !important; background: transparent !important; color: rgba(255, 255, 255, 0.82) !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: 0 !important; text-align: left; }
+  .workspace-shell .module-nav button span { max-width: 100%; overflow: hidden; color: inherit !important; text-overflow: ellipsis; }
+  .workspace-shell .module-nav button svg { flex: 0 0 auto; color: rgba(255, 107, 107, 0.92); }
+  .workspace-shell .module-nav button:hover, .workspace-shell .module-nav button:focus-visible { border-color: rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; }
+  .workspace-shell .module-nav button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.55); outline-offset: 1px; }
+  .workspace-shell .module-nav button.active { border-color: rgba(204, 43, 43, 0.55) !important; background: rgba(204, 43, 43, 0.2) !important; color: #ffffff !important; box-shadow: inset 3px 0 0 var(--red, #cc2b2b) !important; }
+
+  .workspace-shell .area-side-pages { flex: 0 0 auto; display: flex !important; flex-direction: column !important; gap: 2px !important; margin: 10px 0 0 !important; padding: 10px 0 0 !important; border: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.07) !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .workspace-shell .area-side-pages::before { content: "Pagine del modulo"; display: block; margin: 0 0 4px; padding: 0 10px; color: rgba(255, 255, 255, 0.55); font-size: 10px; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+  .workspace-shell .area-side-pages button { display: flex !important; align-items: center; justify-content: flex-start !important; gap: 9px; width: 100% !important; min-width: 0 !important; min-height: 36px !important; padding: 7px 10px !important; border: 1px solid transparent !important; border-radius: 8px !important; background: transparent !important; color: rgba(255, 255, 255, 0.78) !important; font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left; }
+  .workspace-shell .area-side-pages button span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .workspace-shell .area-side-pages button:hover, .workspace-shell .area-side-pages button:focus-visible { background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; }
+  .workspace-shell .area-side-pages button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.5); outline-offset: 1px; }
+  .workspace-shell .area-side-pages button.active { background: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important; box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.45) !important; }
+  .workspace-shell .area-user-card { margin: 0 0 12px; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
+}
+
+/* Mobile e tablet: due strisce scorrevoli, etichette sempre visibili, tocchi da 44px. */
+@media (max-width: 1024px) {
+  .workspace-shell .module-nav { display: flex !important; flex-direction: row !important; gap: 6px !important; margin: 0 !important; padding: 2px 12px 6px !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: thin; }
+  .workspace-shell .module-group { display: contents !important; }
+  .workspace-shell .module-group + .module-group { margin: 0; padding: 0; border: 0; }
+  .workspace-shell .module-group-label { display: none !important; }
+  .workspace-shell .module-nav button { display: inline-flex !important; flex: 0 0 auto; align-items: center; gap: 8px; width: auto !important; min-width: 0 !important; min-height: 44px !important; padding: 10px 13px !important; border: 1px solid rgba(255, 255, 255, 0.11) !important; border-radius: 10px !important; background: rgba(255, 255, 255, 0.05) !important; color: rgba(255, 255, 255, 0.85) !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: 0 !important; scroll-snap-align: start; }
+  .workspace-shell .module-nav button span { display: inline !important; width: auto !important; color: inherit !important; white-space: nowrap !important; }
+  .workspace-shell .module-nav button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: 1px; }
+  .workspace-shell .module-nav button.active { border-color: rgba(204, 43, 43, 0.6) !important; background: rgba(204, 43, 43, 0.24) !important; color: #ffffff !important; }
+
+  .workspace-shell .area-side-pages { display: flex !important; flex-direction: row !important; gap: 6px !important; margin: 0 !important; padding: 0 12px 8px !important; border: 0 !important; overflow-x: auto !important; -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: thin; }
+  .workspace-shell .area-side-pages::before { display: none !important; }
+  .workspace-shell .area-side-pages button { display: inline-flex !important; flex: 0 0 auto; align-items: center; gap: 7px; width: auto !important; min-width: 0 !important; min-height: 38px !important; padding: 8px 13px !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 999px !important; background: rgba(255, 255, 255, 0.04) !important; color: rgba(255, 255, 255, 0.8) !important; font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; scroll-snap-align: start; }
+  .workspace-shell .area-side-pages button span { white-space: nowrap !important; }
+  .workspace-shell .area-side-pages button.active { border-color: rgba(255, 255, 255, 0.35) !important; background: rgba(255, 255, 255, 0.14) !important; color: #ffffff !important; }
+}
