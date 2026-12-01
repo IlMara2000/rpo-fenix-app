@@ -366,10 +366,34 @@ const modules: ModuleItem[] = [
     Icon: CalendarDays,
   },
   {
+    key: "attivita",
+    label: "Attivita",
+    description: "Telefonate, esiti, follow-up, note e storico operativo.",
+    Icon: ClipboardCheck,
+  },
+  {
     key: "censimento",
     label: "Censimento",
     description: "Zone, vie, palazzi, immobili e proprietari collegati.",
     Icon: MapPinned,
+  },
+  {
+    key: "immobili",
+    label: "Immobili",
+    description: "Schede immobili, proprietari, prezzi e pubblicazione.",
+    Icon: Home,
+  },
+  {
+    key: "proprietari",
+    label: "Proprietari",
+    description: "Persone collegate agli immobili e storico sviluppo.",
+    Icon: UserRound,
+  },
+  {
+    key: "nominativi",
+    label: "Rubrica",
+    description: "Database clienti, esigenze, telefoni, note e prossimo contatto.",
+    Icon: UsersRound,
   },
   {
     key: "acquisizione",
@@ -390,24 +414,6 @@ const modules: ModuleItem[] = [
     Icon: ReceiptText,
   },
   {
-    key: "nominativi",
-    label: "Rubrica",
-    description: "Database clienti, esigenze, telefoni, note e prossimo contatto.",
-    Icon: UsersRound,
-  },
-  {
-    key: "proprietari",
-    label: "Proprietari",
-    description: "Persone collegate agli immobili e storico sviluppo.",
-    Icon: UserRound,
-  },
-  {
-    key: "immobili",
-    label: "Immobili",
-    description: "Schede immobili, proprietari, prezzi e pubblicazione.",
-    Icon: Home,
-  },
-  {
     key: "richieste",
     label: "Richieste",
     description: "Richieste clienti, matching e proposta immobili.",
@@ -424,12 +430,6 @@ const modules: ModuleItem[] = [
     label: "+ Contatto P.",
     description: "Lead pubblicitari da portali, sito e campagne.",
     Icon: Bell,
-  },
-  {
-    key: "attivita",
-    label: "Attivita",
-    description: "Telefonate, esiti, follow-up, note e storico operativo.",
-    Icon: ClipboardCheck,
   },
   {
     key: "obiettivi",
@@ -452,11 +452,41 @@ const modules: ModuleItem[] = [
 ];
 
 const navigationModuleKeys: ModuleKey[] = [
-  "start", "agenda", "censimento", "acquisizione", "nominativi",
-  "proprietari", "immobili", "richieste", "trattative", "locazioni",
+  "start", "agenda", "attivita",
+  "censimento", "immobili", "proprietari", "nominativi",
+  "acquisizione", "trattative", "locazioni", "richieste",
+  "pubblicita", "contattiPubblicita",
   "obiettivi", "utilita", "impostazioni",
 ];
 
+/** Gruppi di navigazione: rendono leggibile dove sta ogni funzione. */
+const moduleGroups: { title: string; hint: string; keys: ModuleKey[] }[] = [
+  {
+    title: "Oggi",
+    hint: "Cosa fare adesso",
+    keys: ["start", "agenda", "attivita"],
+  },
+  {
+    title: "Patrimonio",
+    hint: "Case, zone e persone",
+    keys: ["censimento", "immobili", "proprietari", "nominativi"],
+  },
+  {
+    title: "Affari",
+    hint: "Incarichi, trattative e affitti",
+    keys: ["acquisizione", "trattative", "locazioni", "richieste"],
+  },
+  {
+    title: "Marketing",
+    hint: "Pubblicazione e lead",
+    keys: ["pubblicita", "contattiPubblicita"],
+  },
+  {
+    title: "Sistema",
+    hint: "Numeri, utenti e regole",
+    keys: ["obiettivi", "utilita", "impostazioni"],
+  },
+];
 const modulePages: Record<ModuleKey, ModulePage[]> = {
   start: [
     {
@@ -2655,20 +2685,38 @@ function Workspace({
               </span>
             </button>
             <nav className="module-nav" aria-label="Moduli gestionale" ref={moduleNavRef}>
-              {mainModules.map(({ key, label, Icon }) => (
-                <button
-                  className={key === safeActiveModule ? "active" : ""}
-                  key={key}
-                  type="button"
-                  onClick={() => openModule(key)}
-                  aria-label={label}
-                  aria-current={key === safeActiveModule ? "page" : undefined}
-                  title={label}
-                >
-                  <Icon size={19} aria-hidden="true" />
-                  <span aria-hidden="true">{label}</span>
-                </button>
-              ))}
+              {moduleGroups.map((group) => {
+                const groupModules = group.keys.flatMap((key) =>
+                  mainModules.filter((module) => module.key === key),
+                );
+
+                if (groupModules.length === 0) {
+                  return null;
+                }
+
+                return (
+                  <div className="module-group" key={group.title}>
+                    <p className="module-group-label">
+                      <span>{group.title}</span>
+                      <small>{group.hint}</small>
+                    </p>
+                    {groupModules.map(({ key, label, Icon }) => (
+                      <button
+                        className={key === safeActiveModule ? "active" : ""}
+                        key={key}
+                        type="button"
+                        onClick={() => openModule(key)}
+                        aria-label={`${group.title}: ${label}`}
+                        aria-current={key === safeActiveModule ? "page" : undefined}
+                        title={`${group.title} · ${label}`}
+                      >
+                        <Icon size={19} aria-hidden="true" />
+                        <span aria-hidden="true">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                );
+              })}
             </nav>
             {currentPages.length > 1 ? (
               <nav className="area-side-pages" aria-label={`Sottomenu ${currentModule.label}`} ref={submenuRef}>
