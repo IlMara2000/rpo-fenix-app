@@ -431,3 +431,287 @@
   .workspace-shell .area-side-pages button span { white-space: nowrap !important; }
   .workspace-shell .area-side-pages button.active { border-color: rgba(255, 255, 255, 0.35) !important; background: rgba(255, 255, 255, 0.14) !important; color: #ffffff !important; }
 }
+
+/* ==========================================================================
+   Livello di finitura — impaginazione, motion e dettagli grafici.
+   Linguaggio visivo: GetLayers AI (profondità a strati, atmosfera a gradienti,
+   motion discreto) + Uber Designer (griglia rigorosa, gerarchia tipografica,
+   micro-interazioni brevi e coerenti). Tutto CSS, sopra il layout esistente.
+   ========================================================================== */
+.workspace-shell {
+  --fs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fs-fast: 140ms;
+  --fs-base: 220ms;
+  --fs-line: rgba(255, 255, 255, 0.1);
+  --fs-line-soft: rgba(255, 255, 255, 0.065);
+  --fs-raised: 0 16px 36px rgba(8, 8, 10, 0.5);
+}
+
+/* Atmosfera: due aloni bassissimi, uno caldo a sinistra e uno freddo a destra. */
+.workspace-shell .workspace-content {
+  padding: 18px 26px 40px !important;
+  background-color: #000 !important;
+  background-image:
+    radial-gradient(820px 340px at 0% -8%, rgba(204, 43, 43, 0.15), transparent 70%),
+    radial-gradient(680px 300px at 100% -12%, rgba(255, 255, 255, 0.045), transparent 72%) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Topbar: vetro stratificato con filo di separazione, non un blocco pieno. */
+.workspace-shell .area-topbar {
+  border-bottom: 1px solid var(--fs-line-soft) !important;
+  background: linear-gradient(180deg, rgba(13, 13, 14, 0.94), rgba(0, 0, 0, 0.88)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+}
+
+.workspace-shell .global-search-input {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  transition:
+    border-color var(--fs-fast) var(--fs-ease),
+    background var(--fs-fast) var(--fs-ease),
+    box-shadow var(--fs-fast) var(--fs-ease) !important;
+}
+
+.workspace-shell .global-search-input:focus-within {
+  border-color: rgba(204, 43, 43, 0.55) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 0 0 3px rgba(204, 43, 43, 0.14) !important;
+}
+
+/* Testata del modulo: occhiello in maiuscoletto, titolo con tracking negativo. */
+.workspace-shell .module-heading .system-label {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+}
+
+.workspace-shell .module-heading .system-label svg {
+  color: rgba(204, 43, 43, 0.85);
+}
+
+.workspace-shell .module-heading h1 {
+  letter-spacing: -0.015em !important;
+}
+
+/* Barra di stato: pillola silenziosa, non un banner. */
+.workspace-shell .workspace-status {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.workspace-shell .workspace-status span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.workspace-shell .workspace-status svg {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Pannelli: filo che si accende sotto il puntatore, ombra appena percettibile. */
+.workspace-shell .workspace-panel {
+  border-color: var(--fs-line) !important;
+  transition:
+    border-color var(--fs-base) var(--fs-ease),
+    box-shadow var(--fs-base) var(--fs-ease) !important;
+}
+
+.workspace-shell .workspace-panel:hover {
+  border-color: rgba(255, 255, 255, 0.17) !important;
+  box-shadow: var(--fs-raised) !important;
+}
+
+.workspace-shell .workspace-panel > header {
+  border-bottom: 1px solid var(--fs-line-soft) !important;
+}
+
+.workspace-shell .workspace-grid {
+  gap: 16px !important;
+}
+
+/* Azioni principali: risposta immediata, nessun rimbalzo. */
+.workspace-shell .module-action,
+.workspace-shell .workspace-panel > header button {
+  transition:
+    filter var(--fs-fast) var(--fs-ease),
+    transform var(--fs-fast) var(--fs-ease),
+    background var(--fs-fast) var(--fs-ease) !important;
+}
+
+.workspace-shell .module-action:hover,
+.workspace-shell .workspace-panel > header button:hover {
+  filter: brightness(1.12);
+}
+
+.workspace-shell .module-action:active,
+.workspace-shell .workspace-panel > header button:active {
+  transform: scale(0.98);
+}
+
+.workspace-shell .workspace-panel ::-webkit-scrollbar,
+.workspace-shell .module-nav::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.workspace-shell .workspace-panel ::-webkit-scrollbar-thumb,
+.workspace-shell .module-nav::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* --- Desktop: colonna di navigazione come indice tipografico ------------- */
+@media (min-width: 1025px) {
+  .workspace-shell .module-group + .module-group {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--fs-line-soft);
+  }
+
+  .workspace-shell .module-group-label {
+    display: grid;
+    gap: 1px;
+    margin: 4px 0 5px;
+    padding: 0 10px;
+    color: rgba(255, 255, 255, 0.46) !important;
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+  }
+
+  .workspace-shell .module-group-label small {
+    color: rgba(255, 255, 255, 0.3) !important;
+    font-size: 9.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+  }
+
+  .workspace-shell .module-nav button {
+    position: relative;
+    border-radius: 9px !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    transition:
+      background var(--fs-fast) var(--fs-ease),
+      color var(--fs-fast) var(--fs-ease),
+      transform var(--fs-fast) var(--fs-ease) !important;
+  }
+
+  .workspace-shell .module-nav button svg {
+    color: rgba(255, 255, 255, 0.52);
+    transition: color var(--fs-fast) var(--fs-ease);
+  }
+
+  .workspace-shell .module-nav button:hover {
+    background: rgba(255, 255, 255, 0.055) !important;
+    color: #fff !important;
+    transform: translateX(2px);
+  }
+
+  .workspace-shell .module-nav button:hover svg {
+    color: #fff;
+  }
+
+  .workspace-shell .module-nav button.active {
+    color: #fff !important;
+    background: linear-gradient(90deg, rgba(204, 43, 43, 0.22), rgba(204, 43, 43, 0.04) 62%, transparent) !important;
+    box-shadow: inset 2px 0 0 var(--red) !important;
+  }
+
+  .workspace-shell .module-nav button.active svg {
+    color: #fff;
+  }
+
+  .workspace-shell .area-side-pages {
+    margin-top: 10px !important;
+    padding: 10px 2px 0 !important;
+    border-top: 1px solid var(--fs-line-soft);
+  }
+
+  .workspace-shell .area-side-pages button {
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+    color: rgba(255, 255, 255, 0.62) !important;
+    transition:
+      background var(--fs-fast) var(--fs-ease),
+      border-color var(--fs-fast) var(--fs-ease),
+      color var(--fs-fast) var(--fs-ease) !important;
+  }
+
+  .workspace-shell .area-side-pages button:hover {
+    border-color: var(--fs-line) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #fff !important;
+  }
+
+  .workspace-shell .area-side-pages button.active {
+    border-color: rgba(204, 43, 43, 0.42) !important;
+    background: rgba(204, 43, 43, 0.16) !important;
+    color: #fff !important;
+  }
+}
+
+/* --- Ingresso: un solo gesto, brevissimo, con ritmo a cascata ----------- */
+/* Solo traslazione: il contenuto resta leggibile anche se il browser sospende
+   le animazioni (scheda in background), quindi nessun pannello invisibile. */
+@keyframes fs-rise {
+  from {
+    transform: translateY(9px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.workspace-shell .module-heading,
+.workspace-shell .workspace-grid > .workspace-panel,
+.workspace-shell .module-group {
+  animation: fs-rise 400ms var(--fs-ease) both;
+}
+
+.workspace-shell .module-group:nth-child(2) { animation-delay: 45ms; }
+.workspace-shell .module-group:nth-child(3) { animation-delay: 90ms; }
+.workspace-shell .module-group:nth-child(4) { animation-delay: 135ms; }
+.workspace-shell .module-group:nth-child(5) { animation-delay: 180ms; }
+.workspace-shell .module-group:nth-child(6) { animation-delay: 225ms; }
+
+.workspace-shell .workspace-grid > .workspace-panel:nth-child(2) { animation-delay: 55ms; }
+.workspace-shell .workspace-grid > .workspace-panel:nth-child(3) { animation-delay: 110ms; }
+.workspace-shell .workspace-grid > .workspace-panel:nth-child(4) { animation-delay: 165ms; }
+.workspace-shell .workspace-grid > .workspace-panel:nth-child(n + 5) { animation-delay: 210ms; }
+
+/* Su telefono il respiro laterale si riduce: il contenuto resta a filo. */
+@media (max-width: 600px) {
+  .workspace-shell .workspace-content {
+    padding: 14px 14px 32px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-shell .module-heading,
+  .workspace-shell .workspace-grid > .workspace-panel,
+  .workspace-shell .module-group {
+    animation: none !important;
+  }
+
+  .workspace-shell .module-nav button,
+  .workspace-shell .module-nav button svg,
+  .workspace-shell .area-side-pages button,
+  .workspace-shell .workspace-panel,
+  .workspace-shell .module-action,
+  .workspace-shell .workspace-panel > header button,
+  .workspace-shell .global-search-input {
+    transition: none !important;
+    transform: none !important;
+  }
+}
