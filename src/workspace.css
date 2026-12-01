@@ -1,8 +1,8 @@
 /* Shared workspace layout: compact forms, real filter disclosures and pinned navigation. */
-.fenix-official-logo { display: block; width: 200px; height: auto; object-fit: contain; flex: 0 1 auto; }
+.fenix-official-logo { display: block; width: 160px; height: auto; object-fit: contain; flex: 0 1 auto; }
 .brand-copy, .area-brand-copy, .login-brand > span { display: none !important; }
 .login-brand, .workspace-shell .area-topbar-brand { padding: 10px 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
-.login-brand .fenix-official-logo { width: min(260px, 100%); }
+.login-brand .fenix-official-logo { width: min(180px, 100%); }
 .workspace-shell, .workspace-shell .app-main { overflow: clip !important; }
 .workspace-shell { min-width: 0; }
 .workspace-shell .area-workspace-frame { min-width: 0; }
