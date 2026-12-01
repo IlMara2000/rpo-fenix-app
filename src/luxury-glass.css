@@ -3,16 +3,16 @@
 
 :root {
   color-scheme: dark;
-  --bg: rgba(0, 0, 0, 1);
-  --bg-red: #7f1d1d;
-  --surface: rgba(0, 0, 0, 0.55);
-  --surface-strong: rgba(0, 0, 0, 0.74);
-  --surface-soft: rgba(255, 255, 255, 0.06);
+--bg: rgba(20, 20, 20, 1);
+--bg-red: #5a1515;
+--surface: rgba(25, 25, 25, 0.55);
+--surface-strong: rgba(30, 30, 30, 0.74);
+--surface-soft: rgba(255, 255, 255, 0.08);
   --line: rgba(255, 255, 255, 0.14);
   --line-red: rgba(255, 107, 107, 0.34);
-  --text: rgba(255, 255, 255, 0.937);
-  --muted: rgba(255, 255, 255, 0.735);
-  --muted-2: rgba(255, 255, 255, 0.541);
+--text: rgba(245, 245, 245, 0.937);
+--muted: rgba(200, 200, 200, 0.735);
+--muted-2: rgba(180, 180, 180, 0.541);
   --red: #cc2b2b;
   --red-dark: #7f1d1d;
   --red-soft: rgba(255, 107, 107, 0.12);
@@ -395,6 +395,214 @@ textarea::placeholder {
 .footer {
   border-top: 1px solid rgba(255, 107, 107, 0.18) !important;
   color: rgba(255, 255, 255, 0.431) !important;
+}
+
+
+
+/* ---- Liquid Glass Buttons ---- */
+
+/* Liquid glass buttons with gold/white refractions (for red action buttons) */
+.liquid-gold-btn {
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 215, 0, 0.4);
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(25px) saturate(200%) contrast(110%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.18), rgba(127, 29, 29, 0.28)) !important;
+  box-shadow: 
+    0 0 35px rgba(255, 215, 0, 0.15),
+    0 10px 30px #08080a !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.liquid-gold-btn:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(127, 29, 29, 0.35)) !important;
+  box-shadow: 
+    0 0 45px rgba(255, 215, 0, 0.2),
+    0 12px 35px #08080a !important;
+}
+
+.liquid-gold-btn:focus-visible {
+  outline: 2px solid rgba(255, 215, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* Gray liquid glass buttons */
+.liquid-gray-btn {
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(200, 200, 200, 0.3);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(25px) saturate(180%) contrast(100%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(50, 50, 50, 0.6), rgba(30, 30, 30, 0.8)) !important;
+  color: #e0e0e0 !important;
+  font-weight: 600 !important;
+}
+
+.liquid-gray-btn:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(200, 200, 200, 0.4);
+  background: linear-gradient(135deg, rgba(60, 60, 60, 0.7), rgba(40, 40, 40, 0.9)) !important;
+}
+
+/* Black liquid glass buttons */
+.liquid-black-btn {
+  --glass: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(100, 100, 100, 0.3);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(25px) saturate(150%) contrast(90%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(10, 10, 10, 0.9)) !important;
+  color: #aaa !important;
+  font-weight: 600 !important;
+}
+
+.liquid-black-btn:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(100, 100, 100, 0.4);
+  background: linear-gradient(135deg, rgba(30, 30, 30, 0.9), rgba(15, 15, 15, 1)) !important;
+}
+
+/* White liquid glass buttons */
+.liquid-white-btn {
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(25px) saturate(200%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(200, 200, 200, 0.2)) !important;
+  color: #202020 !important;
+  font-weight: 600 !important;
+}
+
+.liquid-white-btn:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(220, 220, 220, 0.3)) !important;
+}
+
+/* Apply liquid gold to existing red action buttons */
+.login-panel .pws-auth button,
+.rpo-entry-link,
+.desktop-nav a,
+.primary-action,
+.secondary-action {
+  --accent: #cc2b2b;
+  --accent-light: #ff6b6b;
+  --accent-dark: #7f1d1d;
+  --wine: #7f1d1d;
+}
+
+/* Override with liquid gold effect on login panel buttons */
+.login-panel .liquid-gold-btn,
+.login-panel .pws-auth button,
+.login-panel .rpo-entry-link,
+.login-panel .desktop-nav a,
+.login-panel .primary-action,
+.login-panel .secondary-action {
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 215, 0, 0.4);
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(25px) saturate(200%) contrast(110%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.18), rgba(127, 29, 29, 0.28)) !important;
+  box-shadow: 
+    0 0 35px rgba(255, 215, 0, 0.15),
+    0 10px 30px #08080a !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+.login-panel .liquid-gold-btn:hover,
+.login-panel .pws-auth button:hover,
+.login-panel .rpo-entry-link:hover,
+.login-panel .desktop-nav a:hover,
+.login-panel .primary-action:hover,
+.login-panel .secondary-action:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(127, 29, 29, 0.35)) !important;
+  box-shadow: 
+    0 0 45px rgba(255, 215, 0, 0.2),
+    0 12px 35px #08080a !important;
+}
+
+/* Gray buttons for secondary actions */
+.login-panel .liquid-gray-btn,
+.login-panel .login-link,
+.login-switch {
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(200, 200, 200, 0.3);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(25px) saturate(180%) contrast(100%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(50, 50, 50, 0.6), rgba(30, 30, 30, 0.8)) !important;
+  color: #e0e0e0 !important;
+  font-weight: 600 !important;
+}
+
+.login-panel .liquid-gray-btn:hover,
+.login-panel .login-link:hover,
+.login-switch:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(200, 200, 200, 0.4);
+  background: linear-gradient(135deg, rgba(60, 60, 60, 0.7), rgba(40, 40, 40, 0.9)) !important;
+}
+
+/* Black buttons */
+.login-panel .liquid-black-btn,
+.access-locked-panel .locked-card button {
+  --glass: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(100, 100, 100, 0.3);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(25px) saturate(150%) contrast(90%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), rgba(10, 10, 10, 0.9)) !important;
+  color: #aaa !important;
+  font-weight: 600 !important;
+}
+
+.login-panel .liquid-black-btn:hover,
+.access-locked-panel .locked-card button:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(100, 100, 100, 0.4);
+  background: linear-gradient(135deg, rgba(30, 30, 30, 0.9), rgba(15, 15, 15, 1)) !important;
+}
+
+/* White buttons */
+.login-panel .liquid-white-btn {
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-highlight: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(25px) saturate(200%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(200, 200, 200, 0.2)) !important;
+  color: #202020 !important;
+  font-weight: 600 !important;
+}
+
+.login-panel .liquid-white-btn:hover {
+  --glass-highlight: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(220, 220, 220, 0.3)) !important;
 }
 
 /* ---- Fallback: senza backdrop-filter il vetro diventa più opaco, non illeggibile ---- */
