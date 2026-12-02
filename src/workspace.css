@@ -428,7 +428,7 @@
   .workspace-shell .area-side-pages::before { display: none !important; }
   .workspace-shell .area-side-pages button { display: inline-flex !important; flex: 0 0 auto; align-items: center; gap: 7px; width: auto !important; min-width: 0 !important; min-height: 38px !important; padding: 8px 13px !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 999px !important; background: rgba(255, 255, 255, 0.04) !important; color: rgba(255, 255, 255, 0.8) !important; font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; scroll-snap-align: start; }
   .workspace-shell .area-side-pages button span { white-space: nowrap !important; }
-  .workspace-shell .area-side-pages button.active { border-color: rgba(255, 255, 255, 0.35) !important; background: rgba(255, 255, 255, 0.14) !important; color: #ffffff !important; }
+  .workspace-shell .area-side-pages button.active { border-color: rgba(204, 43, 43, 0.55) !important; background: rgba(204, 43, 43, 0.2) !important; color: #ffffff !important; box-shadow: none !important; }
 }
 
 /* ==========================================================================
