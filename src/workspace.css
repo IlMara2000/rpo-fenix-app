@@ -4,8 +4,6 @@
 .login-brand, .workspace-shell .area-topbar-brand { padding: 10px 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
 .login-brand .fenix-official-logo { width: min(180px, 100%); }
 .workspace-shell, .workspace-shell .app-main { overflow: clip !important; }
-.workspace-shell { min-width: 0; }
-.workspace-shell .area-workspace-frame { min-width: 0; }
 /* Navigazione: desktop = colonna fissa a sinistra, mobile = due strisce orizzontali.
    Il contenitore unico (.workspace-navigation) si scioglie nella griglia: topbar in alto,
    elenco moduli a sinistra, contenuto a destra. */
@@ -26,14 +24,23 @@
     position: sticky;
     top: 0;
     z-index: 130;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-self: stretch;
+    width: 100%;
     height: 62px;
     min-height: 62px;
+    margin: 0;
     padding: 8px 24px;
     border: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(18, 18, 18, 0.97);
     box-shadow: none;
   }
+
+  /* Il pulsante di uscita chiude la barra a destra invece di finire su una seconda riga. */
+  .workspace-shell .area-topbar-logout { flex: 0 0 auto; margin-left: auto; height: 40px; min-height: 40px; }
 
   /* La colonna sta nell'altezza disponibile: sotto la topbar, mai oltre lo schermo. */
   .workspace-shell .app-sidebar {
@@ -72,7 +79,8 @@
     scrollbar-width: thin;
   }
 
-  .workspace-shell .area-workspace-frame { grid-area: content; min-width: 0; }
+  /* Il frame resta a una colonna: la sidebar è già una cella della griglia di .app-main. */
+  .workspace-shell .area-workspace-frame { grid-area: content; display: block; min-width: 0; }
 }
 
 .workspace-shell .module-nav button { min-height: 40px !important; padding: 8px 10px !important; }
@@ -147,13 +155,10 @@
   .workspace-shell .workspace-grid > .workspace-panel { grid-column: 1 / -1 !important; }
 }
 @media(max-width:600px) {
-  .workspace-shell .area-topbar { height: 56px !important; min-height: 56px !important; padding: 6px 14px !important; }
   .workspace-shell .area-topbar-brand { height: auto !important; max-width: calc(100vw - 110px) !important; }
   .fenix-official-logo { width: 170px; }
   .workspace-shell .area-topbar-logout { top: 9px !important; min-height: 36px !important; height: 36px !important; }
-  .workspace-shell .module-nav { padding: 0 8px !important; }
   .workspace-shell .area-side-pages { padding: 4px 12px 8px !important; }
-  .workspace-shell .workspace-content { padding: 12px !important; }
   .workspace-shell .structured-fields { grid-template-columns: minmax(0,1fr); }
   .workspace-shell .workspace-status small { display: none !important; }
   .workspace-shell .module-heading h1 { font-size: 21px !important; }
@@ -176,7 +181,6 @@
 .workspace-shell .workspace-panel .tool-grid .tool-button > svg:last-child { display: none; }
 .workspace-shell .workspace-panel > .quick-form { margin: 0 !important; padding: 14px !important; }
 .workspace-shell .workspace-panel > .table-wrap { margin: 0 !important; padding: 0 !important; }
-.workspace-shell .workspace-panel > header { margin: 0 !important; }
 .workspace-shell .workspace-panel > .pipeline { margin: 0 !important; padding: 14px !important; gap: 10px !important; }
 .workspace-shell .pipeline > div { min-width: 0; padding: 12px !important; border-radius: 8px !important; background: rgba(0, 0, 0, 1) !important; color: rgba(255, 255, 255, 0.918) !important; border: 1px solid rgba(255, 255, 255, 0.094) !important; box-shadow: none !important; }
 .workspace-shell .pipeline span, .workspace-shell .pipeline small { color: rgba(255, 255, 255, 0.784) !important; }
@@ -305,10 +309,6 @@
     max-width: 100% !important;
     margin: 0 !important;
   }
-
-  .workspace-shell .workspace-navigation {
-    position: static !important;
-  }
 }
 
 .workspace-shell .census-cyborg-view:not([hidden]) { grid-column: 1 / -1; min-width: 0; }
@@ -392,7 +392,6 @@
 
 /* Etichette di gruppo e pagine del modulo: valgono a ogni larghezza. */
 .workspace-shell .module-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.workspace-shell .module-group + .module-group { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .workspace-shell .module-group-label { display: block; margin: 0 0 3px; padding: 0 10px; color: rgba(255, 255, 255, 0.66); font-size: 10px; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
 .workspace-shell .module-group-label small { display: block; margin-top: 1px; color: rgba(255, 255, 255, 0.45); font-size: 9.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
 
@@ -626,10 +625,6 @@
     color: #fff !important;
     background: linear-gradient(90deg, rgba(204, 43, 43, 0.22), rgba(204, 43, 43, 0.04) 62%, transparent) !important;
     box-shadow: inset 2px 0 0 var(--red) !important;
-  }
-
-  .workspace-shell .module-nav button.active svg {
-    color: #fff;
   }
 
   .workspace-shell .area-side-pages {
