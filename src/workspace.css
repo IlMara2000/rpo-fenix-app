@@ -653,7 +653,7 @@
   /* Pagina attiva: rail bianco come unico accento, niente rosso. */
   .workspace-shell .area-side-pages button.active {
     border-color: rgba(255, 255, 255, 0.14) !important;
-    background: rgba(255, 255, 255, 0.07) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
     color: #fff !important;
     box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.55) !important;
   }
