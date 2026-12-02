@@ -419,7 +419,7 @@
   .workspace-shell .module-group-label { display: none !important; }
   .workspace-shell .module-nav button { display: inline-flex !important; flex: 0 0 auto; align-items: center; gap: 8px; width: auto !important; min-width: 0 !important; min-height: 44px !important; padding: 10px 13px !important; border: 1px solid rgba(255, 255, 255, 0.11) !important; border-radius: 10px !important; background: rgba(255, 255, 255, 0.05) !important; color: rgba(255, 255, 255, 0.85) !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: 0 !important; scroll-snap-align: start; }
   .workspace-shell .module-nav button span { display: inline !important; width: auto !important; color: inherit !important; white-space: nowrap !important; }
-  .workspace-shell .module-nav button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: 1px; }
+  .workspace-shell .module-nav button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: -3px; }
   .workspace-shell .module-nav button.active { border-color: rgba(204, 43, 43, 0.6) !important; background: rgba(204, 43, 43, 0.24) !important; color: #ffffff !important; box-shadow: none !important; }
 
   .workspace-shell .area-side-pages { display: flex !important; flex-direction: row !important; gap: 6px !important; margin: 0 !important; padding: 0 12px 8px !important; border: 0 !important; overflow-x: auto !important; -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: thin; }
