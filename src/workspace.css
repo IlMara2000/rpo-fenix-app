@@ -398,7 +398,7 @@
 @media (min-width: 1025px) {
   .workspace-shell .module-nav button { display: flex !important; align-items: center; justify-content: flex-start !important; gap: 10px; width: 100% !important; min-width: 0 !important; border: 1px solid transparent !important; border-radius: 9px !important; background: transparent !important; color: rgba(255, 255, 255, 0.82) !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: 0 !important; text-align: left; }
   .workspace-shell .module-nav button span { max-width: 100%; overflow: hidden; color: inherit !important; text-overflow: ellipsis; }
-  .workspace-shell .module-nav button svg { flex: 0 0 auto; color: rgba(255, 107, 107, 0.92); }
+  .workspace-shell .module-nav button svg { flex: 0 0 auto; }
   .workspace-shell .module-nav button:hover, .workspace-shell .module-nav button:focus-visible { border-color: rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; }
   .workspace-shell .module-nav button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.55); outline-offset: 1px; }
   .workspace-shell .module-nav button.active { border-color: rgba(204, 43, 43, 0.55) !important; background: rgba(204, 43, 43, 0.2) !important; color: #ffffff !important; box-shadow: inset 3px 0 0 var(--red, #cc2b2b) !important; }
@@ -589,8 +589,8 @@
   }
 
   .workspace-shell .module-group-label small {
-    color: rgba(255, 255, 255, 0.3) !important;
-    font-size: 9.5px !important;
+    color: rgba(255, 255, 255, 0.58) !important;
+    font-size: 10px !important;
     font-weight: 600 !important;
     letter-spacing: 0.01em !important;
     text-transform: none !important;
@@ -617,7 +617,8 @@
     transform: translateX(2px);
   }
 
-  .workspace-shell .module-nav button:hover svg {
+  .workspace-shell .module-nav button:hover svg,
+  .workspace-shell .module-nav button.active svg {
     color: #fff;
   }
 
