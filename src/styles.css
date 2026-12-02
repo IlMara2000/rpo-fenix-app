@@ -7576,14 +7576,7 @@ td {
   letter-spacing: 0.08em;
 }
 
-/* Delle voci di navigazione resta solo il passo laterale: colori, bordi e
-alone degli stati attivo/hover vivono in workspace.css. */
-.module-nav button:hover,
-.module-nav button.active,
-.area-side-pages button:hover,
-.area-side-pages button.active {
-  transform: translateX(2px);
-}
+/* Layout/stati nav: tutto in workspace.css. */
 
 .workspace-content {
   min-height: calc(100vh - 74px);
@@ -7929,12 +7922,7 @@ tbody tr:hover {
     height: auto;
   }
 
-  .module-nav button:hover,
-  .module-nav button.active,
-  .area-side-pages button:hover,
-  .area-side-pages button.active {
-    transform: translateY(-1px);
-  }
+
 
   .workspace-content {
     padding: 0 12px 30px;
