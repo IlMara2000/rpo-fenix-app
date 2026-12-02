@@ -426,7 +426,7 @@
 
   .workspace-shell .area-side-pages { display: flex !important; flex-direction: row !important; gap: 6px !important; margin: 0 !important; padding: 0 12px 8px !important; border: 0 !important; overflow-x: auto !important; -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: thin; }
   .workspace-shell .area-side-pages::before { display: none !important; }
-  .workspace-shell .area-side-pages button { display: inline-flex !important; flex: 0 0 auto; align-items: center; gap: 7px; width: auto !important; min-width: 0 !important; min-height: 38px !important; padding: 8px 13px !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 999px !important; background: rgba(255, 255, 255, 0.04) !important; color: rgba(255, 255, 255, 0.8) !important; font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; scroll-snap-align: start; }
+  .workspace-shell .area-side-pages button { display: inline-flex !important; flex: 0 0 auto; align-items: center; gap: 7px; width: auto !important; min-width: 0 !important; min-height: 44px !important; padding: 8px 13px !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 999px !important; background: rgba(255, 255, 255, 0.04) !important; color: rgba(255, 255, 255, 0.8) !important; font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; scroll-snap-align: start; }
   .workspace-shell .area-side-pages button span { white-space: nowrap !important; }
   .workspace-shell .area-side-pages button.active { border-color: rgba(204, 43, 43, 0.55) !important; background: rgba(204, 43, 43, 0.2) !important; color: #ffffff !important; box-shadow: none !important; }
 }
