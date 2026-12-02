@@ -354,8 +354,6 @@ textarea::placeholder {
   backdrop-filter: blur(14px);
 }
 
-.module-nav button:hover,
-.module-nav button.active,
 .telefonista-mode-switch button.active,
 .telefonista-phase-nav button.active,
 .telefonista-checklist button.checked,

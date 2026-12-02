@@ -2044,13 +2044,6 @@ a.access-card {
     border-color 180ms ease;
 }
 
-.module-nav button:hover,
-.module-nav button.active {
-  border-color: rgba(204, 43, 43, 0.32);
-  color: #ffffff;
-  background: rgba(204, 43, 43, 0.12);
-}
-
 .module-nav svg {
   color: var(--red);
 }
@@ -2917,11 +2910,6 @@ tbody tr:hover {
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 760;
-}
-
-.module-nav button.active {
-  border-color: rgba(204, 43, 43, 0.42);
-  background: rgba(204, 43, 43, 0.16);
 }
 
 .app-main {
@@ -5800,11 +5788,6 @@ td,
   letter-spacing: 0;
 }
 
-.module-nav button.active {
-  border-color: rgba(204, 43, 43, 0.48);
-  background: rgba(204, 43, 43, 0.17);
-}
-
 .app-main {
   padding: 0;
 }
@@ -6761,12 +6744,6 @@ td,
   color: #ffffff;
 }
 
-.module-nav button:hover,
-.module-nav button.active {
-  color: #ffffff;
-  background: rgba(0, 0, 0, 1);
-}
-
 .app-main {
   padding: 0;
   background: rgba(0, 0, 0, 1);
@@ -7321,18 +7298,6 @@ td,
   color: #ffffff;
 }
 
-.module-nav button:hover,
-.module-nav button.active,
-.area-side-pages button:hover,
-.area-side-pages button.active {
-  background: rgba(0, 0, 0, 1);
-}
-
-.module-nav button.active,
-.area-side-pages button.active {
-  box-shadow: inset 4px 0 0 rgba(0, 0, 0, 1);
-}
-
 .area-side-pages {
   padding: 6px 0 14px;
   border-top: 1px solid rgba(0, 0, 0, 1);
@@ -7882,21 +7847,13 @@ td {
   stroke-width: 2.25;
 }
 
+/* Delle voci di navigazione resta solo il passo laterale: colori, bordi e
+alone degli stati attivo/hover vivono in workspace.css. */
 .module-nav button:hover,
 .module-nav button.active,
 .area-side-pages button:hover,
 .area-side-pages button.active {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
   transform: translateX(2px);
-}
-
-.module-nav button.active,
-.area-side-pages button.active {
-  background: rgba(204, 43, 43, 0.12);
-  box-shadow:
-    inset 3px 0 0 var(--crm-red),
-    0 10px 24px #08080a;
 }
 
 .area-side-pages {
@@ -8471,14 +8428,6 @@ tbody tr:hover {
 .module-nav button::after,
 .area-side-pages button::after {
   display: none;
-}
-
-.module-nav button:hover,
-.module-nav button.active,
-.area-side-pages button:hover,
-.area-side-pages button.active {
-  color: #ffffff;
-  background: rgba(204, 43, 43, 0.22);
 }
 
 .module-nav svg,
@@ -9105,11 +9054,6 @@ tbody tr:hover {
     text-align: center !important;
   }
 
-  .workspace-shell .module-nav button.active {
-    background: rgba(0, 0, 0, 1) !important;
-    box-shadow: inset 4px 0 0 var(--red) !important;
-  }
-
   .workspace-shell .module-nav svg {
     width: 24px !important;
     height: 24px !important;
@@ -9255,13 +9199,6 @@ tbody tr:hover {
     font-size: 0.68rem !important;
     font-weight: 820 !important;
     letter-spacing: 0.01em !important;
-  }
-
-  .workspace-shell .module-nav button.active {
-    color: #ffffff !important;
-    background:
-      linear-gradient(180deg, rgba(204, 43, 43, 0.2), rgba(204, 43, 43, 0.08)),
-      rgba(0, 0, 0, 1) !important;
   }
 
   .workspace-shell .area-card,
@@ -9433,14 +9370,6 @@ tbody tr:hover {
     font-size: 0.68rem !important;
   }
 
-  .workspace-shell .module-nav button.active {
-    color: #ffffff !important;
-    background:
-      linear-gradient(180deg, rgba(204, 43, 43, 0.28), rgba(204, 43, 43, 0.08)),
-      rgba(255, 255, 255, 0.035) !important;
-    box-shadow: inset 0 -3px 0 var(--red) !important;
-  }
-
   .workspace-shell .area-side-pages {
     display: flex !important;
     gap: 8px !important;
@@ -9470,12 +9399,6 @@ tbody tr:hover {
     font-weight: 850 !important;
     letter-spacing: 0.06em !important;
     text-transform: uppercase !important;
-  }
-
-  .workspace-shell .area-side-pages button.active {
-    border-color: rgba(204, 43, 43, 0.52) !important;
-    color: #ffffff !important;
-    background: rgba(204, 43, 43, 0.18) !important;
   }
 
   .workspace-shell .area-side-pages svg {
@@ -10407,14 +10330,6 @@ tbody tr:hover {
   text-transform: uppercase !important;
 }
 
-.workspace-shell .module-nav button.active {
-  color: #ffffff !important;
-  background:
-    linear-gradient(180deg, rgba(204, 43, 43, 0.3), rgba(204, 43, 43, 0.08)),
-    rgba(255, 255, 255, 0.035) !important;
-  box-shadow: inset 0 -3px 0 var(--red) !important;
-}
-
 .workspace-shell .module-nav svg {
   width: 23px !important;
   height: 23px !important;
@@ -10467,12 +10382,6 @@ tbody tr:hover {
   letter-spacing: 0.06em !important;
   line-height: 1 !important;
   text-transform: uppercase !important;
-}
-
-.workspace-shell .area-side-pages button.active {
-  border-color: rgba(204, 43, 43, 0.54) !important;
-  color: #ffffff !important;
-  background: rgba(204, 43, 43, 0.18) !important;
 }
 
 .workspace-shell .area-side-pages svg {
@@ -10867,14 +10776,6 @@ tbody tr:hover {
   justify-content: center !important;
   gap: 8px !important;
   padding: 12px 16px !important;
-}
-.workspace-shell .module-nav button span {
-  display: none !important;
-  white-space: nowrap !important;
-}
-.workspace-shell .module-nav button:hover span,
-.workspace-shell .module-nav button:focus-visible span {
-  display: inline !important;
 }
 .workspace-shell .module-nav button:focus-visible {
   outline: 2px solid var(--red) !important;
