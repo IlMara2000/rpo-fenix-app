@@ -658,7 +658,7 @@
   /* Testi: un solo grigio caldo per livello, contrasto AA sul fondo scuro. */
   --ui-text: rgba(255, 255, 255, 0.93);
   --ui-text-soft: rgba(255, 255, 255, 0.63);
-  --ui-text-mute: rgba(255, 255, 255, 0.45);
+  --ui-text-mute: rgba(255, 255, 255, 0.55);
 
   /* Un solo accento: il rosso Fenix, usato per azione primaria e stato attivo. */
   --ui-accent: #cc2b2b;
@@ -726,7 +726,7 @@
 }
 
 .workspace-shell .module-group-label small {
-  color: rgba(255, 255, 255, 0.38) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
   font-size: 9.5px !important;
   letter-spacing: 0 !important;
 }

@@ -1666,7 +1666,7 @@ textarea:focus {
   justify-content: space-between;
   padding: 28px 0 34px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 0.64rem;
   font-weight: 750;
   letter-spacing: 0.16em;
@@ -2405,7 +2405,7 @@ a.access-card {
 }
 
 .table-wrap {
-  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -5721,7 +5721,7 @@ td,
 }
 
 .census-phase-grid span {
-  color: var(--red);
+  color: #ff6b6b;
   font-size: 0.72rem;
   font-weight: 880;
   letter-spacing: 0.08em;
