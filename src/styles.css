@@ -570,19 +570,19 @@
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  background: linear-gradient(135deg, rgba(255, 107, 107, 0.18), rgba(127, 29, 29, 0.28)) !important;
-  color: #ffffff !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.11em !important;
-  text-transform: uppercase !important;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.18), rgba(127, 29, 29, 0.28));
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
 }
 
 .telefonista-actions button:first-child:hover,
 .telefonista-history button:hover {
   --glass-highlight: rgba(255, 255, 255, 0.25);
   --glass-border: rgba(255, 215, 0, 0.5);
-  background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(127, 29, 29, 0.35)) !important;
-  box-shadow: 0 0 45px rgba(255, 215, 0, 0.2) !important;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(127, 29, 29, 0.35));
+  box-shadow: 0 0 45px rgba(255, 215, 0, 0.2);
 }
 .telefonista-history button {
   background: #cc2b2b;
@@ -1036,13 +1036,13 @@ h1 span {
  .primary-action {
   min-width: 190px;
   border: 1px solid rgba(255, 215, 0, 0.5);
-  background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(127, 29, 29, 0.35)) !important;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(127, 29, 29, 0.35));
   box-shadow: 
     0 0 35px rgba(255, 215, 0, 0.15),
-    0 10px 30px #08080a !important;
-  color: #ffffff !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.14em !important;
+    0 10px 30px #08080a;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
 
 .primary-action:hover {
@@ -1841,7 +1841,7 @@ a.access-card {
   max-width: 10ch;
   margin-top: 0;
   font-size: clamp(3rem, 6.8vw, 5.6rem);
-  font-weight: 700 !important;
+  font-weight: 700;
 }
 
 .login-screen .login-copy h1,
@@ -7373,7 +7373,7 @@ tbody tr:hover {
   .workspace-panel,
   .route-summary {
     max-width: 100%;
-    max-height: none !important;
+    max-height: none;
   }
 
   .area-card-header,
@@ -7478,11 +7478,11 @@ tbody tr:hover {
   }
 
   .workspace-shell .app-main {
-    display: block !important;
+    display: block;
     min-height: 100vh;
-    padding: 0 !important;
-    overflow-x: hidden !important;
-    background: rgba(0, 0, 0, 1) !important;
+    padding: 0;
+    overflow-x: hidden;
+    background: rgba(0, 0, 0, 1);
   }
 
   .workspace-shell .area-topbar {
@@ -7638,8 +7638,8 @@ tbody tr:hover {
   .workspace-shell .workspace-content {
     background:
       linear-gradient(180deg, rgba(204, 43, 43, 0.05), transparent 180px),
-      rgba(255, 255, 255, 0.967) !important;
-    color: rgba(255, 255, 255, 0.94) !important;
+      rgba(255, 255, 255, 0.967);
+    color: rgba(255, 255, 255, 0.94);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -9240,8 +9240,8 @@ tbody tr:hover {
   .workspace-shell .workspace-panel header button,
   .workspace-shell .workspace-panel header .panel-action-label {
     flex: 0 0 auto;
-    width: auto !important;
-    min-height: 32px !important;
+    width: auto;
+    min-height: 32px;
   }
 }
 

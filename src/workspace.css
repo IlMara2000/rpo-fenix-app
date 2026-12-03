@@ -1,9 +1,9 @@
 /* Shared workspace layout: compact forms, real filter disclosures and pinned navigation. */
 .fenix-official-logo { display: block; width: 160px; height: auto; object-fit: contain; flex: 0 1 auto; }
 .brand-copy, .area-brand-copy, .login-brand > span { display: none !important; }
-.login-brand, .workspace-shell .area-topbar-brand { padding: 10px 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.login-brand, .workspace-shell .area-topbar-brand { padding: 10px 0; border: 0 !important; background: transparent !important; box-shadow: none; }
 .login-brand .fenix-official-logo { width: min(180px, 100%); }
-.workspace-shell, .workspace-shell .app-main { overflow: clip !important; }
+.workspace-shell, .workspace-shell .app-main { overflow: clip; }
 /* Navigazione: desktop = colonna fissa a sinistra, mobile = due strisce orizzontali.
    Il contenitore unico (.workspace-navigation) si scioglie nella griglia: topbar in alto,
    elenco moduli a sinistra, contenuto a destra. */
@@ -83,8 +83,8 @@
   .workspace-shell .area-workspace-frame { grid-area: content; display: block; min-width: 0; }
 }
 
-.workspace-shell .module-nav button { min-height: 40px !important; padding: 8px 10px !important; }
-.workspace-shell .module-nav button span { display: inline !important; width: auto !important; white-space: nowrap !important; }
+.workspace-shell .module-nav button { min-height: 40px; padding: 8px 10px; }
+.workspace-shell .module-nav button span { display: inline; width: auto; white-space: nowrap; }
 /* Velo ai bordi: mostra che moduli e sottomenu continuano oltre il taglio. */
 .workspace-shell .area-side-pages[data-more-left="true"][data-more-right="true"],
 .workspace-shell .module-nav[data-more-left="true"][data-more-right="true"] { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); }
@@ -96,14 +96,14 @@
 .telefonista-phase-nav[data-more-left="true"][data-more-right="true"] { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #08080a 28px, #08080a calc(100% - 28px), transparent 100%); }
 .telefonista-phase-nav[data-more-right="true"]:not([data-more-left="true"]) { -webkit-mask-image: linear-gradient(to right, #08080a calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #08080a calc(100% - 28px), transparent 100%); }
 .telefonista-phase-nav[data-more-left="true"]:not([data-more-right="true"]) { -webkit-mask-image: linear-gradient(to right, transparent 0, #08080a 28px); mask-image: linear-gradient(to right, transparent 0, #08080a 28px); }
-.workspace-shell .area-side-pages button { min-width: auto !important; min-height: 32px !important; padding: 0 12px !important; font-size: 11px !important; text-transform: none !important; letter-spacing: 0 !important; }
+.workspace-shell .area-side-pages button { min-width: auto; min-height: 32px; padding: 0 12px; font-size: 11px; text-transform: none; letter-spacing: 0; }
 .workspace-shell .dashboard-programs { margin: 0 0 10px; gap: 6px; }
 .workspace-shell .dashboard-programs a { padding: 7px 10px; border-radius: 7px; font-size: 11px; box-shadow: none; }
-.workspace-shell .workspace-grid { display: grid !important; grid-template-columns: repeat(12,minmax(0,1fr)) !important; gap: 14px !important; align-items: start !important; }
-.workspace-shell .workspace-grid > .workspace-grid { grid-column: 1 / -1 !important; }
+.workspace-shell .workspace-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)) !important; gap: 14px; align-items: start; }
+.workspace-shell .workspace-grid > .workspace-grid { grid-column: 1 / -1; }
 .workspace-shell .workspace-grid { min-width: 0; }
 .workspace-shell .workspace-grid > .workspace-panel:has(> .quick-form),
-.workspace-shell .workspace-grid:has(> .panel-filter) > .workspace-panel { grid-column: 1 / -1 !important; }
+.workspace-shell .workspace-grid:has(> .panel-filter) > .workspace-panel { grid-column: 1 / -1; }
 .workspace-shell .panel-filter { order: -1; }
 .workspace-shell .panel-filter > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 12px 14px; min-height: 44px; list-style: none; font-size: 13px; font-weight: 650; }
 .workspace-shell .panel-filter > summary::-webkit-details-marker { display: none; }
@@ -111,10 +111,10 @@
 .workspace-shell .panel-filter[open] > summary svg:last-child { transform: rotate(90deg); }
 .workspace-shell .panel-filter[open] > summary { border-bottom: 1px solid rgba(255, 255, 255, 0.086); }
 .workspace-shell .panel-filter > summary:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
-.workspace-shell .quick-form { display: grid !important; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) !important; gap: 12px !important; padding: 14px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; align-items: end; }
+.workspace-shell .quick-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) !important; gap: 12px; padding: 14px; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; align-items: end; }
 .workspace-shell .quick-form .wide { grid-column: 1 / -1; }
-.workspace-shell .quick-form > button { justify-self: start; align-self: end; width: auto !important; min-width: 110px; }
-.workspace-shell .quick-form.structured-form { grid-template-columns: repeat(2,minmax(0,1fr)) !important; align-items: start; }
+.workspace-shell .quick-form > button { justify-self: start; align-self: end; width: auto; min-width: 110px; }
+.workspace-shell .quick-form.structured-form { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
 .workspace-shell .structured-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 12px; }
 .workspace-shell .structured-form > button { grid-column: 1 / -1; }
 .workspace-shell .structured-form > .form-error { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border: 1px solid #ff6b6b; border-radius: 8px; font-size: 12px; line-height: 1.5; color: #ff6b6b; background: rgba(127, 29, 29, 0.2); }
@@ -123,37 +123,37 @@
 @media(max-width:820px) {
 }
 @media(max-width:900px) {
-  .workspace-shell .quick-form.structured-form { grid-template-columns: minmax(0,1fr) !important; }
-  .workspace-shell .workspace-grid > .workspace-panel { grid-column: 1 / -1 !important; }
+  .workspace-shell .quick-form.structured-form { grid-template-columns: minmax(0,1fr); }
+  .workspace-shell .workspace-grid > .workspace-panel { grid-column: 1 / -1; }
 }
 @media(max-width:600px) {
   .workspace-shell .area-topbar-brand { height: auto !important; max-width: calc(100vw - 110px) !important; }
   .fenix-official-logo { width: 170px; }
   .workspace-shell .area-topbar-logout { top: 9px !important; min-height: 36px !important; height: 36px !important; }
-  .workspace-shell .area-side-pages { padding: 4px 12px 8px !important; }
+  .workspace-shell .area-side-pages { padding: 4px 12px 8px; }
   .workspace-shell .structured-fields { grid-template-columns: minmax(0,1fr); }
-  .workspace-shell .workspace-status small { display: none !important; }
+  .workspace-shell .workspace-status small { display: none; }
   .workspace-shell .dashboard-programs a { flex: 0 0 auto; }
 }
 @media(prefers-reduced-motion:reduce) { .workspace-shell .panel-filter > summary svg { transition: none; } }
 /* Override legacy direct-child spacing, which also affected disclosure summaries. */
-.workspace-shell .area-topbar-brand .area-brand-copy { display: none !important; }
+.workspace-shell .area-topbar-brand .area-brand-copy { display: none; }
 .workspace-shell .workspace-panel .tool-grid .tool-button > svg:last-child { display: none; }
 @media(max-width:600px) {
 }
-.workspace-shell .census-phase-grid > article.active { border-color: var(--red) !important; background: #7f1d1d !important; }
+.workspace-shell .census-phase-grid > article.active { border-color: var(--red); background: #7f1d1d; }
 .workspace-shell .filter-content > .filter-reset { margin: 12px 14px 0; }
 
 /* --- Censimento mixabile: colonna strumenti + area di lavoro --- */
 .workspace-shell .census-mix-shell { display: grid; grid-template-columns: 208px minmax(0,1fr); gap: 14px; align-items: start; }
 .workspace-shell .census-sites { position: sticky; top: 76px; display: grid; gap: 4px; padding: 12px 10px; border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 10px; background: rgba(0, 0, 0, 1); }
 .workspace-shell .census-sites-title { margin: 0 0 6px; padding: 0 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.594); }
-.workspace-shell .census-site-link { display: flex !important; align-items: center; gap: 8px; width: 100% !important; justify-content: flex-start !important; padding: 9px 10px !important; min-height: 38px !important; border-radius: 7px !important; background: transparent !important; box-shadow: none !important; color: rgba(255, 255, 255, 0.837) !important; text-align: left; text-decoration: none !important; }
+.workspace-shell .census-site-link { display: flex; align-items: center; gap: 8px; width: 100%; justify-content: flex-start; padding: 9px 10px; min-height: 38px; border-radius: 7px; background: transparent; box-shadow: none; color: rgba(255, 255, 255, 0.837); text-align: left; text-decoration: none; }
 /* Solo l'etichetta si accorcia con i puntini: il suggerimento va a capo. */
 .workspace-shell .census-site-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .workspace-shell .census-site-link svg:last-child:not(:first-child) { opacity: .55; flex: 0 0 auto; }
-.workspace-shell .census-site-link:hover, .workspace-shell .census-site-link:focus-visible { background: rgba(255, 255, 255, 0.059) !important; color: #ffffff !important; }
-.workspace-shell .census-site-link.is-active { background: rgba(255, 255, 255, 0.102) !important; color: #ffffff !important; box-shadow: inset 2px 0 0 var(--red) !important; }
+.workspace-shell .census-site-link:hover, .workspace-shell .census-site-link:focus-visible { background: rgba(255, 255, 255, 0.059); color: #ffffff; }
+.workspace-shell .census-site-link.is-active { background: rgba(255, 255, 255, 0.102); color: #ffffff; box-shadow: inset 2px 0 0 var(--red); }
 /* Suggerimento della voce: compare subito, dentro l'app, accanto alla colonna. */
 .workspace-shell .census-site-link { position: relative; }
 .workspace-shell .census-site-hint { position: absolute; left: calc(100% + 10px); top: 0; z-index: 30; display: none; width: 250px; overflow: visible; white-space: normal; padding: 9px 11px; border: 1px solid rgba(255, 255, 255, 0.125); border-radius: 8px; background: rgba(0, 0, 0, 1); box-shadow: 0 12px 32px #08080a; color: rgba(255, 255, 255, 0.875); font-size: 11.5px; line-height: 1.55; text-align: left; }
@@ -167,13 +167,13 @@
 .workspace-shell .census-site-panel > header strong { font-size: 13px; }
 .workspace-shell .census-site-panel > header span { font-size: 11px; color: rgba(255, 255, 255, 0.651); }
 .workspace-shell .census-site-actions { display: flex; gap: 8px; margin-left: auto; }
-.workspace-shell .census-site-actions a, .workspace-shell .census-site-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px !important; padding: 5px 10px !important; border-radius: 6px !important; font-size: 11px !important; background: rgba(255, 255, 255, 0.059) !important; color: rgba(255, 255, 255, 0.888) !important; text-decoration: none; }
+.workspace-shell .census-site-actions a, .workspace-shell .census-site-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 5px 10px; border-radius: 6px; font-size: 11px; background: rgba(255, 255, 255, 0.059); color: rgba(255, 255, 255, 0.888); text-decoration: none; }
 .workspace-shell .census-site-frame { width: 100%; height: clamp(560px, calc(100svh - 190px), 940px); border: 0; background: #ffffff; }
 /* Strumento incorporato: il sito prende l'area di lavoro, il gestionale la colonna. */
 .workspace-shell .census-mix-shell.is-embed-split .census-mix-main { grid-template-columns: minmax(0,1fr) minmax(0,380px); }
 .workspace-shell .census-analysis { min-width: 0; max-height: 78vh; overflow-y: auto; }
 .workspace-shell .census-analysis .workspace-grid { grid-template-columns: minmax(0,1fr) !important; }
-.workspace-shell .census-analysis .workspace-grid > .workspace-panel { grid-column: 1 / -1 !important; }
+.workspace-shell .census-analysis .workspace-grid > .workspace-panel { grid-column: 1 / -1; }
 /* Sotto i 1440 px l'analisi andrebbe a rubare metà schermo allo strumento:
    passa sotto, a tutta larghezza, e il sito resta la finestra principale. */
 @media(max-width:1440px) {
@@ -184,14 +184,14 @@
   .workspace-shell .census-mix-shell { grid-template-columns: minmax(0,1fr); }
   .workspace-shell .census-sites { position: static; display: flex; flex-wrap: wrap; }
   .workspace-shell .census-sites-title { display: none; }
-  .workspace-shell .census-site-link { width: auto !important; }
+  .workspace-shell .census-site-link { width: auto; }
   .workspace-shell .census-site-hint { left: 0; top: calc(100% + 8px); width: 230px; }
   .workspace-shell .census-mix-shell.is-split .census-mix-main { grid-template-columns: minmax(0,1fr); }
 }
 /* Barra azioni dentro un pannello */
 .workspace-shell .panel-toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 0; }
-.workspace-shell .toolbar-button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px !important; padding: 6px 12px !important; border-radius: 7px !important; font-size: 11px !important; background: rgba(255, 255, 255, 0.059) !important; color: rgba(255, 255, 255, 0.888) !important; }
-.workspace-shell .toolbar-button:hover, .workspace-shell .toolbar-button:focus-visible { background: rgba(255, 255, 255, 0.122) !important; color: #ffffff !important; }
+.workspace-shell .toolbar-button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 6px 12px; border-radius: 7px; font-size: 11px; background: rgba(255, 255, 255, 0.059); color: rgba(255, 255, 255, 0.888); }
+.workspace-shell .toolbar-button:hover, .workspace-shell .toolbar-button:focus-visible { background: rgba(255, 255, 255, 0.122); color: #ffffff; }
 /* Mappa immobiliare */
 .workspace-shell .property-map { display: grid; gap: 12px; padding: 12px 14px 14px; }
 .workspace-shell .property-map-canvas { width: 100%; height: min(68vh, 720px); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.094); background: rgba(255, 255, 255, 0.931); overflow: hidden; }
@@ -207,13 +207,13 @@
 .workspace-shell .property-map-missing ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .workspace-shell .property-map-missing li { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.818); }
 .workspace-shell .property-map-missing li span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.workspace-shell .property-map-missing li button { flex: 0 0 auto; min-height: 30px !important; padding: 5px 10px !important; font-size: 11px !important; }
+.workspace-shell .property-map-missing li button { flex: 0 0 auto; min-height: 30px; padding: 5px 10px; font-size: 11px; }
 .workspace-shell .property-map-missing li .property-map-actions { flex: 0 0 auto; display: flex; gap: 6px; overflow: visible; }
 .workspace-shell .property-map-canvas.is-placing, .workspace-shell .property-map-canvas.is-placing .maplibregl-canvas { cursor: crosshair; }
 .workspace-shell .property-map-hint { margin: 0; font-size: 12px; color: #ff6b6b; }
 .workspace-shell .maplibregl-ctrl-attrib { font-size: 10px; }
 .workspace-shell .maplibregl-popup-content { font: inherit; font-size: 12px; padding: 8px 10px; }
-.workspace-shell .maplibregl-ctrl-group button { min-height: 0 !important; }
+.workspace-shell .maplibregl-ctrl-group button { min-height: 0; }
 
 /* Su finestre strette la barra in alto aveva un'altezza fissa: ricerca e
    pulsanti uscivano dal riquadro e finivano sopra al menu dei moduli. Qui la
@@ -222,40 +222,40 @@
   .workspace-shell .area-topbar {
     height: auto !important;
     min-height: 0 !important;
-    flex-wrap: wrap !important;
+    flex-wrap: wrap;
     gap: 8px !important;
     padding: 8px 12px !important;
   }
 
   .workspace-shell .area-topbar-brand {
-    flex: 0 0 auto !important;
-    padding: 4px 0 !important;
+    flex: 0 0 auto;
+    padding: 4px 0;
   }
 
   .workspace-shell .area-topbar-brand .fenix-official-logo {
-    width: 132px !important;
+    width: 132px;
   }
 
   .workspace-shell .area-topbar .topbar-programs {
-    order: 1 !important;
-    margin-left: auto !important;
-    flex: 0 0 auto !important;
+    order: 1;
+    margin-left: auto;
+    flex: 0 0 auto;
   }
 
   .workspace-shell .area-topbar-logout {
     position: static !important;
     top: auto !important;
     right: auto !important;
-    order: 2 !important;
-    margin-left: 0 !important;
-    flex: 0 0 auto !important;
+    order: 2;
+    margin-left: 0;
+    flex: 0 0 auto;
   }
 
   .workspace-shell .area-topbar .global-search {
-    order: 3 !important;
-    flex: 1 1 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin: 0;
   }
 }
 
@@ -270,7 +270,7 @@
 .workspace-shell .census-site-blocked > strong { font-size: 13.5px; color: #ffffff; }
 .workspace-shell .census-site-blocked p { margin: 0; max-width: 62ch; }
 .workspace-shell .census-site-blocked code { font-size: 11.5px; color: #ff6b6b; }
-.workspace-shell .census-site-blocked > a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px !important; padding: 7px 14px !important; border-radius: 7px !important; background: var(--red) !important; color: #ffffff !important; font-size: 12px !important; text-decoration: none; }
+.workspace-shell .census-site-blocked > a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 7px 14px; border-radius: 7px; background: var(--red); color: #ffffff; font-size: 12px; text-decoration: none; }
 .workspace-shell .census-site-blocked-note { font-size: 11.5px; color: rgba(255, 255, 255, 0.594); }
 .workspace-shell .cyborg-workspace { border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 10px; overflow: hidden; background: rgba(0, 0, 0, 1); }
 .workspace-shell .cyborg-workspace > header, .workspace-shell .cyborg-import-preview, .workspace-shell .cyborg-local-db, .workspace-shell .cyborg-sessions, .workspace-shell .cyborg-automation { padding: 16px; }
@@ -323,19 +323,19 @@
 .workspace-shell .migration-detail ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12px; color: rgba(255, 255, 255, 0.888); }
 .workspace-shell .migration-detail p { margin: 6px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.888); }
 .workspace-shell .migration-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 2px; }
-.workspace-shell .migration-actions .toolbar-button.is-primary { background: var(--red) !important; color: #ffffff !important; border-color: transparent !important; }
+.workspace-shell .migration-actions .toolbar-button.is-primary { background: var(--red); color: #ffffff; border-color: transparent; }
 
 /* Riepilogo economico: importi a destra e incolonnati (cifre a larghezza fissa). */
-.workspace-shell .table-wrap .align-right { text-align: right !important; font-variant-numeric: tabular-nums; }
+.workspace-shell .table-wrap .align-right { text-align: right; font-variant-numeric: tabular-nums; }
 /* La riga Totale chiude la tabella invece di mescolarsi ai dati. */
-.workspace-shell .table-wrap tr.row-total td { border-top: 1px solid rgba(255, 255, 255, 0.18) !important; font-weight: 700 !important; color: rgba(255, 255, 255, 0.976) !important; }
+.workspace-shell .table-wrap tr.row-total td { border-top: 1px solid rgba(255, 255, 255, 0.18); font-weight: 700; color: rgba(255, 255, 255, 0.976); }
 /* Postilla del pannello: piu' piccola e attaccata alla tabella che spiega.
    Il grigio attenuato arriva gia' dalla regola dei paragrafi nei pannelli. */
-.workspace-shell .panel-note { margin: 8px 14px 12px !important; font-size: 11px !important; line-height: 1.5; }
+.workspace-shell .panel-note { margin: 8px 14px 12px; font-size: 11px; line-height: 1.5; }
 
 /* Riga del riepilogo azionabile: apre la tabella sulle trattative che la compongono. */
 .workspace-shell .table-wrap tr.clickable { cursor: pointer; }
-.workspace-shell .table-wrap tr.clickable:hover td { background: rgba(255, 255, 255, 0.06) !important; }
+.workspace-shell .table-wrap tr.clickable:hover td { background: rgba(255, 255, 255, 0.06); }
 .workspace-shell .table-wrap tr.clickable:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 
 /* Etichette di gruppo e pagine del modulo: valgono a ogni larghezza. */
@@ -344,18 +344,18 @@
 .workspace-shell .module-group-label small { display: block; margin-top: 1px; color: rgba(255, 255, 255, 0.45); font-size: 9.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
 
 @media (min-width: 1025px) {
-  .workspace-shell .module-nav button { display: flex !important; align-items: center; justify-content: flex-start !important; gap: 10px; width: 100% !important; min-width: 0 !important; border: 1px solid transparent !important; border-radius: 9px !important; background: transparent !important; color: rgba(255, 255, 255, 0.82) !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: 0 !important; text-align: left; }
-  .workspace-shell .module-nav button span { max-width: 100%; overflow: hidden; color: inherit !important; text-overflow: ellipsis; }
+  .workspace-shell .module-nav button { display: flex; align-items: center; justify-content: flex-start !important; gap: 10px; width: 100%; min-width: 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: rgba(255, 255, 255, 0.82); font-size: 13px; font-weight: 650; letter-spacing: 0; text-align: left; }
+  .workspace-shell .module-nav button span { max-width: 100%; overflow: hidden; color: inherit; text-overflow: ellipsis; }
   .workspace-shell .module-nav button svg { flex: 0 0 auto; width: 24px; height: 24px; }
-  .workspace-shell .module-nav button:hover, .workspace-shell .module-nav button:focus-visible { border-color: rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; transform: translateX(2px); }
+  .workspace-shell .module-nav button:hover, .workspace-shell .module-nav button:focus-visible { border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: #ffffff; transform: translateX(2px); }
   .workspace-shell .module-nav button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.55); outline-offset: 1px; }
   .workspace-shell .module-nav button.active { transform: translateX(2px); }
 
-  .workspace-shell .area-side-pages { flex: 0 0 auto; display: flex !important; flex-direction: column !important; gap: 2px !important; margin: 10px 0 0 !important; padding: 10px 0 0 !important; border: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.07) !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .workspace-shell .area-side-pages { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; margin: 10px 0 0; padding: 10px 0 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.07) !important; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .workspace-shell .area-side-pages::before { content: "Pagine del modulo"; display: block; margin: 0 0 4px; padding: 0 10px; color: rgba(255, 255, 255, 0.62); font-size: 10px; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
-  .workspace-shell .area-side-pages button { position: relative; display: flex !important; align-items: center; justify-content: flex-start !important; gap: 7px; width: 100% !important; min-width: 0 !important; min-height: 36px !important; padding: 7px 10px !important; border: 1px solid transparent !important; border-radius: 8px !important; background: transparent !important; color: rgba(255, 255, 255, 0.78) !important; font-size: 12.5px !important; font-weight: 850 !important; letter-spacing: 0 !important; text-transform: none !important; text-align: left; }
+  .workspace-shell .area-side-pages button { position: relative; display: flex; align-items: center; justify-content: flex-start !important; gap: 7px; width: 100%; min-width: 0; min-height: 36px; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: rgba(255, 255, 255, 0.78); font-size: 12.5px; font-weight: 850; letter-spacing: 0; text-transform: none; text-align: left; }
   .workspace-shell .area-side-pages button span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .workspace-shell .area-side-pages button:hover, .workspace-shell .area-side-pages button:focus-visible { background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; transform: translateX(2px); }
+  .workspace-shell .area-side-pages button:hover, .workspace-shell .area-side-pages button:focus-visible { background: rgba(255, 255, 255, 0.06); color: #ffffff; transform: translateX(2px); }
   .workspace-shell .area-side-pages button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.5); outline-offset: 1px; }
   .workspace-shell .area-side-pages button.active { transform: translateX(2px); }
   .workspace-shell .area-user-card { margin: 0 0 12px; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
@@ -363,26 +363,26 @@
 
 /* Mobile e tablet: due strisce scorrevoli, etichette sempre visibili, tocchi da 44px. */
 @media (max-width: 1024px) {
-  .workspace-shell .module-nav { display: flex !important; flex-direction: row !important; align-items: stretch !important; gap: 6px !important; margin: 0 !important; padding: 2px 12px 6px !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: thin; }
-  .workspace-shell .module-group { display: contents !important; }
+  .workspace-shell .module-nav { display: flex; flex-direction: row; align-items: stretch; gap: 6px; margin: 0; padding: 2px 12px 6px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
+  .workspace-shell .module-group { display: contents; }
   .workspace-shell .module-group + .module-group { margin: 0; padding: 0; border: 0; }
   .workspace-shell .module-group-label { display: none !important; }
-  .workspace-shell .module-nav button { position: relative; display: inline-flex !important; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; width: auto !important; min-width: 0 !important; height: 44px !important; min-height: 44px !important; padding: 10px 13px !important; border: 1px solid rgba(255, 255, 255, 0.11) !important; border-radius: 10px !important; background: rgba(255, 255, 255, 0.05) !important; color: rgba(255, 255, 255, 0.85) !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: 0 !important; text-transform: uppercase !important; scroll-snap-align: start; }
-  .workspace-shell .module-nav button span { display: inline !important; width: auto !important; color: inherit !important; white-space: nowrap !important; }
+  .workspace-shell .module-nav button { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 0; height: 44px; min-height: 44px; padding: 10px 13px; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 10px; background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.85); font-size: 13px; font-weight: 650; letter-spacing: 0; text-transform: uppercase; scroll-snap-align: start; }
+  .workspace-shell .module-nav button span { display: inline; width: auto; color: inherit; white-space: nowrap; }
   .workspace-shell .module-nav button svg { flex: 0 0 auto; width: 22px; height: 22px; }
   .workspace-shell .module-nav button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: -3px; }
   .workspace-shell .area-side-pages button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: -3px; }
   .workspace-shell .area-side-pages button:hover, .workspace-shell .area-side-pages button.active { transform: translateY(-1px); }
   .workspace-shell .module-nav button:hover, .workspace-shell .module-nav button.active { transform: translateY(-1px); }
-  .workspace-shell .module-nav button.active { border-color: rgba(204, 43, 43, 0.6) !important; background: rgba(204, 43, 43, 0.24) !important; color: #ffffff !important; box-shadow: none !important; }
+  .workspace-shell .module-nav button.active { border-color: rgba(204, 43, 43, 0.6); background: rgba(204, 43, 43, 0.24); color: #ffffff; box-shadow: none; }
 
-  .workspace-shell .area-side-pages { display: flex !important; flex-direction: row !important; gap: 6px !important; margin: 0 !important; max-width: 100vw !important; padding: 0 12px 8px !important; border: 0 !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: none !important; }
-  .workspace-shell .area-side-pages::-webkit-scrollbar { display: none !important; }
-  .workspace-shell .area-side-pages::before { display: none !important; }
-  .workspace-shell .area-side-pages button { position: relative; display: inline-flex !important; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; width: auto !important; min-width: 0 !important; min-height: 44px !important; padding: 8px 13px !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 999px !important; background: rgba(255, 255, 255, 0.04) !important; color: rgba(255, 255, 255, 0.8) !important; font-size: 12.5px !important; font-weight: 850 !important; letter-spacing: 0 !important; text-transform: none !important; scroll-snap-align: start; }
-  .workspace-shell .area-side-pages button span { white-space: nowrap !important; }
-  .workspace-shell .area-side-pages button svg { display: none !important; }
-  .workspace-shell .area-side-pages button.active { border-color: rgba(204, 43, 43, 0.55) !important; background: rgba(204, 43, 43, 0.2) !important; color: #ffffff !important; box-shadow: none !important; }
+  .workspace-shell .area-side-pages { display: flex; flex-direction: row; gap: 6px; margin: 0; max-width: 100vw; padding: 0 12px 8px; border: 0; overflow-x: auto; overflow-y: hidden; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
+  .workspace-shell .area-side-pages::-webkit-scrollbar { display: none; }
+  .workspace-shell .area-side-pages::before { display: none; }
+  .workspace-shell .area-side-pages button { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 0; min-height: 44px; padding: 8px 13px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.8); font-size: 12.5px; font-weight: 850; letter-spacing: 0; text-transform: none; scroll-snap-align: start; }
+  .workspace-shell .area-side-pages button span { white-space: nowrap; }
+  .workspace-shell .area-side-pages button svg { display: none; }
+  .workspace-shell .area-side-pages button.active { border-color: rgba(204, 43, 43, 0.55); background: rgba(204, 43, 43, 0.2); color: #ffffff; box-shadow: none; }
 }
 
 /* ==========================================================================
@@ -404,38 +404,38 @@
 
 /* Topbar: vetro stratificato con filo di separazione, non un blocco pieno. */
 .workspace-shell .area-topbar {
-  border-bottom: 1px solid var(--fs-line-soft) !important;
-  background: linear-gradient(180deg, rgba(13, 13, 14, 0.94), rgba(0, 0, 0, 0.88)) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
-  backdrop-filter: blur(22px) saturate(150%) !important;
+  border-bottom: 1px solid var(--fs-line-soft);
+  background: linear-gradient(180deg, rgba(13, 13, 14, 0.94), rgba(0, 0, 0, 0.88));
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
 }
 
 .workspace-shell .global-search-input {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  border-radius: 12px !important;
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.045) !important;
   transition:
     border-color var(--fs-fast) var(--fs-ease),
     background var(--fs-fast) var(--fs-ease),
-    box-shadow var(--fs-fast) var(--fs-ease) !important;
+    box-shadow var(--fs-fast) var(--fs-ease);
 }
 
 .workspace-shell .global-search-input:focus-within {
-  border-color: rgba(204, 43, 43, 0.55) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  box-shadow: 0 0 0 3px rgba(204, 43, 43, 0.14) !important;
+  border-color: rgba(204, 43, 43, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(204, 43, 43, 0.14);
 }
 
 /* Testata del modulo: occhiello in maiuscoletto, titolo con tracking negativo. */
 .workspace-shell .module-heading .system-label {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.62) !important;
-  font-size: 10px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.16em !important;
-  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .workspace-shell .module-heading .system-label svg {
@@ -445,18 +445,18 @@
 /* Barra di stato: pillola silenziosa, non un banner. */
 
 .workspace-shell .workspace-status svg {
-  color: rgba(255, 255, 255, 0.55) !important;
+  color: rgba(255, 255, 255, 0.55);
 }
 
 /* Pannelli: filo che si accende sotto il puntatore, ombra appena percettibile. */
 
 .workspace-shell .workspace-panel:hover {
-  border-color: rgba(255, 255, 255, 0.17) !important;
-  box-shadow: var(--fs-raised) !important;
+  border-color: rgba(255, 255, 255, 0.17);
+  box-shadow: var(--fs-raised);
 }
 
 .workspace-shell .workspace-grid {
-  gap: 16px !important;
+  gap: 16px;
 }
 
 /* Azioni principali: risposta immediata, nessun rimbalzo. */
@@ -465,7 +465,7 @@
   transition:
     filter var(--fs-fast) var(--fs-ease),
     transform var(--fs-fast) var(--fs-ease),
-    background var(--fs-fast) var(--fs-ease) !important;
+    background var(--fs-fast) var(--fs-ease);
 }
 
 .workspace-shell .module-action:hover,
@@ -503,29 +503,29 @@
     gap: 1px;
     margin: 4px 0 5px;
     padding: 0 10px;
-    color: rgba(255, 255, 255, 0.62) !important;
-    font-size: 9.5px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.18em !important;
-    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
   }
 
   .workspace-shell .module-group-label small {
-    color: rgba(255, 255, 255, 0.58) !important;
-    font-size: 10px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.01em !important;
-    text-transform: none !important;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
   }
 
   .workspace-shell .module-nav button {
     position: relative;
-    border-radius: 9px !important;
-    color: rgba(255, 255, 255, 0.72) !important;
+    border-radius: 9px;
+    color: rgba(255, 255, 255, 0.72);
     transition:
       background var(--fs-fast) var(--fs-ease),
       color var(--fs-fast) var(--fs-ease),
-      transform var(--fs-fast) var(--fs-ease) !important;
+      transform var(--fs-fast) var(--fs-ease);
   }
 
   .workspace-shell .module-nav button svg {
@@ -534,8 +534,8 @@
   }
 
   .workspace-shell .module-nav button:hover {
-    background: rgba(255, 255, 255, 0.055) !important;
-    color: #fff !important;
+    background: rgba(255, 255, 255, 0.055);
+    color: #fff;
   }
 
   .workspace-shell .module-nav button:hover svg,
@@ -545,40 +545,40 @@
 
   /* Stato attivo: un solo accento (il rail), superficie neutra come l'hover. */
   .workspace-shell .module-nav button.active {
-    color: #fff !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    background: rgba(255, 255, 255, 0.1) !important;
-    box-shadow: inset 2px 0 0 var(--red) !important;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 2px 0 0 var(--red);
   }
 
   .workspace-shell .area-side-pages {
-    margin-top: 10px !important;
-    padding: 10px 2px 0 !important;
+    margin-top: 10px;
+    padding: 10px 2px 0;
     border-top: 1px solid var(--fs-line-soft);
   }
 
   .workspace-shell .area-side-pages button {
-    border: 1px solid transparent !important;
-    border-radius: 999px !important;
-    color: rgba(255, 255, 255, 0.62) !important;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.62);
     transition:
       background var(--fs-fast) var(--fs-ease),
       border-color var(--fs-fast) var(--fs-ease),
-      color var(--fs-fast) var(--fs-ease) !important;
+      color var(--fs-fast) var(--fs-ease);
   }
 
   .workspace-shell .area-side-pages button:hover {
-    border-color: var(--fs-line) !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    color: #fff !important;
+    border-color: var(--fs-line);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
   }
 
   /* Pagina attiva: rail bianco come unico accento, niente rosso. */
   .workspace-shell .area-side-pages button.active {
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    background: rgba(255, 255, 255, 0.1) !important;
-    color: #fff !important;
-    box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.55) !important;
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.55);
   }
 }
 
@@ -619,7 +619,7 @@
   .workspace-shell .module-heading,
   .workspace-shell .workspace-grid > .workspace-panel,
   .workspace-shell .module-group {
-    animation: none !important;
+    animation: none;
   }
 
   .workspace-shell .module-nav button,
@@ -629,8 +629,8 @@
   .workspace-shell .module-action,
   .workspace-shell .workspace-panel > header button,
   .workspace-shell .global-search-input {
-    transition: none !important;
-    transform: none !important;
+    transition: none;
+    transform: none;
   }
 }
 
@@ -678,175 +678,175 @@
 /* --- Struttura: testata, colonna moduli, area di lavoro ------------------ */
 
 .workspace-shell .workspace-content {
-  min-width: 0 !important;
-  min-height: 0 !important;
-  padding: 18px 24px 44px !important;
-  background-color: var(--ui-bg) !important;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 24px 44px;
+  background-color: var(--ui-bg);
   background-image:
     radial-gradient(760px 320px at 0% -10%, rgba(204, 43, 43, 0.09), transparent 72%),
-    radial-gradient(620px 280px at 100% -14%, rgba(255, 255, 255, 0.035), transparent 74%) !important;
-  background-repeat: no-repeat !important;
+    radial-gradient(620px 280px at 100% -14%, rgba(255, 255, 255, 0.035), transparent 74%);
+  background-repeat: no-repeat;
 }
 
 .workspace-shell .area-topbar {
-  border-bottom: 1px solid var(--ui-line) !important;
-  background: rgba(10, 10, 12, 0.94) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-  backdrop-filter: blur(18px) saturate(140%) !important;
+  border-bottom: 1px solid var(--ui-line);
+  background: rgba(10, 10, 12, 0.94);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
 .workspace-shell .global-search-input {
   border: 1px solid var(--ui-line) !important;
-  border-radius: var(--ui-r-sm) !important;
+  border-radius: var(--ui-r-sm);
   background: rgba(255, 255, 255, 0.04) !important;
 }
 
 .workspace-shell .global-search-input:focus-within {
-  border-color: rgba(204, 43, 43, 0.5) !important;
-  background: rgba(255, 255, 255, 0.055) !important;
-  box-shadow: 0 0 0 3px rgba(204, 43, 43, 0.12) !important;
+  border-color: rgba(204, 43, 43, 0.5);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: 0 0 0 3px rgba(204, 43, 43, 0.12);
 }
 
 @media (min-width: 1025px) {
   .workspace-shell .app-sidebar {
-    border-right: 1px solid var(--ui-line) !important;
+    border-right: 1px solid var(--ui-line);
     background: #0b0b0e !important;
   }
 }
 
 .workspace-shell .module-group + .module-group {
-  border-top-color: var(--ui-line) !important;
+  border-top-color: var(--ui-line);
 }
 
 .workspace-shell .module-group-label {
-  color: var(--ui-text-mute) !important;
-  font-size: 9.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.14em !important;
+  color: var(--ui-text-mute);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
 
 .workspace-shell .module-group-label small {
-  color: rgba(255, 255, 255, 0.5) !important;
-  font-size: 9.5px !important;
-  letter-spacing: 0 !important;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9.5px;
+  letter-spacing: 0;
 }
 
 .workspace-shell .module-nav button {
-  border-radius: var(--ui-r-sm) !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  color: rgba(255, 255, 255, 0.72) !important;
+  border-radius: var(--ui-r-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .workspace-shell .module-nav button.active {
-  background: var(--ui-accent-soft) !important;
-  border-color: rgba(204, 43, 43, 0.32) !important;
-  box-shadow: inset 2px 0 0 var(--ui-accent) !important;
-  color: #ffffff !important;
+  background: var(--ui-accent-soft);
+  border-color: rgba(204, 43, 43, 0.32);
+  box-shadow: inset 2px 0 0 var(--ui-accent);
+  color: #ffffff;
 }
 
 .workspace-shell .area-side-pages button {
-  border-radius: var(--ui-r-sm) !important;
-  font-size: 12px !important;
-  font-weight: 550 !important;
-  color: var(--ui-text-soft) !important;
+  border-radius: var(--ui-r-sm);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .area-side-pages button.active {
-  border-color: var(--ui-line-strong) !important;
-  background: rgba(255, 255, 255, 0.07) !important;
-  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.55) !important;
-  color: #ffffff !important;
+  border-color: var(--ui-line-strong);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.55);
+  color: #ffffff;
 }
 
 /* --- Barra di stato e testata di pagina --------------------------------- */
 
 .workspace-shell .workspace-status {
-  min-height: 0 !important;
-  margin: 0 0 14px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--ui-text-mute) !important;
+  min-height: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .workspace-status span {
-  gap: 7px !important;
-  font-size: 11.5px !important;
-  font-weight: 550 !important;
-  color: var(--ui-text-soft) !important;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .workspace-status span svg {
-  color: rgba(120, 200, 140, 0.85) !important;
+  color: rgba(120, 200, 140, 0.85);
 }
 
 .workspace-shell .workspace-status.is-quiet {
-  justify-content: flex-end !important;
+  justify-content: flex-end;
 }
 
 .workspace-shell .workspace-status small {
-  font-size: 10px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .module-heading {
-  display: flex !important;
-  align-items: flex-end !important;
-  gap: 20px !important;
-  margin: 0 0 18px !important;
-  padding: 0 0 14px !important;
-  border-bottom: 1px solid var(--ui-line) !important;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  margin: 0 0 18px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--ui-line);
 }
 
 .workspace-shell .module-heading h1 {
-  margin: 5px 0 0 !important;
-  font-size: clamp(21px, 1.8vw, 26px) !important;
-  font-weight: 700 !important;
-  line-height: 1.15 !important;
+  margin: 5px 0 0;
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.015em !important;
   color: #ffffff !important;
 }
 
 .workspace-shell .module-heading p {
-  max-width: 74ch !important;
-  margin: 5px 0 0 !important;
-  font-size: 12.5px !important;
-  line-height: 1.55 !important;
+  max-width: 74ch;
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--ui-text-soft) !important;
 }
 
 .workspace-shell .module-heading .system-label {
-  gap: 6px !important;
-  font-size: 9.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.14em !important;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   color: var(--ui-text-mute) !important;
 }
 
 .workspace-shell .module-heading .system-label svg {
-  color: rgba(255, 255, 255, 0.32) !important;
+  color: rgba(255, 255, 255, 0.32);
 }
 
 .workspace-shell .module-filter-chip {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  min-height: 26px !important;
-  margin-top: 8px !important;
-  padding: 0 10px !important;
-  border: 1px solid rgba(204, 43, 43, 0.4) !important;
-  border-radius: 999px !important;
-  background: var(--ui-accent-soft) !important;
-  color: #ffffff !important;
-  font-size: 11px !important;
-  font-weight: 550 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border: 1px solid rgba(204, 43, 43, 0.4);
+  border-radius: 999px;
+  background: var(--ui-accent-soft);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* --- Superficie unica: pannelli, card KPI, card area -------------------- */
@@ -855,66 +855,66 @@
 .workspace-shell .kpi-card,
 .workspace-shell .area-card,
 .workspace-shell .route-summary {
-  min-width: 0 !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  border: 1px solid var(--ui-line) !important;
-  border-radius: var(--ui-r-md) !important;
-  background: var(--ui-surface) !important;
-  box-shadow: none !important;
-  color: var(--ui-text) !important;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-md);
+  background: var(--ui-surface);
+  box-shadow: none;
+  color: var(--ui-text);
   overflow: hidden;
 }
 
 .workspace-shell .workspace-panel:hover,
 .workspace-shell .area-card:hover {
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 
 .workspace-shell .workspace-panel > header,
 .workspace-shell .area-card-header {
-  grid-template-columns: minmax(0, 1fr) auto !important;
-  gap: 12px !important;
-  min-height: 52px !important;
-  padding: 10px 16px !important;
-  border-bottom: 1px solid var(--ui-line) !important;
-  background: rgba(255, 255, 255, 0.018) !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ui-line);
+  background: rgba(255, 255, 255, 0.018);
 }
 
 .workspace-shell .workspace-panel > header button {
-  flex: 0 0 auto !important;
-  width: auto !important;
+  flex: 0 0 auto;
+  width: auto;
 }
 
 .workspace-shell .workspace-panel h2,
 .workspace-shell .workspace-panel h3,
 .workspace-shell .area-card-header h2,
 .workspace-shell .area-card-header h3 {
-  margin: 0 !important;
-  font-size: 13px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.35 !important;
-  color: var(--ui-text) !important;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: var(--ui-text);
 }
 
 .workspace-shell .workspace-panel h4 {
-  font-size: 12px !important;
-  font-weight: 650 !important;
+  font-size: 12px;
+  font-weight: 650;
   color: var(--ui-text) !important;
 }
 
 .workspace-shell .workspace-panel p {
-  font-size: 12.5px !important;
-  line-height: 1.6 !important;
-  color: var(--ui-text-soft) !important;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .workspace-panel small {
-  font-size: 11.5px !important;
-  line-height: 1.5 !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .workspace-panel strong {
@@ -924,56 +924,56 @@
 
 /* Il contenuto ha un solo respiro; tabelle e liste scorrevoli vanno a filo. */
 .workspace-shell .workspace-panel > :not(header) {
-  padding: var(--ui-pad) !important;
+  padding: var(--ui-pad);
 }
 
 .workspace-shell .workspace-panel > .table-wrap,
 .workspace-shell .workspace-panel > .tool-grid,
 .workspace-shell .workspace-panel > .checklist,
 .workspace-shell .workspace-panel > .pipeline {
-  padding: 0 !important;
+  padding: 0;
 }
 
 .workspace-shell .workspace-panel > .checklist {
-  padding: 14px 16px 16px !important;
+  padding: 14px 16px 16px;
 }
 
 .workspace-shell .workspace-panel > .tool-grid {
-  padding: 14px 16px !important;
+  padding: 14px 16px;
 }
 
 .workspace-shell .workspace-panel > .pipeline {
-  padding: 14px 16px !important;
+  padding: 14px 16px;
 }
 
 /* Il form dei filtri e le postille gestiscono già il proprio respiro. */
 .workspace-shell .workspace-panel.panel-filter > .filter-content {
-  padding: 0 !important;
+  padding: 0;
 }
 
 .workspace-shell .workspace-panel > .panel-note {
-  margin: 6px 0 12px !important;
-  padding: 0 16px !important;
+  margin: 6px 0 12px;
+  padding: 0 16px;
 }
 
 .workspace-shell .workspace-grid {
-  gap: 14px !important;
+  gap: 14px;
 }
 
 /* --- Bottoni: un primario, tutto il resto è ghost ----------------------- */
 
 .workspace-shell .module-action {
-  min-height: 36px !important;
-  padding: 0 15px !important;
-  border: 1px solid rgba(230, 70, 70, 0.55) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: linear-gradient(180deg, #d53434, #ad2323) !important;
-  box-shadow: 0 6px 18px rgba(204, 43, 43, 0.22) !important;
-  color: #ffffff !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 1px solid rgba(230, 70, 70, 0.55);
+  border-radius: var(--ui-r-sm);
+  background: linear-gradient(180deg, #d53434, #ad2323);
+  box-shadow: 0 6px 18px rgba(204, 43, 43, 0.22);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .workspace-shell .module-action:hover {
@@ -985,18 +985,18 @@
 .workspace-shell .filter-reset,
 .workspace-shell .panel-toolbar button,
 .workspace-shell .route-summary > button {
-  min-height: 32px !important;
-  padding: 6px 12px !important;
-  border: 1px solid var(--ui-line-strong) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  box-shadow: none !important;
-  color: var(--ui-text) !important;
-  font-size: 11.5px !important;
-  font-weight: 550 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
-  line-height: 1.3 !important;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-r-sm);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+  color: var(--ui-text);
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  line-height: 1.3;
 }
 
 .workspace-shell .workspace-panel button:not(.button-reset):hover,
@@ -1004,19 +1004,19 @@
 .workspace-shell .filter-reset:hover,
 .workspace-shell .toolbar-button:hover,
 .workspace-shell .route-summary > button:hover {
-  border-color: rgba(255, 255, 255, 0.26) !important;
-  background: rgba(255, 255, 255, 0.075) !important;
-  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.075);
+  color: #ffffff;
 }
 
 /* Il submit di un form resta l'unico tocco di accento nel pannello. */
 .workspace-shell .quick-form > button[type="submit"],
 .workspace-shell .structured-form > button[type="submit"],
 .workspace-shell .account-form > button[type="submit"] {
-  border-color: rgba(230, 70, 70, 0.5) !important;
-  background: linear-gradient(180deg, #c93030, #a82323) !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
+  border-color: rgba(230, 70, 70, 0.5);
+  background: linear-gradient(180deg, #c93030, #a82323);
+  color: #ffffff;
+  font-weight: 600;
 }
 
 /* Bottoni che sono righe di lista o hotspot: nessuna cornice. */
@@ -1026,72 +1026,72 @@
 .workspace-shell .workspace-panel .person-card-list button,
 .workspace-shell .workspace-panel .census-ring-hotspot,
 .workspace-shell .workspace-panel .table-wrap tbody button {
-  min-height: 0 !important;
-  padding: 9px 2px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: var(--ui-text) !important;
-  text-transform: none !important;
+  min-height: 0;
+  padding: 9px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ui-text);
+  text-transform: none;
 }
 
 .workspace-shell .workspace-panel .census-ring-hotspot {
-  padding: 0 !important;
+  padding: 0;
 }
 
 .workspace-shell .workspace-panel .area-recall-list button,
 .workspace-shell .workspace-panel .area-contact-table button {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .workspace-shell .workspace-panel .area-recall-list button:hover,
 .workspace-shell .workspace-panel .area-contact-table button:hover,
 .workspace-shell .workspace-panel .area-mini-list button:hover,
 .workspace-shell .workspace-panel .person-card-list button:hover {
-  background: rgba(255, 255, 255, 0.035) !important;
+  background: rgba(255, 255, 255, 0.035);
 }
 
 /* Tasselli strumento: griglia ordinata, icona neutra, etichetta leggibile. */
 .workspace-shell .tool-grid {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
-  gap: 8px !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
 }
 
 .workspace-shell .workspace-panel .tool-grid .tool-button {
-  display: grid !important;
-  grid-template-columns: 18px minmax(0, 1fr) 14px !important;
-  align-items: center !important;
-  gap: 10px !important;
-  width: 100% !important;
-  min-height: 44px !important;
-  padding: 10px 12px !important;
-  border: 1px solid var(--ui-line) !important;
-  border-radius: 9px !important;
-  background: var(--ui-surface-2) !important;
-  color: var(--ui-text) !important;
-  text-align: left !important;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: 9px;
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  text-align: left;
 }
 
 .workspace-shell .workspace-panel .tool-grid .tool-button:hover {
-  border-color: rgba(204, 43, 43, 0.45) !important;
-  background: rgba(204, 43, 43, 0.1) !important;
+  border-color: rgba(204, 43, 43, 0.45);
+  background: rgba(204, 43, 43, 0.1);
 }
 
 .workspace-shell .tool-button svg:first-child {
-  color: var(--ui-text-soft) !important;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .tool-button span {
-  font-size: 12px !important;
-  font-weight: 550 !important;
-  text-align: left !important;
-  white-space: normal !important;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+  white-space: normal;
 }
 
 .workspace-shell .workspace-panel .tool-grid .tool-button > svg:last-child {
-  display: block !important;
-  color: var(--ui-text-mute) !important;
+  display: block;
+  color: var(--ui-text-mute);
   opacity: 0.55;
 }
 
@@ -1100,42 +1100,42 @@
 }
 
 .workspace-shell .toolbar-button {
-  min-height: 32px !important;
-  padding: 6px 12px !important;
-  border: 1px solid var(--ui-line-strong) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  color: var(--ui-text) !important;
-  font-size: 11.5px !important;
-  font-weight: 550 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-r-sm);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ui-text);
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .workspace-shell .toolbar-button.is-primary,
 .workspace-shell .migration-actions .toolbar-button.is-primary {
-  border-color: rgba(230, 70, 70, 0.5) !important;
-  background: linear-gradient(180deg, #c93030, #a82323) !important;
-  color: #ffffff !important;
+  border-color: rgba(230, 70, 70, 0.5);
+  background: linear-gradient(180deg, #c93030, #a82323);
+  color: #ffffff;
 }
 
 .workspace-shell .panel-action-label {
-  min-height: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  color: var(--ui-text-mute) !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text-mute);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .workspace-shell .row-actions button {
-  min-height: 26px !important;
-  padding: 4px 9px !important;
-  border-radius: 6px !important;
-  font-size: 10.5px !important;
+  min-height: 26px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 10.5px;
 }
 
 /* --- Form: etichette leggibili, campi bassi e allineati ----------------- */
@@ -1143,24 +1143,24 @@
 .workspace-shell .quick-form,
 .workspace-shell .structured-form,
 .workspace-shell .account-form {
-  gap: 12px !important;
+  gap: 12px;
 }
 
 /* Gruppi di filtri: colonne fluide, senza celle vuote quando i gruppi sono dispari. */
 .workspace-shell .quick-form.structured-form {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important;
-  align-items: start !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
 }
 
 .workspace-shell .quick-form label,
 .workspace-shell .account-form label,
 .workspace-shell .workspace-panel label {
-  gap: 5px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
-  color: var(--ui-text-soft) !important;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .quick-form input,
@@ -1172,24 +1172,24 @@
 .workspace-shell .workspace-panel input,
 .workspace-shell .workspace-panel select,
 .workspace-shell .workspace-panel textarea {
-  min-height: 36px !important;
-  padding: 7px 11px !important;
+  min-height: 36px;
+  padding: 7px 11px;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: var(--ui-r-sm) !important;
+  border-radius: var(--ui-r-sm);
   background: rgba(255, 255, 255, 0.045) !important;
   color: #ffffff !important;
-  font-size: 13px !important;
-  font-weight: 450 !important;
-  line-height: 1.4 !important;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.4;
 }
 
 .workspace-shell .quick-form input[type="checkbox"],
 .workspace-shell .workspace-panel input[type="checkbox"] {
-  width: 16px !important;
-  height: 16px !important;
-  min-height: 16px !important;
-  padding: 0 !important;
-  accent-color: var(--ui-accent) !important;
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  padding: 0;
+  accent-color: var(--ui-accent);
 }
 
 .workspace-shell .quick-form input:focus-visible,
@@ -1199,550 +1199,550 @@
 .workspace-shell .workspace-panel input:focus-visible,
 .workspace-shell .workspace-panel select:focus-visible,
 .workspace-shell .workspace-panel textarea:focus-visible {
-  border-color: rgba(204, 43, 43, 0.55) !important;
-  outline: 0 !important;
-  box-shadow: 0 0 0 3px rgba(204, 43, 43, 0.12) !important;
+  border-color: rgba(204, 43, 43, 0.55);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(204, 43, 43, 0.12);
 }
 
 .workspace-shell .structured-form > details {
-  padding: 14px !important;
-  border: 1px solid var(--ui-line) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: var(--ui-surface-2) !important;
+  padding: 14px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm);
+  background: var(--ui-surface-2);
 }
 
 .workspace-shell .structured-form > details > summary {
-  margin-bottom: 10px !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .workspace-shell .structured-form > details > p {
-  font-size: 11.5px !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 11.5px;
+  color: var(--ui-text-mute);
 }
 
 /* --- Tabelle: intestazione quieta, righe leggibili ---------------------- */
 
 .workspace-shell .table-wrap {
-  border: 1px solid var(--ui-line) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: transparent !important;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm);
+  background: transparent;
 }
 
 .workspace-shell .workspace-panel > .table-wrap {
-  border: 0 !important;
-  border-radius: 0 !important;
+  border: 0;
+  border-radius: 0;
 }
 
 .workspace-shell table {
-  border-collapse: collapse !important;
+  border-collapse: collapse;
 }
 
 /* Tabella vuota: si adatta alla card, così la riga "nessun dato" non esce. */
 .workspace-shell .table-wrap table:has(tbody tr:only-child td[colspan]) {
-  min-width: 0 !important;
-  width: 100% !important;
+  min-width: 0;
+  width: 100%;
 }
 
 .workspace-shell .table-wrap td[colspan] {
-  white-space: normal !important;
-  text-align: center !important;
+  white-space: normal;
+  text-align: center;
 }
 
 .workspace-shell th {
-  padding: 9px 12px !important;
-  border-bottom: 1px solid var(--ui-line) !important;
-  background: rgba(255, 255, 255, 0.025) !important;
-  color: var(--ui-text-mute) !important;
-  font-size: 9.5px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  white-space: normal !important;
-  vertical-align: bottom !important;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ui-line);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ui-text-mute);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: normal;
+  vertical-align: bottom;
 }
 
 .workspace-shell td {
-  padding: 11px 12px !important;
-  border-top: 0 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.045) !important;
-  color: var(--ui-text-soft) !important;
-  font-size: 12.5px !important;
-  line-height: 1.45 !important;
+  padding: 11px 12px;
+  border-top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  color: var(--ui-text-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .workspace-shell tbody tr:hover {
-  background: rgba(255, 255, 255, 0.03) !important;
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .workspace-shell tbody tr:last-child td {
-  border-bottom: 0 !important;
+  border-bottom: 0;
 }
 
 .workspace-shell td[colspan] {
-  padding: 26px 16px !important;
-  text-align: center !important;
-  color: var(--ui-text-mute) !important;
-  font-size: 12px !important;
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--ui-text-mute);
+  font-size: 12px;
 }
 
 /* --- Checklist: righe compatte, stato leggibile a colpo d'occhio -------- */
 
 .workspace-shell .checklist {
-  display: grid !important;
-  gap: 6px !important;
-  margin: 0 !important;
+  display: grid;
+  gap: 6px;
+  margin: 0;
 }
 
 .workspace-shell .checklist label {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  min-height: 38px !important;
-  padding: 0 12px !important;
-  border: 1px solid var(--ui-line) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: rgba(255, 255, 255, 0.025) !important;
-  color: var(--ui-text) !important;
-  font-size: 12.5px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ui-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .workspace-shell .checklist label:has(input:checked) {
-  border-color: rgba(204, 43, 43, 0.32) !important;
-  background: rgba(204, 43, 43, 0.07) !important;
+  border-color: rgba(204, 43, 43, 0.32);
+  background: rgba(204, 43, 43, 0.07);
 }
 
 .workspace-shell .checklist input {
-  width: 16px !important;
-  height: 16px !important;
-  min-height: 16px !important;
-  accent-color: var(--ui-accent) !important;
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  accent-color: var(--ui-accent);
 }
 
 /* --- Stati vuoti: testo al centro, niente cornici tratteggiate ---------- */
 
 .workspace-shell .empty-state {
-  min-height: 0 !important;
-  padding: 24px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
+  min-height: 0;
+  padding: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .workspace-shell .empty-state strong {
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  color: var(--ui-text) !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-text);
 }
 
 .workspace-shell .empty-state small {
-  max-width: 46ch !important;
-  font-size: 12px !important;
-  line-height: 1.55 !important;
-  color: var(--ui-text-mute) !important;
+  max-width: 46ch;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ui-text-mute);
 }
 
 /* --- Indicatori numerici: stessa superficie, numero in evidenza ---------- */
 
 .workspace-shell .kpi-row {
-  gap: 12px !important;
+  gap: 12px;
 }
 
 .workspace-shell .kpi-card {
-  display: grid !important;
-  gap: 8px !important;
-  min-height: 0 !important;
-  padding: 16px !important;
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  padding: 16px;
 }
 
 .workspace-shell .kpi-card svg {
-  color: var(--ui-text-soft) !important;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .kpi-card span {
-  margin-top: 2px !important;
-  font-size: 10px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  color: var(--ui-text-mute) !important;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .kpi-card strong {
-  font-size: 26px !important;
+  font-size: 26px;
   font-weight: 650 !important;
-  line-height: 1 !important;
-  letter-spacing: -0.01em !important;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: #ffffff !important;
 }
 
 .workspace-shell .kpi-card small {
-  font-size: 11.5px !important;
-  color: var(--ui-text-soft) !important;
+  font-size: 11.5px;
+  color: var(--ui-text-soft);
 }
 
 /* --- Dashboard di Oggi: griglia che non sfora, card della stessa altezza - */
 
 .workspace-shell .area-dashboard {
-  display: grid !important;
-  margin-top: 14px !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr) !important;
+  display: grid;
+  margin-top: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
   grid-template-areas:
     "news objectives recall"
-    "agenda agenda agenda" !important;
-  gap: 14px !important;
-  align-items: stretch !important;
-  min-width: 0 !important;
+    "agenda agenda agenda";
+  gap: 14px;
+  align-items: stretch;
+  min-width: 0;
 }
 
-.workspace-shell .area-card-news { grid-area: news !important; }
-.workspace-shell .area-card-objectives { grid-area: objectives !important; }
-.workspace-shell .area-card-recall { grid-area: recall !important; }
-.workspace-shell .area-card-agenda { grid-area: agenda !important; }
+.workspace-shell .area-card-news { grid-area: news; }
+.workspace-shell .area-card-objectives { grid-area: objectives; }
+.workspace-shell .area-card-recall { grid-area: recall; }
+.workspace-shell .area-card-agenda { grid-area: agenda; }
 .workspace-shell .area-card-nominativi {
-  grid-area: auto !important;
-  grid-column: 1 / -1 !important;
+  grid-area: auto;
+  grid-column: 1 / -1;
 }
 
 /* Agenda a tutta larghezza: le tre giornate stanno su una riga sola. */
 @media (min-width: 1025px) {
   .workspace-shell .area-card-agenda .area-list-section {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0 24px !important;
-    align-items: start !important;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 24px;
+    align-items: start;
   }
 
   .workspace-shell .area-card-agenda .area-list-section > section + section {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    border-top: 0 !important;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .workspace-shell .area-card-agenda .area-list-section > .dashboard-panel-link {
-    grid-column: 1 / -1 !important;
-    justify-self: start !important;
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }
 
 .workspace-shell .area-card {
-  display: flex !important;
-  flex-direction: column !important;
-  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   max-height: none !important;
-  min-width: 0 !important;
+  min-width: 0;
 }
 
 .workspace-shell .area-card-body,
 .workspace-shell .area-list-section {
-  flex: 1 1 auto !important;
-  padding: 16px !important;
-  min-width: 0 !important;
+  flex: 1 1 auto;
+  padding: 16px;
+  min-width: 0;
 }
 
 .workspace-shell .area-card-recall .area-list-section {
-  max-height: none !important;
-  overflow: visible !important;
+  max-height: none;
+  overflow: visible;
 }
 
 .workspace-shell .area-card-header .area-card-tag {
-  justify-self: end !important;
-  padding: 3px 9px !important;
-  border: 1px solid var(--ui-line) !important;
-  border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.035) !important;
-  color: var(--ui-text-soft) !important;
-  font-size: 10.5px !important;
-  font-weight: 550 !important;
+  justify-self: end;
+  padding: 3px 9px;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ui-text-soft);
+  font-size: 10.5px;
+  font-weight: 550;
 }
 
 .workspace-shell .area-total {
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-  color: var(--ui-text-mute) !important;
-  text-align: right !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-text-mute);
+  text-align: right;
 }
 
 .workspace-shell .area-empty-center {
-  display: grid !important;
-  gap: 4px !important;
-  min-height: 0 !important;
-  place-items: center !important;
-  align-content: center !important;
-  padding: 26px 18px !important;
-  color: var(--ui-text-mute) !important;
-  font-size: 12.5px !important;
-  line-height: 1.5 !important;
-  text-align: center !important;
+  display: grid;
+  gap: 4px;
+  min-height: 0;
+  place-items: center;
+  align-content: center;
+  padding: 26px 18px;
+  color: var(--ui-text-mute);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .workspace-shell .area-list-section h3 {
-  margin: 0 0 8px !important;
-  font-size: 10px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  color: var(--ui-text-mute) !important;
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .area-list-section p {
-  margin: 0 !important;
-  font-size: 12px !important;
-  line-height: 1.55 !important;
-  color: rgba(255, 255, 255, 0.5) !important;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .workspace-shell .area-list-section > section + section {
-  margin-top: 16px !important;
-  padding-top: 14px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .workspace-shell .area-agenda-list {
-  gap: 8px !important;
+  gap: 8px;
 }
 
 .workspace-shell .area-card .area-agenda-list article {
-  grid-template-columns: 46px minmax(0, 1fr) !important;
-  gap: 2px 10px !important;
-  font-size: 12px !important;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 2px 10px;
+  font-size: 12px;
 }
 
 .workspace-shell .area-card .area-agenda-list article span {
-  color: var(--ui-text-mute) !important;
-  font-size: 11px !important;
+  color: var(--ui-text-mute);
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 
 .workspace-shell .area-card .area-agenda-list article strong {
-  font-size: 12.5px !important;
-  font-weight: 550 !important;
+  font-size: 12.5px;
+  font-weight: 550;
 }
 
 .workspace-shell .area-card .area-agenda-list article small {
-  grid-column: 2 !important;
-  color: var(--ui-text-mute) !important;
-  font-size: 11px !important;
+  grid-column: 2;
+  color: var(--ui-text-mute);
+  font-size: 11px;
 }
 
 /* Anello censimento: centro scuro, filetto sottile, numero protagonista. */
 .workspace-shell .census-ring {
-  width: min(206px, 74%) !important;
-  margin: 10px auto 0 !important;
-  aspect-ratio: 1 !important;
-  background: none !important;
-  box-shadow: none !important;
+  width: min(206px, 74%);
+  margin: 10px auto 0;
+  aspect-ratio: 1;
+  background: none;
+  box-shadow: none;
 }
 
 .workspace-shell .census-ring svg {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .workspace-shell .census-ring-track {
-  stroke: rgba(255, 255, 255, 0.06) !important;
-  stroke-width: 24 !important;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 24;
 }
 
 .workspace-shell .census-ring > div {
-  width: 116px !important;
-  height: 116px !important;
-  gap: 2px !important;
-  border: 1px solid var(--ui-line) !important;
+  width: 116px;
+  height: 116px;
+  gap: 2px;
+  border: 1px solid var(--ui-line);
   background: #0c0c0f !important;
-  box-shadow: none !important;
+  box-shadow: none;
   color: var(--ui-text) !important;
 }
 
 .workspace-shell .census-ring strong {
-  max-width: 96px !important;
+  max-width: 96px;
   color: var(--ui-text-soft) !important;
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
-  line-height: 1.25 !important;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .workspace-shell .census-ring span {
   color: #ffffff !important;
-  font-size: 25px !important;
-  font-weight: 650 !important;
-  line-height: 1 !important;
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1;
 }
 
 .workspace-shell .census-ring small {
-  display: block !important;
+  display: block;
   color: var(--ui-text-mute) !important;
-  font-size: 8.5px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  font-size: 8.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .workspace-shell .census-ring path {
-  filter: none !important;
+  filter: none;
 }
 
 .workspace-shell .dashboard-link-row {
-  justify-content: flex-start !important;
-  gap: 6px !important;
-  margin-top: 14px !important;
+  justify-content: flex-start;
+  gap: 6px;
+  margin-top: 14px;
 }
 
 .workspace-shell .dashboard-link-row button,
 .workspace-shell .dashboard-panel-link {
-  min-height: 30px !important;
-  padding: 0 11px !important;
-  border: 1px solid var(--ui-line-strong) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  color: var(--ui-text) !important;
-  font-size: 11.5px !important;
-  font-weight: 550 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-r-sm);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ui-text);
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .workspace-shell .dashboard-link-row button:hover,
 .workspace-shell .dashboard-panel-link:hover {
-  border-color: rgba(255, 255, 255, 0.26) !important;
-  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.075);
 }
 
 .workspace-shell .dashboard-panel-link {
-  margin-top: 14px !important;
+  margin-top: 14px;
 }
 
 /* Da ricontattare: intestazione tabellare, righe senza cornici. */
 .workspace-shell .area-recall-head {
-  padding: 0 2px 8px !important;
-  border-bottom: 1px solid var(--ui-line) !important;
-  color: var(--ui-text-mute) !important;
-  font-size: 9.5px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--ui-line);
+  color: var(--ui-text-mute);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .workspace-shell .area-recall-list strong {
-  font-size: 12.5px !important;
-  font-weight: 550 !important;
+  font-size: 12.5px;
+  font-weight: 550;
 }
 
 .workspace-shell .area-recall-list small {
-  color: var(--ui-text-mute) !important;
-  font-size: 9.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
+  color: var(--ui-text-mute);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .workspace-shell .area-recall-list b {
-  color: var(--ui-text) !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
+  color: var(--ui-text);
+  font-size: 12px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .workspace-shell .area-recall-list em {
-  color: var(--ui-text-soft) !important;
-  font-size: 11.5px !important;
-  line-height: 1.4 !important;
+  color: var(--ui-text-soft);
+  font-size: 11.5px;
+  line-height: 1.4;
 }
 
 /* Barra modalità agenda: schede a filo, non una card dentro la card. */
 .workspace-shell .agenda-modebar {
-  display: flex !important;
-  width: 100% !important;
-  gap: 2px !important;
-  margin: 0 0 16px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--ui-line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
+  display: flex;
+  width: 100%;
+  gap: 2px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .workspace-shell .agenda-modebar button {
-  min-height: 34px !important;
-  padding: 0 14px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: var(--ui-text-soft) !important;
-  font-size: 11.5px !important;
-  font-weight: 550 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ui-text-soft);
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .workspace-shell .agenda-modebar button.active {
-  background: transparent !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 -2px 0 var(--ui-accent) !important;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--ui-accent);
 }
 
 .workspace-shell .agenda-board > div {
-  min-height: 0 !important;
-  padding: 14px !important;
-  gap: 10px !important;
+  min-height: 0;
+  padding: 14px;
+  gap: 10px;
 }
 
 .workspace-shell .agenda-board .empty-state,
 .workspace-shell .month-board .empty-state,
 .workspace-shell .area-card .empty-state {
-  place-items: start !important;
-  padding: 2px 0 !important;
-  text-align: left !important;
+  place-items: start;
+  padding: 2px 0;
+  text-align: left;
 }
 
 .workspace-shell .month-board {
-  gap: 8px !important;
+  gap: 8px;
 }
 
 .workspace-shell .month-board article {
-  min-height: 0 !important;
-  padding: 14px !important;
-  gap: 6px !important;
+  min-height: 0;
+  padding: 14px;
+  gap: 6px;
 }
 
 .workspace-shell .month-board span {
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .month-board small {
-  font-size: 11.5px !important;
-  color: var(--ui-text-soft) !important;
+  font-size: 11.5px;
+  color: var(--ui-text-soft);
 }
 
 /* Disclosure dei filtri: stessa testata dei pannelli, chevron in linea. */
 .workspace-shell .workspace-panel.panel-filter > summary {
-  min-height: 46px !important;
-  padding: 11px 16px !important;
-  border-bottom: 1px solid transparent !important;
-  background: rgba(255, 255, 255, 0.018) !important;
-  color: var(--ui-text) !important;
-  font-size: 13px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0 !important;
+  min-height: 46px;
+  padding: 11px 16px;
+  border-bottom: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.018);
+  color: var(--ui-text);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
 }
 
 .workspace-shell .workspace-panel.panel-filter[open] > summary {
-  border-bottom-color: var(--ui-line) !important;
+  border-bottom-color: var(--ui-line);
 }
 
 .workspace-shell .workspace-panel.panel-filter > summary svg:first-child {
-  color: var(--ui-text-soft) !important;
+  color: var(--ui-text-soft);
 }
 
 /* --- Card di riepilogo diffuse (pipeline, mese, fasi, flussi) ----------- */
@@ -1756,167 +1756,167 @@
 .workspace-shell .channel-list div,
 .workspace-shell .agenda-board article,
 .workspace-shell .area-agenda-columns section {
-  border: 1px solid var(--ui-line) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: var(--ui-surface-2) !important;
-  box-shadow: none !important;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm);
+  background: var(--ui-surface-2);
+  box-shadow: none;
 }
 
 .workspace-shell .pipeline > div {
-  padding: 14px !important;
-  min-height: 0 !important;
-  gap: 8px !important;
+  padding: 14px;
+  min-height: 0;
+  gap: 8px;
 }
 
 .workspace-shell .pipeline strong {
-  font-size: 22px !important;
+  font-size: 22px;
   font-weight: 650 !important;
   color: #ffffff !important;
 }
 
 .workspace-shell .pipeline span,
 .workspace-shell .pipeline small {
-  font-size: 11px !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 11px;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .pipeline small {
-  font-size: 11px !important;
-  line-height: 1.45 !important;
-  color: var(--ui-text-soft) !important;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .month-board strong {
-  font-size: 22px !important;
+  font-size: 22px;
   font-weight: 650 !important;
 }
 
 .workspace-shell .census-phase-grid > article {
-  padding: 14px !important;
-  min-height: 0 !important;
+  padding: 14px;
+  min-height: 0;
 }
 
 .workspace-shell .census-phase-grid > article.active {
-  border-color: rgba(204, 43, 43, 0.5) !important;
-  background: rgba(204, 43, 43, 0.12) !important;
+  border-color: rgba(204, 43, 43, 0.5);
+  background: rgba(204, 43, 43, 0.12);
 }
 
 .workspace-shell .census-phase-grid strong {
-  font-size: 20px !important;
-  font-weight: 650 !important;
+  font-size: 20px;
+  font-weight: 650;
 }
 
 .workspace-shell .census-phase-grid small {
-  font-size: 11.5px !important;
-  line-height: 1.45 !important;
-  color: var(--ui-text-soft) !important;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .crm-flow-grid strong {
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .workspace-shell .crm-flow-grid small {
-  font-size: 11.5px !important;
+  font-size: 11.5px;
 }
 
 .workspace-shell .crm-flow-grid svg {
-  color: var(--ui-text-soft) !important;
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .progress-line strong {
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .workspace-shell .progress-line small {
-  font-size: 11px !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 11px;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .agenda-board h3 {
-  font-size: 12px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .agenda-board article span {
-  color: var(--ui-text-mute) !important;
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
+  color: var(--ui-text-mute);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .workspace-shell .agenda-board article small {
-  font-size: 11.5px !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 11.5px;
+  color: var(--ui-text-mute);
 }
 
 /* --- Riepiloghi della migrazione ---------------------------------------- */
 
 .workspace-shell .migration-stat {
-  padding: 12px 14px !important;
-  border: 1px solid var(--ui-line) !important;
-  border-radius: var(--ui-r-sm) !important;
-  background: var(--ui-surface-2) !important;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm);
+  background: var(--ui-surface-2);
 }
 
 .workspace-shell .migration-stat strong {
-  font-size: 22px !important;
-  font-weight: 650 !important;
+  font-size: 22px;
+  font-weight: 650;
 }
 
 .workspace-shell .migration-stat span {
-  font-size: 9.5px !important;
-  letter-spacing: 0.08em !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .migration-detail h3 {
-  font-size: 9.5px !important;
-  letter-spacing: 0.08em !important;
-  color: var(--ui-text-mute) !important;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .migration-detail ul,
 .workspace-shell .migration-detail p {
-  font-size: 12px !important;
-  color: var(--ui-text-soft) !important;
+  font-size: 12px;
+  color: var(--ui-text-soft);
 }
 
 /* --- Etichette di stato -------------------------------------------------- */
 
 .workspace-shell .priority {
-  padding: 3px 8px !important;
-  border-radius: 999px !important;
-  font-size: 9.5px !important;
-  font-weight: 650 !important;
-  letter-spacing: 0.06em !important;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
 }
 
 .workspace-shell .priority.alta {
-  background: rgba(204, 43, 43, 0.16) !important;
-  color: #ff8a8a !important;
+  background: rgba(204, 43, 43, 0.16);
+  color: #ff8a8a;
 }
 
 .workspace-shell .priority.media {
-  background: rgba(255, 255, 255, 0.06) !important;
-  color: var(--ui-text-soft) !important;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ui-text-soft);
 }
 
 .workspace-shell .priority.bassa {
-  background: rgba(255, 255, 255, 0.04) !important;
-  color: var(--ui-text-mute) !important;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ui-text-mute);
 }
 
 .workspace-shell .census-site-tag {
-  border-radius: 4px !important;
-  font-size: 9px !important;
-  letter-spacing: 0.06em !important;
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: 0.06em;
 }
 
 /* --- Scrollbar discrete e coerenti -------------------------------------- */
@@ -1943,186 +1943,186 @@
 
 /* Strumenti del censimento: stessa famiglia dei bottoni fantasma. */
 .workspace-shell .census-sites {
-  border-color: var(--ui-line) !important;
-  background: var(--ui-surface) !important;
+  border-color: var(--ui-line);
+  background: var(--ui-surface);
 }
 
 .workspace-shell .census-site-link {
-  min-height: 36px !important;
-  border: 1px solid var(--ui-line) !important;
-  background: transparent !important;
-  color: var(--ui-text) !important;
-  font-size: 12.5px !important;
-  font-weight: 550 !important;
+  min-height: 36px;
+  border: 1px solid var(--ui-line);
+  background: transparent;
+  color: var(--ui-text);
+  font-size: 12.5px;
+  font-weight: 550;
 }
 
 .workspace-shell .census-site-link:hover,
 .workspace-shell .census-site-link:focus-visible {
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
 }
 
 .workspace-shell .census-site-link.is-active {
-  border-color: rgba(204, 43, 43, 0.55) !important;
-  background: rgba(204, 43, 43, 0.12) !important;
+  border-color: rgba(204, 43, 43, 0.55);
+  background: rgba(204, 43, 43, 0.12);
 }
 
 .workspace-shell .census-sites-title {
-  color: var(--ui-text-mute) !important;
-  font-size: 9.5px !important;
+  color: var(--ui-text-mute);
+  font-size: 9.5px;
 }
 
 /* Fasi: card compatte anche sui pannelli stretti. */
 .workspace-shell .census-phase-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
 
 /* Le schede dell'agenda non sono bottoni-cornice: restano a filo. */
 .workspace-shell .workspace-panel .agenda-modebar,
 .workspace-shell .agenda-modebar {
-  padding: 0 14px !important;
-  border-radius: 0 !important;
-  background: transparent !important;
+  padding: 0 14px;
+  border-radius: 0;
+  background: transparent;
 }
 
 .workspace-shell .workspace-panel .agenda-modebar button {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  white-space: nowrap !important;
-  min-height: 34px !important;
-  padding: 0 12px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--ui-text-soft) !important;
-  font-size: 11.5px !important;
-  font-weight: 550 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ui-text-soft);
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .workspace-shell .workspace-panel .agenda-modebar button.active {
-  background: transparent !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 -2px 0 var(--ui-accent) !important;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--ui-accent);
 }
 
 @media (max-width: 1320px) {
   .workspace-shell .area-dashboard {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       "news objectives"
       "agenda agenda"
-      "recall recall" !important;
+      "recall recall";
   }
 }
 
 @media (max-width: 900px) {
   .workspace-shell .workspace-content {
-    padding: 16px 16px 36px !important;
+    padding: 16px 16px 36px;
   }
 
   .workspace-shell .area-dashboard {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "news"
       "objectives"
       "agenda"
-      "recall" !important;
+      "recall";
   }
 
   .workspace-shell .quick-form.structured-form {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 900px) {
   .workspace-shell .agenda-board {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 820px) {
   /* Su telefono la testata resta una card, ma della stessa famiglia dei pannelli. */
   .workspace-shell .module-heading {
-    flex-direction: row !important;
-    align-items: flex-end !important;
-    justify-content: space-between !important;
-    margin: 0 0 12px !important;
-    padding: 14px !important;
-    border: 1px solid var(--ui-line) !important;
-    border-radius: var(--ui-r-md) !important;
-    background: var(--ui-surface) !important;
-    box-shadow: none !important;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: 0 0 12px;
+    padding: 14px;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-r-md);
+    background: var(--ui-surface);
+    box-shadow: none;
   }
 
   .workspace-shell .module-heading > div {
-    flex: 1 1 auto !important;
-    width: auto !important;
+    flex: 1 1 auto;
+    width: auto;
   }
 
   /* Le strisce di moduli e pagine scorrono senza barra in vista. */
   .workspace-shell .module-nav,
   .workspace-shell .area-side-pages {
-    scrollbar-width: none !important;
+    scrollbar-width: none;
   }
 
   .workspace-shell .module-nav::-webkit-scrollbar,
   .workspace-shell .area-side-pages::-webkit-scrollbar {
-    display: none !important;
+    display: none;
   }
 }
 
 @media (max-width: 1024px) {
   .workspace-shell .module-nav button,
   .workspace-shell .area-side-pages button {
-    border-radius: 10px !important;
+    border-radius: 10px;
   }
 }
 
 @media (max-width: 600px) {
   .workspace-shell .workspace-content {
-    padding: 14px 14px 32px !important;
+    padding: 14px 14px 32px;
   }
 
   .workspace-shell .module-heading {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
   .workspace-shell .module-heading .module-action {
-    align-self: flex-start !important;
+    align-self: flex-start;
   }
 
   .workspace-shell .module-heading h1 {
-    font-size: 20px !important;
+    font-size: 20px;
   }
 
   .workspace-shell .workspace-panel > header,
   .workspace-shell .area-card-header {
-    padding: 10px 14px !important;
+    padding: 10px 14px;
   }
 
   .workspace-shell .workspace-panel > :not(header),
   .workspace-shell .area-card-body,
   .workspace-shell .area-list-section {
-    padding: 14px !important;
+    padding: 14px;
   }
 
   .workspace-shell .workspace-panel > .table-wrap {
-    padding: 0 !important;
+    padding: 0;
   }
 
   /* Su telefono una tabella vuota non ha bisogno della testata. */
   .workspace-shell .table-wrap table:has(tbody tr:only-child td[colspan]) thead {
-    display: none !important;
+    display: none;
   }
 
   .workspace-shell .tool-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2131,6 +2131,6 @@
   .workspace-shell .area-card,
   .workspace-shell .toolbar-button,
   .workspace-shell .workspace-panel button {
-    transition: none !important;
+    transition: none;
   }
 }
