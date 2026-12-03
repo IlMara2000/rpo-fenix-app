@@ -1600,10 +1600,6 @@ function Header({ onLogin }: { onLogin: () => void }) {
     <header className="topbar" aria-label="Navigazione principale">
       <a className="brand" href="#top" aria-label="Fenix Suite home">
         <BrandMark />
-        <span className="brand-copy">
-          <strong>Fenix Suite</strong>
-          <small>Real Estate Platform</small>
-        </span>
       </a>
       <nav className="desktop-nav">
         <a href="#funzioni">Funzioni</a>
@@ -2875,10 +2871,6 @@ function CrmTopbar({
     <header className="area-topbar">
       <button className="area-topbar-brand button-reset" type="button" onClick={() => onOpenModule("start")}>
         <BrandMark />
-        <span className="area-brand-copy">
-          <strong>Fenix Suite</strong>
-          <small>Real Estate CRM</small>
-        </span>
       </button>
       {searchSlot}
       <div className="topbar-actions">
