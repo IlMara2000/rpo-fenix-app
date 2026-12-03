@@ -2762,8 +2762,12 @@ function Workspace({
             <div>
               <span className="system-label">
                 {currentModule.label}
-                <ChevronRight size={13} />
-                {currentPage.label}
+                {currentModule.label === currentPage.label ? null : (
+                  <>
+                    <ChevronRight size={13} />
+                    {currentPage.label}
+                  </>
+                )}
               </span>
               <h1>{currentPage.label}</h1>
               <p>{currentPage.description}</p>
@@ -3423,7 +3427,7 @@ function StartView({
       key: "done",
       label: "Completati",
       value: censusCompleted,
-      color: "rgba(0, 0, 0, 1)",
+      color: "rgba(255, 255, 255, 0.16)",
       moduleKey: "censimento",
       pageKey: "censimento-zone",
     },

@@ -857,7 +857,7 @@ export function CensusView({
       ) : null}
 
       <Panel
-        className="span-8"
+        className={pageKey === "censimento-contatti" ? "span-12" : "span-8"}
         title={pageTitle}
         action={pageKey === "censimento-contatti" || pageKey === "censimento-proprietari"
           ? (filtersOpen ? "Chiudi filtri" : "Filtri")

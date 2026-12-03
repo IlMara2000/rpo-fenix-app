@@ -50,16 +50,6 @@
 /* Il workspace usa la palette nero/rosso/bianco a ogni larghezza: questo è il fondale della pelle desktop,
    mentre sotto 1024px valgono le regole dedicate in styles.css. */
 @media (min-width: 1025px) {
-  .workspace-shell {
-    background:
-      radial-gradient(1100px 520px at 8% -6%, rgba(127, 29, 29, 0.4), transparent 60%),
-      radial-gradient(900px 600px at 92% 2%, rgba(255, 107, 107, 0.1), transparent 55%),
-      linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 30rem, var(--bg) 100%) !important;
-  }
-
-  .workspace-shell .workspace-content {
-    background: transparent !important;
-  }
 }
 
 /* ---- Superfici in vetro: blur solo sui pannelli grandi, per non impilare filtri ---- */
@@ -97,8 +87,7 @@
 .telefonista-timer,
 .telefonista-script-lines article,
 .telefonista-notice,
-.rpo-modal-panel,
-.area-card {
+.rpo-modal-panel {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)) !important;
   border: 1px solid var(--glass-border) !important;
   box-shadow:
@@ -114,13 +103,6 @@
 
 .topbar {
   background: rgba(0, 0, 0, 0.55) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
-  backdrop-filter: blur(26px) saturate(160%);
-}
-
-.app-sidebar {
-  background: rgba(0, 0, 0, 0.62) !important;
-  border-right: 1px solid var(--glass-border) !important;
   -webkit-backdrop-filter: blur(26px) saturate(160%);
   backdrop-filter: blur(26px) saturate(160%);
 }
@@ -299,36 +281,6 @@ textarea::placeholder {
 }
 
 @media (min-width: 1025px) {
-  .workspace-shell .workspace-panel {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.028)) !important;
-    border: 1px solid var(--glass-border) !important;
-    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight) !important;
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-  }
-
-  .workspace-shell .quick-form input,
-  .workspace-shell .quick-form select,
-  .workspace-shell .quick-form textarea,
-  .workspace-shell .area-card input,
-  .workspace-shell .area-card select,
-  .workspace-shell .area-card textarea,
-  .workspace-shell .workspace-panel input,
-  .workspace-shell .workspace-panel select,
-  .workspace-shell .workspace-panel textarea {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid var(--glass-border) !important;
-    color: var(--text) !important;
-    box-shadow: inset 0 1px 2px #08080a !important;
-  }
-
-  .workspace-shell .quick-form input:focus-visible,
-  .workspace-shell .quick-form select:focus-visible,
-  .workspace-shell .quick-form textarea:focus-visible {
-    border-color: rgba(255, 107, 107, 0.72) !important;
-    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.18), inset 0 1px 2px #08080a !important;
-    outline: none !important;
-  }
 }
 
 /* ---- Navigazione e pillole: vetro con stato attivo dorato ---- */
@@ -594,39 +546,35 @@ textarea::placeholder {
 /* ---- Fallback: senza backdrop-filter il vetro diventa più opaco, non illeggibile ---- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .topbar,
-  .dashboard-preview,
-  .access-section,
-  .feature-card,
-  .process-band,
-  .contact-form,
-  .login-panel,
-  .pws-panel,
-  .pws-summary > *,
-  .pws-suggestion,
-  .pws-task,
-  .pws-review,
-  .pws-goals,
-  .pws-auth,
-  .telefonista-card,
-  .telefonista-history,
-  .telefonista-call-list article,
-  .telefonista-timer,
-  .telefonista-script-lines article,
-  .telefonista-notice,
-  .rpo-card,
-  .rpo-modal-panel,
-  .plan-queue,
-  .plan-preview,
-  .plan-ai-panel,
-  .suite-program-card,
-  .area-card {
+.dashboard-preview,
+.access-section,
+.feature-card,
+.process-band,
+.contact-form,
+.login-panel,
+.pws-panel,
+.pws-summary > *,
+.pws-suggestion,
+.pws-task,
+.pws-review,
+.pws-goals,
+.pws-auth,
+.telefonista-card,
+.telefonista-history,
+.telefonista-call-list article,
+.telefonista-timer,
+.telefonista-script-lines article,
+.telefonista-notice,
+.rpo-card,
+.rpo-modal-panel,
+.plan-queue,
+.plan-preview,
+.plan-ai-panel,
+.suite-program-card {
     background: rgba(0, 0, 0, 0.9) !important;
   }
 
   @media (min-width: 1025px) {
-    .workspace-shell .workspace-panel {
-      background: rgba(0, 0, 0, 0.9) !important;
-    }
   }
 }
 

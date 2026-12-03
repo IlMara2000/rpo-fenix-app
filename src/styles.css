@@ -7185,163 +7185,6 @@ td,
   gap: 18px;
 }
 
-.route-summary {
-  display: grid;
-  gap: 0;
-  border-top: 3px solid rgba(255, 255, 255, 0.555);
-  background: #ffffff;
-  box-shadow: 0 1px 5px #08080a;
-}
-
-.route-summary > button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 20px;
-  gap: 12px;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 16px;
-  border: 0;
-  color: rgba(0, 0, 0, 1);
-  background: transparent;
-  text-align: left;
-}
-
-.route-summary > button span {
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.route-summary > button small {
-  color: rgba(255, 255, 255, 0.533);
-  font-size: 0.76rem;
-}
-
-.route-summary > button svg {
-  color: rgba(255, 255, 255, 0.733);
-  transition: transform 160ms ease;
-}
-
-.route-summary > button svg.open {
-  transform: rotate(90deg);
-}
-
-.route-summary > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0 16px 14px;
-}
-
-.route-summary > div span {
-  padding: 6px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.843);
-  border-radius: 3px;
-  color: rgba(0, 0, 0, 1);
-  background: rgba(255, 255, 255, 0.969);
-  font-size: 0.76rem;
-}
-
-.workspace-panel,
-.area-card {
-  border: 1px solid rgba(255, 255, 255, 0.851);
-  border-radius: 0;
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-  box-shadow: 0 1px 5px #08080a;
-}
-
-.workspace-panel {
-  padding: 0;
-}
-
-.workspace-panel > header {
-  min-height: 46px;
-  margin: 0;
-  padding: 10px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.867);
-}
-
-.workspace-panel h2 {
-  color: rgba(0, 0, 0, 1);
-  font-size: 1rem;
-  font-weight: 560;
-}
-
-.workspace-panel > :not(header) {
-  margin: 14px;
-}
-
-.workspace-panel header button,
-.panel-action-label {
-  min-height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 3px;
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-  font-size: 0.75rem;
-}
-
-.quick-form {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.quick-form label,
-.account-form label {
-  color: rgba(0, 0, 0, 1);
-  font-size: 0.73rem;
-  font-weight: 760;
-}
-
-.quick-form input,
-.quick-form select,
-.account-form input,
-.account-form select,
-.account-row select {
-  min-height: 38px;
-  border: 1px solid rgba(255, 255, 255, 0.812);
-  border-radius: 3px;
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-}
-
-.quick-form button,
-.tool-button,
-.account-form button {
-  min-height: 38px;
-  border: 0;
-  border-radius: 3px;
-  color: #ffffff;
-  background: #cc2b2b;
-}
-
-.table-wrap {
-  margin: 0 !important;
-}
-
-table {
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-}
-
-th {
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-}
-
-td {
-  border-top: 1px solid rgba(255, 255, 255, 0.886);
-}
-
-.row-actions button {
-  min-height: 28px;
-  border: 0;
-  border-radius: 3px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.629);
-  font-size: 0.72rem;
-}
-
 .area-start-content {
   padding-top: 30px;
 }
@@ -8636,10 +8479,6 @@ tbody tr:hover {
     color: rgba(255, 255, 255, 0.94) !important;
   }
 
-  .workspace-shell .workspace-status {
-    display: none !important;
-  }
-
   .workspace-shell .area-dashboard {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
@@ -8651,63 +8490,6 @@ tbody tr:hover {
       "nominativi" !important;
     gap: 14px !important;
     padding-top: 10px !important;
-  }
-
-  .workspace-shell .area-card,
-  .workspace-shell .workspace-panel,
-  .workspace-shell .route-summary {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: hidden !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 0 !important;
-    color: rgba(255, 255, 255, 0.94) !important;
-    background: #08080a !important;
-    box-shadow: 0 2px 8px #08080a !important;
-  }
-
-  .workspace-shell .area-card-header,
-  .workspace-shell .workspace-panel header {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 9px !important;
-    min-height: auto !important;
-    padding: 12px 14px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-    background: #08080a !important;
-  }
-
-  .workspace-shell .area-card-header h3,
-  .workspace-shell .workspace-panel h2,
-  .workspace-shell .workspace-panel h3 {
-    color: rgba(255, 255, 255, 0.94) !important;
-    font-size: 1.08rem !important;
-    font-weight: 650 !important;
-    letter-spacing: 0 !important;
-    line-height: 1.18 !important;
-  }
-
-  .workspace-shell .area-card-header select,
-  .workspace-shell .quick-form input,
-  .workspace-shell .quick-form select,
-  .workspace-shell .account-form input,
-  .workspace-shell .account-form select {
-    min-height: 32px !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 4px !important;
-    color: rgba(255, 255, 255, 0.94) !important;
-    background: #08080a !important;
-    font-size: 0.92rem !important;
-  }
-
-  .workspace-shell .area-card-body,
-  .workspace-shell .workspace-panel > :not(header) {
-    margin: 0 !important;
-    padding: 14px !important;
-    color: rgba(255, 255, 255, 0.94) !important;
-    font-size: 0.92rem !important;
   }
 
   .workspace-shell .census-ring {
@@ -8751,32 +8533,6 @@ tbody tr:hover {
     text-rendering: optimizeLegibility;
   }
 
-  .workspace-shell .area-card,
-  .workspace-shell .workspace-panel,
-  .workspace-shell .route-summary {
-    border-color: rgba(255, 255, 255, 0.1) !important;
-    border-radius: 8px !important;
-    color: rgba(255, 255, 255, 0.94) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
-  }
-
-  .workspace-shell .area-card-header,
-  .workspace-shell .workspace-panel header {
-    padding: 13px 16px !important;
-    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
-    background:
-      linear-gradient(180deg, #ffffff, #ffffff) !important;
-  }
-
-  .workspace-shell .area-card-header h3,
-  .workspace-shell .workspace-panel h2,
-  .workspace-shell .workspace-panel h3 {
-    color: rgba(255, 255, 255, 0.94) !important;
-    font-size: 1.04rem !important;
-    font-weight: 780 !important;
-    line-height: 1.16 !important;
-  }
-
   .workspace-shell .area-card-header small,
   .workspace-shell .workspace-panel header small,
   .workspace-shell .system-label {
@@ -8787,59 +8543,11 @@ tbody tr:hover {
     text-transform: uppercase !important;
   }
 
-  .workspace-shell .area-card-body,
-  .workspace-shell .workspace-panel > :not(header),
-  .workspace-shell .compact-list,
-  .workspace-shell .pipeline,
-  .workspace-shell .month-board,
-  .workspace-shell td {
-    color: rgba(255, 255, 255, 0.94) !important;
-    font-size: 0.94rem !important;
-    line-height: 1.55 !important;
-  }
-
   .workspace-shell .area-card-body strong,
   .workspace-shell .workspace-panel strong,
   .workspace-shell .kpi-card strong,
   .workspace-shell .pipeline strong,
   .workspace-shell .month-board strong {
-    color: rgba(255, 255, 255, 0.94) !important;
-    font-weight: 820 !important;
-  }
-
-  .workspace-shell .area-card-header select,
-  .workspace-shell .quick-form input,
-  .workspace-shell .quick-form select,
-  .workspace-shell .account-form input,
-  .workspace-shell .account-form select {
-    min-height: 38px !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
-    border-radius: 8px !important;
-    color: rgba(255, 255, 255, 0.94) !important;
-    background: #08080a !important;
-    font-size: 0.92rem !important;
-    font-weight: 650 !important;
-  }
-
-  .workspace-shell .quick-form label,
-  .workspace-shell .account-form label {
-    color: rgba(255, 255, 255, 0.94) !important;
-    font-size: 0.66rem !important;
-    font-weight: 850 !important;
-    letter-spacing: 0.08em !important;
-  }
-
-  .workspace-shell .quick-form button,
-  .workspace-shell .tool-button,
-  .workspace-shell .account-form button {
-    border-radius: 8px !important;
-    font-size: 0.72rem !important;
-    font-weight: 850 !important;
-    letter-spacing: 0.08em !important;
-  }
-
-  .workspace-shell .census-ring strong,
-  .workspace-shell .census-ring span {
     color: rgba(255, 255, 255, 0.94) !important;
     font-weight: 820 !important;
   }
@@ -8918,43 +8626,6 @@ tbody tr:hover {
     gap: 16px !important;
   }
 
-  .workspace-shell .area-card,
-  .workspace-shell .workspace-panel,
-  .workspace-shell .route-summary {
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 18px !important;
-    color: rgba(255, 255, 255, 0.976) !important;
-    background:
-      linear-gradient(135deg, rgba(204, 43, 43, 0.09), transparent 46%),
-      rgba(0, 0, 0, 0.94) !important;
-    box-shadow: 0 22px 48px #08080a !important;
-  }
-
-  .workspace-shell .area-card-header,
-  .workspace-shell .workspace-panel header {
-    padding: 16px 16px 13px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    background: transparent !important;
-  }
-
-  .workspace-shell .area-card-header h3,
-  .workspace-shell .workspace-panel h2,
-  .workspace-shell .workspace-panel h3 {
-    color: #ffffff !important;
-    font-size: 1.08rem !important;
-    font-weight: 860 !important;
-    letter-spacing: 0 !important;
-  }
-
-  .workspace-shell .area-card-body,
-  .workspace-shell .workspace-panel > :not(header),
-  .workspace-shell .compact-list,
-  .workspace-shell .pipeline,
-  .workspace-shell .month-board,
-  .workspace-shell td {
-    color: rgba(255, 255, 255, 0.762) !important;
-  }
-
   .workspace-shell .area-card-body strong,
   .workspace-shell .workspace-panel strong,
   .workspace-shell .kpi-card strong,
@@ -8963,69 +8634,10 @@ tbody tr:hover {
     color: #ffffff !important;
   }
 
-  .workspace-shell .area-card-header select,
-  .workspace-shell .quick-form input,
-  .workspace-shell .quick-form select,
-  .workspace-shell .account-form input,
-  .workspace-shell .account-form select {
-    min-height: 44px !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 14px !important;
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.075) !important;
-    font-size: 0.92rem !important;
-  }
-
   .workspace-shell .area-card-header select option,
   .workspace-shell .quick-form select option,
   .workspace-shell .account-form select option {
     color: rgba(0, 0, 0, 1);
-  }
-
-  .workspace-shell .quick-form label,
-  .workspace-shell .account-form label {
-    color: rgba(255, 255, 255, 0.605) !important;
-  }
-
-  .workspace-shell .quick-form button,
-  .workspace-shell .tool-button,
-  .workspace-shell .account-form button {
-    min-height: 48px !important;
-    border: 1px solid rgba(204, 43, 43, 0.4) !important;
-    border-radius: 16px !important;
-    color: #ffffff !important;
-    background: linear-gradient(180deg, #ff6b6b, #cc2b2b) !important;
-    box-shadow: 0 18px 36px rgba(204, 43, 43, 0.24) !important;
-  }
-
-  .workspace-shell .table-wrap {
-    border-color: rgba(255, 255, 255, 0.1) !important;
-    background: rgba(255, 255, 255, 0.045) !important;
-  }
-
-  .workspace-shell .table-wrap table {
-    color: rgba(255, 255, 255, 0.82) !important;
-    background: transparent !important;
-  }
-
-  .workspace-shell th {
-    color: rgba(255, 255, 255, 0.605) !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-  }
-
-  .workspace-shell td {
-    color: rgba(255, 255, 255, 0.82) !important;
-    border-top-color: rgba(255, 255, 255, 0.08) !important;
-    background: transparent !important;
-  }
-
-  .workspace-shell tbody tr:hover {
-    background: rgba(204, 43, 43, 0.1) !important;
-  }
-
-  .workspace-shell .route-summary button {
-    color: #ffffff !important;
-    background: transparent !important;
   }
 
   .workspace-shell .route-summary small {
@@ -9128,120 +8740,16 @@ tbody tr:hover {
     padding: 12px 12px 30px !important;
   }
 
-  .workspace-shell .workspace-status {
-    position: sticky !important;
-    top: 136px !important;
-    z-index: 45 !important;
-    display: flex !important;
-    gap: 8px !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    min-height: 44px !important;
-    margin: 0 0 12px !important;
-    padding: 9px 12px !important;
-    border: 1px solid rgba(204, 43, 43, 0.32) !important;
-    border-radius: 14px !important;
-    color: #ffffff !important;
-    background:
-      linear-gradient(135deg, rgba(204, 43, 43, 0.18), transparent 58%),
-      rgba(0, 0, 0, 0.96) !important;
-    box-shadow: 0 14px 32px #08080a !important;
-    backdrop-filter: blur(14px) !important;
-  }
-
-  .workspace-shell .workspace-status span {
-    display: inline-flex !important;
-    gap: 7px !important;
-    align-items: center !important;
-    min-width: 0 !important;
-    color: #ffffff !important;
-    font-size: 0.75rem !important;
-    font-weight: 760 !important;
-    line-height: 1.25 !important;
-  }
-
-  .workspace-shell .workspace-status small {
-    flex: 0 0 auto !important;
-    max-width: 34% !important;
-    overflow: hidden !important;
-    color: rgba(255, 255, 255, 0.527) !important;
-    font-size: 0.58rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.06em !important;
-    text-overflow: ellipsis !important;
-    text-transform: uppercase !important;
-    white-space: nowrap !important;
-  }
-
   .workspace-shell .area-dashboard {
     gap: 14px !important;
-  }
-
-  .workspace-shell .area-card,
-  .workspace-shell .workspace-panel,
-  .workspace-shell .route-summary {
-    border-radius: 16px !important;
-    box-shadow: 0 18px 42px #08080a !important;
-  }
-
-  .workspace-shell .area-card-header,
-  .workspace-shell .workspace-panel header {
-    min-height: 58px !important;
-    padding: 14px 15px 12px !important;
-  }
-
-  .workspace-shell .area-card-header h3,
-  .workspace-shell .workspace-panel h2,
-  .workspace-shell .workspace-panel h3 {
-    font-size: clamp(1rem, 4.4vw, 1.2rem) !important;
-    line-height: 1.12 !important;
-  }
-
-  .workspace-shell .area-card-body,
-  .workspace-shell .workspace-panel > :not(header) {
-    padding: 14px 15px !important;
-  }
-
-  .workspace-shell .quick-form {
-    gap: 13px !important;
-  }
-
-  .workspace-shell .quick-form input,
-  .workspace-shell .quick-form select,
-  .workspace-shell .account-form input,
-  .workspace-shell .account-form select {
-    min-height: 46px !important;
-    padding: 0 14px !important;
-  }
-
-  .workspace-shell .quick-form button,
-  .workspace-shell .tool-button,
-  .workspace-shell .account-form button {
-    min-height: 50px !important;
   }
 
   .workspace-shell .tool-grid {
     gap: 12px !important;
   }
 
-  .workspace-shell .tool-button {
-    justify-content: center !important;
-    text-align: center !important;
-  }
-
   .workspace-shell .tool-button svg:last-child {
     opacity: 0.55 !important;
-  }
-
-  .workspace-shell .table-wrap {
-    max-width: 100% !important;
-    overflow-x: auto !important;
-    border-radius: 14px !important;
-  }
-
-  .workspace-shell .table-wrap table {
-    min-width: 620px !important;
   }
 }
 
@@ -9451,21 +8959,6 @@ tbody tr:hover {
   left: 0 !important;
 }
 
-.workspace-shell .census-ring strong {
-  max-width: 108px !important;
-  color: rgba(0, 0, 0, 1) !important;
-  font-size: 0.78rem !important;
-  font-weight: 880 !important;
-  line-height: 1.08 !important;
-}
-
-.workspace-shell .census-ring span {
-  color: rgba(0, 0, 0, 1) !important;
-  font-size: 1.54rem !important;
-  font-weight: 820 !important;
-  line-height: 0.95 !important;
-}
-
 .workspace-shell .census-ring small {
   color: rgba(0, 0, 0, 0.56) !important;
   font-size: 0.54rem !important;
@@ -9550,47 +9043,6 @@ tbody tr:hover {
   .workspace-shell .area-topbar-logout {
     min-width: 62px !important;
     padding: 0 10px !important;
-  }
-
-  .workspace-shell .workspace-status {
-    top: 128px !important;
-  }
-}
-
-/* CRM final contrast polish */
-@media (max-width: 1024px) {
-  .workspace-shell .area-card-header h3,
-  .workspace-shell .workspace-panel h2,
-  .workspace-shell .workspace-panel h3 {
-    color: rgba(255, 255, 255, 0.898) !important;
-    opacity: 1 !important;
-  }
-
-  .workspace-shell .area-card-body,
-  .workspace-shell .workspace-panel > :not(header),
-  .workspace-shell .empty-state,
-  .workspace-shell .compact-list,
-  .workspace-shell .pipeline,
-  .workspace-shell .month-board {
-    color: rgba(255, 255, 255, 0.684) !important;
-    opacity: 1 !important;
-  }
-
-  .workspace-shell .area-card-body p,
-  .workspace-shell .workspace-panel p,
-  .workspace-shell .area-card-body small,
-  .workspace-shell .workspace-panel small,
-  .workspace-shell .empty-state small {
-    color: rgba(255, 255, 255, 0.625) !important;
-    opacity: 1 !important;
-  }
-
-  .workspace-shell .area-card-body h4,
-  .workspace-shell .workspace-panel h4,
-  .workspace-shell .area-card-body strong,
-  .workspace-shell .workspace-panel strong {
-    color: rgba(255, 255, 255, 0.879) !important;
-    opacity: 1 !important;
   }
 }
 
@@ -9769,52 +9221,6 @@ tbody tr:hover {
   overflow: visible !important;
 }
 
-.workspace-shell .workspace-status {
-  position: relative !important;
-  top: auto !important;
-  z-index: 45 !important;
-  display: flex !important;
-  gap: 10px !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  width: 100% !important;
-  min-height: 44px !important;
-  margin: 0 0 16px !important;
-  padding: 9px 14px !important;
-  border: 1px solid rgba(204, 43, 43, 0.32) !important;
-  border-radius: 14px !important;
-  color: #ffffff !important;
-  background:
-    linear-gradient(135deg, rgba(204, 43, 43, 0.18), transparent 58%),
-    rgba(0, 0, 0, 0.96) !important;
-  box-shadow: 0 14px 32px #08080a !important;
-  backdrop-filter: blur(14px) !important;
-}
-
-.workspace-shell .workspace-status span {
-  display: inline-flex !important;
-  gap: 7px !important;
-  align-items: center !important;
-  min-width: 0 !important;
-  color: #ffffff !important;
-  font-size: 0.78rem !important;
-  font-weight: 760 !important;
-  line-height: 1.25 !important;
-}
-
-.workspace-shell .workspace-status small {
-  flex: 0 0 auto !important;
-  max-width: 38% !important;
-  overflow: hidden !important;
-  color: rgba(255, 255, 255, 0.547) !important;
-  font-size: 0.6rem !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.06em !important;
-  text-overflow: ellipsis !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
-}
-
 .workspace-shell .module-heading {
   color: rgba(255, 255, 255, 0.976) !important;
 }
@@ -9842,58 +9248,6 @@ tbody tr:hover {
   padding-top: 0 !important;
 }
 
-.workspace-shell .area-card,
-.workspace-shell .workspace-panel,
-.workspace-shell .route-summary,
-.workspace-shell .kpi-card,
-.workspace-shell .pipeline,
-.workspace-shell .month-board,
-.workspace-shell .quick-form,
-.workspace-shell .account-form {
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 18px !important;
-  color: rgba(255, 255, 255, 0.976) !important;
-  background:
-    linear-gradient(135deg, rgba(204, 43, 43, 0.09), transparent 46%),
-    rgba(0, 0, 0, 0.94) !important;
-  box-shadow: 0 22px 48px #08080a !important;
-}
-
-.workspace-shell .area-card-header,
-.workspace-shell .workspace-panel header {
-  min-height: 60px !important;
-  padding: 15px 16px 13px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  background: transparent !important;
-}
-
-.workspace-shell .area-card-header h3,
-.workspace-shell .workspace-panel h2,
-.workspace-shell .workspace-panel h3 {
-  color: rgba(255, 255, 255, 0.918) !important;
-  font-size: clamp(1rem, 1.25vw, 1.18rem) !important;
-  font-weight: 860 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.15 !important;
-}
-
-.workspace-shell .area-card-body,
-.workspace-shell .workspace-panel > :not(header) {
-  padding: 16px !important;
-}
-
-.workspace-shell .area-card-body,
-.workspace-shell .workspace-panel,
-.workspace-shell .workspace-panel p,
-.workspace-shell .workspace-panel small,
-.workspace-shell .compact-list,
-.workspace-shell .empty-state,
-.workspace-shell .pipeline,
-.workspace-shell .month-board,
-.workspace-shell td {
-  color: rgba(255, 255, 255, 0.703) !important;
-}
-
 .workspace-shell .area-card-body h4,
 .workspace-shell .workspace-panel h4,
 .workspace-shell .area-card-body strong,
@@ -9904,85 +9258,7 @@ tbody tr:hover {
   color: rgba(255, 255, 255, 0.898) !important;
 }
 
-.workspace-shell .area-card-header select,
-.workspace-shell .quick-form input,
-.workspace-shell .quick-form select,
-.workspace-shell .quick-form textarea,
-.workspace-shell .account-form input,
-.workspace-shell .account-form select,
-.workspace-shell .account-form textarea,
-.workspace-shell .workspace-panel input,
-.workspace-shell .workspace-panel select,
-.workspace-shell .workspace-panel textarea {
-  min-height: 44px !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 14px !important;
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.075) !important;
-  font-size: 0.92rem !important;
-  font-weight: 650 !important;
-}
-
 .workspace-shell select option {
-  color: rgba(0, 0, 0, 1) !important;
-}
-
-.workspace-shell .quick-form label,
-.workspace-shell .account-form label,
-.workspace-shell .workspace-panel label {
-  color: rgba(255, 255, 255, 0.605) !important;
-  font-size: 0.66rem !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-}
-
-.workspace-shell .quick-form button,
-.workspace-shell .tool-button,
-.workspace-shell .account-form button,
-.workspace-shell .workspace-panel button:not(.button-reset),
-.workspace-shell .route-summary button {
-  min-height: 46px !important;
-  border: 1px solid rgba(204, 43, 43, 0.4) !important;
-  border-radius: 14px !important;
-  color: #ffffff !important;
-  background: linear-gradient(180deg, #ff6b6b, #cc2b2b) !important;
-  box-shadow: 0 16px 32px rgba(204, 43, 43, 0.22) !important;
-  font-size: 0.72rem !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-}
-
-.workspace-shell .table-wrap {
-  max-width: 100% !important;
-  overflow-x: auto !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  border-radius: 14px !important;
-  background: rgba(255, 255, 255, 0.045) !important;
-}
-
-.workspace-shell .table-wrap table {
-  color: rgba(255, 255, 255, 0.82) !important;
-  background: transparent !important;
-}
-
-.workspace-shell th {
-  color: rgba(255, 255, 255, 0.605) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-}
-
-.workspace-shell td {
-  border-top-color: rgba(255, 255, 255, 0.08) !important;
-  background: transparent !important;
-}
-
-.workspace-shell tbody tr:hover {
-  background: rgba(204, 43, 43, 0.1) !important;
-}
-
-.workspace-shell .census-ring strong,
-.workspace-shell .census-ring span {
   color: rgba(0, 0, 0, 1) !important;
 }
 
@@ -10048,15 +9324,6 @@ tbody tr:hover {
     padding: 12px 12px 30px !important;
   }
 
-  .workspace-shell .workspace-status {
-    top: auto !important;
-    margin-bottom: 12px !important;
-  }
-
-  .workspace-shell .workspace-status small {
-    max-width: 34% !important;
-  }
-
   .workspace-shell .area-dashboard {
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-areas:
@@ -10066,33 +9333,6 @@ tbody tr:hover {
       "agenda"
       "nominativi" !important;
     gap: 14px !important;
-  }
-
-  .workspace-shell .area-card,
-  .workspace-shell .workspace-panel,
-  .workspace-shell .route-summary {
-    border-radius: 16px !important;
-  }
-
-  .workspace-shell .area-card-header,
-  .workspace-shell .workspace-panel header {
-    min-height: 58px !important;
-    padding: 14px 15px 12px !important;
-  }
-
-  .workspace-shell .area-card-header h3,
-  .workspace-shell .workspace-panel h2,
-  .workspace-shell .workspace-panel h3 {
-    font-size: clamp(1rem, 4.4vw, 1.2rem) !important;
-  }
-
-  .workspace-shell .area-card-body,
-  .workspace-shell .workspace-panel > :not(header) {
-    padding: 14px 15px !important;
-  }
-
-  .workspace-shell .table-wrap table {
-    min-width: 620px !important;
   }
 }
 
@@ -11094,16 +10334,6 @@ tbody tr:hover {
    titolo sopra e azione sotto, larga quanto tutto il pannello. Restano su una
    riga sola, con l'azione alla sua larghezza naturale. */
 @media (max-width: 1024px) {
-  .workspace-shell .area-card-header,
-  .workspace-shell .workspace-panel header {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    grid-template-columns: none !important;
-    gap: 8px 12px !important;
-  }
 
   .workspace-shell .area-card-header h2,
   .workspace-shell .area-card-header h3,
