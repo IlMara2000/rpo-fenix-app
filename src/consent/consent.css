@@ -113,6 +113,7 @@ html {
    di lei deve restare nero, altrimenti compaiono due bande bianche ai lati. */
 body:has(.fcb-page) {
   background: #08080a;
+  font-family: Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* Pagina /cookie: stesso tema nero del resto dell'app. */
