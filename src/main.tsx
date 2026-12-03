@@ -2881,33 +2881,35 @@ function CrmTopbar({
         </span>
       </button>
       {searchSlot}
-      <details className="topbar-programs" ref={programsRef}>
-        <summary aria-label="Apri gli altri programmi Fenix">
-          <Blocks size={17} aria-hidden="true" />
-          <span>Programmi</span>
-        </summary>
-        <nav aria-label="Altri programmi Fenix">
-          {selectorPrograms.map(({ title, description, path, Icon }) => (
-            <a
-              key={path}
-              href={path === "/crm" ? "/crm#start/start-dashboard" : path}
-              title={description}
-              aria-current={path === "/crm" ? "page" : undefined}
-              onClick={closePrograms}
-              // Gli altri programmi si aprono in una scheda nuova: il gestionale
-              // resta dov'è invece di essere sostituito.
-              {...(path === "/crm" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-            >
-              <Icon size={17} aria-hidden="true" />
-              <span>{title.replace("PROGRAMMA ", "")}</span>
-            </a>
-          ))}
-        </nav>
-      </details>
-      <button className="area-topbar-logout" type="button" onClick={onLogout}>
-        <LogOut size={17} />
-        Esci
-      </button>
+      <div className="topbar-actions">
+        <details className="topbar-programs" ref={programsRef}>
+          <summary aria-label="Apri gli altri programmi Fenix">
+            <Blocks size={17} aria-hidden="true" />
+            <span>Programmi</span>
+          </summary>
+          <nav aria-label="Altri programmi Fenix">
+            {selectorPrograms.map(({ title, description, path, Icon }) => (
+              <a
+                key={path}
+                href={path === "/crm" ? "/crm#start/start-dashboard" : path}
+                title={description}
+                aria-current={path === "/crm" ? "page" : undefined}
+                onClick={closePrograms}
+                // Gli altri programmi si aprono in una scheda nuova: il gestionale
+                // resta dov'è invece di essere sostituito.
+                {...(path === "/crm" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span>{title.replace("PROGRAMMA ", "")}</span>
+              </a>
+            ))}
+          </nav>
+        </details>
+        <button className="area-topbar-logout" type="button" onClick={onLogout}>
+          <LogOut size={17} />
+          Esci
+        </button>
+      </div>
     </header>
   );
 }

@@ -26,21 +26,23 @@
     z-index: 130;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
     justify-self: stretch;
     width: 100%;
     height: 62px;
     min-height: 62px;
     margin: 0;
-    padding: 8px 24px;
+    padding: 10px 28px;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(18, 18, 18, 0.97);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(12, 12, 12, 1);
     box-shadow: none;
+    overflow: hidden;
   }
 
-  /* Il pulsante di uscita chiude la barra a destra invece di finire su una seconda riga. */
-  .workspace-shell .area-topbar-logout { flex: 0 0 auto; margin-left: auto; height: 40px; min-height: 40px; }
+  /* Azioni in alto a destra: Programmi ed Esci restano vicini, con aria tra loro. */
+  .workspace-shell .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; }
+  .workspace-shell .area-topbar-logout { flex: 0 0 auto; height: 40px; min-height: 40px; }
 
   /* La colonna sta nell'altezza disponibile: sotto la topbar, mai oltre lo schermo. */
   .workspace-shell .app-sidebar {
@@ -236,9 +238,17 @@
     width: 132px;
   }
 
-  .workspace-shell .area-topbar .topbar-programs {
+  .workspace-shell .topbar-actions {
     order: 1;
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .workspace-shell .area-topbar .topbar-programs {
+    margin-left: 0;
     flex: 0 0 auto;
   }
 
@@ -246,7 +256,6 @@
     position: static !important;
     top: auto !important;
     right: auto !important;
-    order: 2;
     margin-left: 0;
     flex: 0 0 auto;
   }
