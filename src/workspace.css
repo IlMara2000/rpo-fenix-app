@@ -4,6 +4,7 @@
 .login-brand, .workspace-shell .area-topbar-brand { padding: 10px 0; border: 0 !important; background: transparent !important; box-shadow: none; }
 .login-brand .fenix-official-logo { width: min(180px, 100%); }
 .workspace-shell, .workspace-shell .app-main { overflow: clip; }
+.workspace-shell .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; }
 /* Navigazione: desktop = colonna fissa a sinistra, mobile = due strisce orizzontali.
    Il contenitore unico (.workspace-navigation) si scioglie nella griglia: topbar in alto,
    elenco moduli a sinistra, contenuto a destra. */
@@ -42,7 +43,6 @@
   }
 
   /* Azioni in alto a destra: Programmi ed Esci restano vicini, con aria tra loro. */
-  .workspace-shell .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; }
   .workspace-shell .area-topbar-logout { flex: 0 0 auto; height: 40px; min-height: 40px; }
 
   /* La colonna sta nell'altezza disponibile: sotto la topbar, mai oltre lo schermo. */
@@ -239,13 +239,16 @@
     width: 132px;
   }
 
-  .workspace-shell .topbar-actions {
+  .workspace-shell .area-topbar .global-search {
     order: 1;
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .workspace-shell .topbar-actions {
+    order: 2;
     margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 0 0 auto;
   }
 
   .workspace-shell .area-topbar .topbar-programs {
@@ -261,12 +264,6 @@
     flex: 0 0 auto;
   }
 
-  .workspace-shell .area-topbar .global-search {
-    order: 3;
-    flex: 1 1 100%;
-    max-width: 100%;
-    margin: 0;
-  }
 }
 
 .workspace-shell .census-cyborg-view:not([hidden]) { grid-column: 1 / -1; min-width: 0; }
