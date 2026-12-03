@@ -43,7 +43,7 @@
 .pws-suggestion, .pws-task, .pws-review, .pws-goals { margin-top: 11px; padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255, 255, 255, 0.035); }
 .pws-suggestion h3 { margin: 8px 0 4px; }.pws-suggestion p, .pws-empty, .pws-warning, .pws-goals p { color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .pws-suggestion button, .pws-form button, .pws-task .sync, .pws-auth button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 10px; color: #ffffff; background: var(--red-dark); font-weight: 900; cursor: pointer; }
-.priority { padding: 4px 8px; border-radius: 99px; font-size: .66rem; font-weight: 900; text-transform: uppercase; }.priority.alta { background: rgba(255, 107, 107, 0.22); color: #ff6b6b; }.priority.media { background: rgba(255, 107, 107, 0.18); color: #ff6b6b; }.priority.bassa { background: rgba(255, 255, 255, 0.095); color: rgba(255, 255, 255, 0.69); }
+.priority { text-transform: uppercase; }
 .pws-warning { padding: 12px; border-left: 2px solid #cc2b2b; background: rgba(204, 43, 43, 0.07); }
 .pws-goals h3 { margin-top: 0; }.pws-goals div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
 .pws-task { border-left: 3px solid rgba(255, 255, 255, 0.543); }.pws-task.crm { border-left-color: #cc2b2b; }.pws-task.overlap { box-shadow: inset 0 0 0 1px #cc2b2b; }
@@ -854,7 +854,6 @@ button:disabled {
 }
 
 .brand-copy {
-  display: grid;
   gap: 3px;
   min-width: 0;
 }
@@ -1802,7 +1801,7 @@ a.access-card {
   display: grid;
   align-content: center;
   gap: 22px;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .login-brand {
@@ -1810,10 +1809,7 @@ a.access-card {
   gap: 13px;
   align-items: center;
   width: fit-content;
-  padding: 10px 14px 10px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.045);
 }
 
 .login-brand > span:last-child,
@@ -1841,13 +1837,11 @@ a.access-card {
   max-width: 10ch;
   margin-top: 0;
   font-size: clamp(3rem, 6.8vw, 5.6rem);
-  font-family: Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   font-weight: 700 !important;
 }
 
 .login-screen .login-copy h1,
 .login-screen .login-copy h1 > span:first-child {
-  font-family: Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   font-weight: 700 !important;
 }
 
@@ -2111,53 +2105,30 @@ a.access-card {
   gap: 10px;
   align-items: center;
   justify-content: space-between;
-  margin: 10px 0 22px;
-  padding: 12px 14px;
-  border: 1px solid rgba(0, 0, 0, 0.22);
   border-radius: 16px;
-  color: rgba(255, 255, 255, 0.89);
-  background: rgba(0, 0, 0, 0.065);
 }
 
 .workspace-status span {
   display: inline-flex;
-  gap: 8px;
   align-items: center;
-  font-size: 0.9rem;
-  font-weight: 760;
-}
-
-.workspace-status small {
-  color: rgba(255, 255, 255, 0.641);
-  font-size: 0.78rem;
-  font-weight: 760;
 }
 
 .module-heading {
-  display: flex;
-  gap: 20px;
-  align-items: flex-end;
   justify-content: space-between;
   margin-bottom: 24px;
 }
 
 .module-heading h1 {
   margin-top: 8px;
-  font-size: clamp(2.5rem, 5vw, 5.1rem);
 }
 
 .module-heading p {
-  max-width: 58rem;
   margin-top: 12px;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.65;
 }
 
 .module-action {
   flex: 0 0 auto;
   border-color: var(--line-red);
-  background: rgba(204, 43, 43, 0.14);
 }
 
 .submodule-nav {
@@ -2194,12 +2165,6 @@ a.access-card {
   background: rgba(204, 43, 43, 0.14);
 }
 
-.workspace-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-}
-
 .span-3 {
   grid-column: span 3;
 }
@@ -2232,16 +2197,6 @@ a.access-card {
 .kpi-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.kpi-card,
-.workspace-panel,
-.route-summary {
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: var(--radius-md);
-  background: rgba(0, 0, 0, 0.78);
-  box-shadow: 0 1px 2px #08080a, 0 8px 24px #08080a;
 }
 
 .route-summary {
@@ -2249,7 +2204,6 @@ a.access-card {
   grid-template-columns: minmax(210px, 0.34fr) minmax(0, 1fr);
   gap: 18px;
   align-items: center;
-  padding: 18px 20px;
 }
 
 .route-summary strong {
@@ -2300,65 +2254,20 @@ a.access-card {
   font-size: 0.72rem;
 }
 
-.kpi-card {
-  display: grid;
-  gap: 10px;
-  min-height: 150px;
-  padding: 20px;
-}
-
 .kpi-card svg,
 .tool-button svg,
 .profile-card svg {
   color: var(--red);
 }
 
-.kpi-card span {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 820;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.kpi-card strong {
-  font-size: 2.25rem;
-  line-height: 1;
-}
-
-.kpi-card small {
-  color: var(--muted-2);
-  font-size: 0.82rem;
-}
-
-.workspace-panel {
-  min-width: 0;
-  padding: 20px;
-}
-
 .workspace-panel > header {
   display: flex;
-  gap: 12px;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
 }
 
-.workspace-panel h2 {
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 840;
-  letter-spacing: 0.02em;
-}
-
 .workspace-panel header button {
-  min-height: 34px;
-  padding: 0 10px;
-  color: var(--muted);
-  font-size: 0.62rem;
-}
-
-.panel-action-label {
   min-height: 34px;
   padding: 0 10px;
   color: var(--muted);
@@ -2439,12 +2348,6 @@ a.access-card {
 
 .progress-line strong {
   color: #ffffff;
-  font-size: 0.92rem;
-}
-
-.progress-line small {
-  color: var(--muted);
-  font-size: 0.82rem;
 }
 
 .progress-line i,
@@ -2495,35 +2398,15 @@ a.access-card {
 .empty-state {
   display: grid;
   gap: 7px;
-  min-height: 92px;
   place-items: center;
   align-content: center;
-  padding: 18px;
-  border: 1px dashed rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.025);
   text-align: center;
-}
-
-.empty-state strong {
-  color: #ffffff;
-  font-size: 0.86rem;
-  font-weight: 840;
-}
-
-.empty-state small {
-  max-width: 28rem;
-  color: var(--muted-2);
-  font-size: 0.76rem;
-  line-height: 1.5;
 }
 
 .table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
 }
 
 table {
@@ -2564,27 +2447,12 @@ tbody tr:hover {
 }
 
 .row-actions button {
-  min-height: 28px;
-  padding: 0 9px;
   border: 1px solid rgba(204, 43, 43, 0.38);
-  border-radius: 7px;
   color: #ffffff;
   background: rgba(204, 43, 43, 0.14);
-  font-size: 0.62rem;
   font-weight: 860;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-}
-
-.quick-form {
-  display: grid;
-  gap: 14px;
-}
-
-.quick-form input,
-.quick-form select {
-  min-height: 48px;
-  border-radius: 14px;
 }
 
 .quick-form button,
@@ -2604,33 +2472,6 @@ tbody tr:hover {
   text-transform: uppercase;
 }
 
-.checklist label {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.914);
-  font-size: 0.86rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.checklist input {
-  width: 18px;
-  min-height: 18px;
-  accent-color: var(--red);
-}
-
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-}
-
 .tool-button {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) 16px;
@@ -2644,7 +2485,6 @@ tbody tr:hover {
   min-width: 0;
   overflow-wrap: normal;
   word-break: normal;
-  text-align: center;
 }
 
 .compact-tools {
@@ -2684,15 +2524,6 @@ tbody tr:hover {
   font-size: 0.78rem;
 }
 
-.pipeline strong {
-  color: #ffffff;
-  font-size: 2rem;
-}
-
-.pipeline small {
-  color: var(--muted-2);
-}
-
 .agenda-board {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -2700,38 +2531,16 @@ tbody tr:hover {
 .agenda-board > div {
   display: grid;
   align-content: start;
-  gap: 12px;
-  min-height: 280px;
-  padding: 16px;
-}
-
-.agenda-board h3 {
-  font-size: 1rem;
 }
 
 .agenda-board article {
   display: grid;
   gap: 5px;
   padding: 12px;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.agenda-board article span {
-  color: var(--red);
-  font-size: 0.72rem;
-  font-weight: 850;
-}
-
-.agenda-board article small {
-  color: var(--muted);
 }
 
 .channel-list div {
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .channel-list span {
@@ -2929,28 +2738,13 @@ tbody tr:hover {
   font-size: 0.64rem;
 }
 
-.workspace-content {
-  min-width: 0;
-  padding: 14px 18px 36px;
-}
-
 .workspace-status {
-  min-height: 38px;
-  margin: 0 0 12px;
-  padding: 8px 11px;
   border-radius: 9px;
 }
 
-.workspace-status span,
-.workspace-status small {
-  font-size: 0.76rem;
-}
-
 .module-heading {
-  align-items: center;
   min-height: 66px;
   margin-bottom: 10px;
-  padding: 12px 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.72);
@@ -2958,15 +2752,10 @@ tbody tr:hover {
 
 .module-heading h1 {
   margin-top: 3px;
-  font-size: clamp(1.35rem, 2vw, 2rem);
-  line-height: 1.05;
 }
 
 .module-heading p {
-  max-width: 72rem;
   margin-top: 5px;
-  font-size: 0.84rem;
-  line-height: 1.45;
 }
 
 .workspace-content > .submodule-nav {
@@ -3081,34 +2870,8 @@ tbody tr:hover {
   text-transform: uppercase;
 }
 
-.workspace-grid {
-  gap: 10px;
-}
-
-.kpi-row {
-  gap: 10px;
-}
-
-.kpi-card,
-.workspace-panel,
-.route-summary {
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.74);
-  box-shadow: none;
-}
-
-.kpi-card {
-  min-height: 96px;
-  padding: 14px;
-}
-
-.kpi-card strong {
-  font-size: 1.75rem;
-}
-
 .route-summary {
   grid-template-columns: minmax(180px, 0.26fr) minmax(0, 1fr);
-  padding: 12px 14px;
 }
 
 .route-summary strong {
@@ -3132,20 +2895,8 @@ tbody tr:hover {
   font-size: 0.62rem;
 }
 
-.workspace-panel {
-  padding: 14px;
-}
-
 .workspace-panel > header {
   margin-bottom: 12px;
-}
-
-.workspace-panel h2 {
-  font-size: 0.9rem;
-}
-
-.table-wrap {
-  border-radius: 8px;
 }
 
 table {
@@ -3166,27 +2917,11 @@ td {
   font-size: 0.8rem;
 }
 
-.quick-form {
-  gap: 9px;
-}
-
-.quick-form input,
-.quick-form select {
-  min-height: 38px;
-  border-radius: 7px;
-  font-size: 0.82rem;
-}
-
 .quick-form button,
 .tool-button {
   min-height: 40px;
   border-radius: 8px;
   font-size: 0.68rem;
-}
-
-.tool-grid {
-  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-  gap: 8px;
 }
 
 .tool-button {
@@ -3212,22 +2947,12 @@ td {
   padding: 11px;
 }
 
-.pipeline strong {
-  font-size: 1.48rem;
-}
-
 .agenda-board {
   gap: 8px;
 }
 
-.agenda-board > div {
-  min-height: 230px;
-  padding: 11px;
-}
-
 .agenda-board article {
   padding: 9px;
-  border-radius: 7px;
 }
 
 @media (max-width: 1180px) {
@@ -3548,7 +3273,6 @@ td {
   }
 
   .module-heading {
-    align-items: stretch;
     flex-direction: column;
   }
 
@@ -3618,10 +3342,6 @@ td {
     flex-direction: column;
   }
 
-  .module-heading h1 {
-    font-size: clamp(1.45rem, 9vw, 2.2rem);
-  }
-
   .workspace-grid,
   .kpi-row,
   .tool-grid,
@@ -3630,10 +3350,6 @@ td {
   .map-strip,
   .compact-tools {
     grid-template-columns: 1fr;
-  }
-
-  .workspace-content {
-    padding: 12px 12px 32px;
   }
 
   .module-heading {
@@ -3646,19 +3362,9 @@ td {
     font-size: 0.68rem;
   }
 
-  .route-summary {
-    padding: 16px;
-    border-radius: 18px;
-  }
-
   .workflow-steps {
     display: grid;
     grid-template-columns: 1fr;
-  }
-
-  .workspace-panel {
-    padding: 16px;
-    border-radius: 18px;
   }
 
   .workspace-panel > header {
@@ -5531,10 +5237,6 @@ td {
   letter-spacing: 0.06em;
 }
 
-.workspace-status span {
-  font-size: 0.82rem;
-}
-
 .workspace-status small,
 .route-summary small,
 .kpi-card small,
@@ -5543,16 +5245,6 @@ td {
 .channel-list small {
   font-size: 0.8rem;
   line-height: 1.45;
-}
-
-.module-heading h1 {
-  font-size: clamp(1.28rem, 1.8vw, 1.78rem);
-  line-height: 1.12;
-}
-
-.module-heading p {
-  font-size: 0.88rem;
-  line-height: 1.52;
 }
 
 .system-label,
@@ -5580,10 +5272,6 @@ td {
   font-size: 0.76rem;
 }
 
-.kpi-card strong {
-  font-size: 1.62rem;
-}
-
 th {
   font-size: 0.66rem;
   letter-spacing: 0.08em;
@@ -5603,26 +5291,9 @@ td,
   letter-spacing: 0.06em;
 }
 
-.empty-state strong {
-  font-size: 0.9rem;
-}
-
-.empty-state small {
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
 .pipeline span,
 .map-strip span {
   font-size: 0.8rem;
-}
-
-.pipeline strong {
-  font-size: 1.38rem;
-}
-
-.agenda-board h3 {
-  font-size: 0.96rem;
 }
 
 .profile-card strong {
@@ -5677,10 +5348,6 @@ td,
 
   .rpo-card-header h2 {
     font-size: 1.16rem;
-  }
-
-  .module-heading h1 {
-    font-size: clamp(1.28rem, 7.4vw, 1.9rem);
   }
 
   .app-header-actions a,
@@ -5742,21 +5409,15 @@ td,
 .workspace-content {
   width: min(100%, 1320px);
   margin: 0 auto;
-  padding: 18px clamp(14px, 2.6vw, 34px) 40px;
 }
 
 .workspace-status {
-  min-height: 42px;
-  margin: 0 0 14px;
-  padding: 10px 12px;
   border-radius: 12px;
 }
 
 .module-heading {
-  align-items: center;
   min-height: auto;
   margin-bottom: 12px;
-  padding: 16px;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 14px;
   background: rgba(0, 0, 0, 0.78);
@@ -5764,15 +5425,10 @@ td,
 
 .module-heading h1 {
   margin-top: 4px;
-  font-size: clamp(1.62rem, 2.5vw, 2.4rem);
-  line-height: 1.12;
 }
 
 .module-heading p {
-  max-width: 64rem;
   margin-top: 6px;
-  font-size: 0.94rem;
-  line-height: 1.5;
 }
 
 .workspace-content > .submodule-nav {
@@ -5791,39 +5447,12 @@ td,
   text-transform: none;
 }
 
-.workspace-grid {
-  gap: 12px;
-}
-
-.kpi-row {
-  gap: 12px;
-}
-
-.kpi-card,
-.workspace-panel {
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.78);
-}
-
-.kpi-card {
-  min-height: 112px;
-  padding: 16px;
-}
-
-.workspace-panel {
-  padding: 16px;
-}
-
 .crm-form-panel {
   order: -1;
 }
 
 .workspace-panel > header {
   margin-bottom: 14px;
-}
-
-.workspace-panel h2 {
-  font-size: 1.02rem;
 }
 
 .crm-flow-panel {
@@ -5844,20 +5473,13 @@ td,
   align-items: center;
   min-height: 88px;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
   text-align: left;
 }
 
 .crm-flow-grid button:hover {
   border-color: rgba(204, 43, 43, 0.48);
   background: rgba(204, 43, 43, 0.12);
-}
-
-.crm-flow-grid svg {
-  color: var(--red);
 }
 
 .crm-flow-grid strong,
@@ -5867,14 +5489,12 @@ td,
 }
 
 .crm-flow-grid strong {
-  font-size: 0.95rem;
   line-height: 1.25;
 }
 
 .crm-flow-grid small {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 0.78rem;
   line-height: 1.35;
 }
 
@@ -5887,9 +5507,6 @@ td,
 .progress-overview .progress-line {
   min-height: 112px;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .area-home-panel {
@@ -5905,9 +5522,6 @@ td,
 .area-agenda-columns section {
   min-height: 154px;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
 }
 
 .area-agenda-columns h3 {
@@ -5925,7 +5539,6 @@ td,
 
 .area-agenda-list {
   display: grid;
-  gap: 8px;
 }
 
 .area-agenda-list article {
@@ -6066,69 +5679,29 @@ td,
 }
 
 .agenda-modebar {
-  display: inline-flex;
-  gap: 6px;
   margin-bottom: 12px;
-  padding: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.agenda-modebar button {
-  min-height: 34px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 7px;
-  color: var(--muted);
-  background: transparent;
-  font-size: 0.74rem;
-  font-weight: 850;
-  letter-spacing: 0.03em;
-}
-
-.agenda-modebar button.active {
-  color: #ffffff;
-  background: rgba(204, 43, 43, 0.2);
 }
 
 .month-board {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
 }
 
 .month-board article {
   display: grid;
-  gap: 8px;
-  min-height: 118px;
-  padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.045);
-}
-
-.month-board span {
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 820;
 }
 
 .month-board strong {
   color: #ffffff;
-  font-size: 2rem;
   line-height: 1;
 }
 
 .month-board small {
-  color: var(--muted-2);
-  font-size: 0.78rem;
   line-height: 1.35;
 }
 
 .census-phase-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -6157,14 +5730,7 @@ td,
 
 .census-phase-grid strong {
   color: #ffffff;
-  font-size: 1.9rem;
   line-height: 1;
-}
-
-.census-phase-grid small {
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.35;
 }
 
 .account-permission-banner {
@@ -6202,7 +5768,6 @@ td,
 
 .account-form {
   display: grid;
-  gap: 11px;
 }
 
 .account-check {
@@ -6396,12 +5961,6 @@ td,
   border-radius: 11px;
 }
 
-.quick-form input,
-.quick-form select {
-  min-height: 42px;
-  border-radius: 10px;
-}
-
 .quick-form button,
 .tool-button {
   min-height: 44px;
@@ -6458,25 +6017,13 @@ td,
 }
 
 @media (max-width: 640px) {
-  .workspace-content {
-    padding: 12px 10px 30px;
-  }
 
   .workspace-status {
     display: none;
   }
 
-  .module-heading {
-    padding: 14px;
-  }
-
-  .module-heading h1 {
-    font-size: clamp(1.42rem, 8vw, 1.9rem);
-  }
-
   .module-heading p {
     display: block;
-    font-size: 0.86rem;
   }
 
   .workspace-content > .submodule-nav button {
@@ -6528,10 +6075,6 @@ td,
     overflow: hidden;
   }
 
-  .workspace-panel > header {
-    gap: 10px;
-  }
-
   .workspace-panel header button,
   .panel-action-label {
     width: 100%;
@@ -6554,10 +6097,6 @@ td,
     white-space: nowrap;
   }
 
-  .quick-form {
-    grid-template-columns: 1fr;
-  }
-
   .quick-form label,
   .quick-form input,
   .quick-form select,
@@ -6567,14 +6106,11 @@ td,
   }
 
   .agenda-modebar {
-    display: grid;
-    width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .agenda-modebar button {
     width: 100%;
-    padding: 0 8px;
   }
 
   .account-row strong,
@@ -6621,8 +6157,6 @@ td,
 }
 
 .workspace-content {
-  min-height: 100vh;
-  padding: 26px 30px 42px;
   color: rgba(255, 255, 255, 0.94);
   background: rgba(0, 0, 0, 1);
 }
@@ -6637,32 +6171,15 @@ td,
   display: none;
 }
 
-.area-dashboard {
-  display: grid;
-  grid-template-columns: minmax(300px, 430px) minmax(420px, 1fr) minmax(300px, 430px);
-  grid-template-areas:
-    "news objectives recensus"
-    "agenda nominativi recensus";
-  gap: 22px 20px;
-  align-items: start;
-}
-
 .area-card {
-  min-width: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.94);
-  background: #08080a;
-  box-shadow: 0 1px 2px #08080a;
 }
 
 .area-card-news {
-  grid-area: news;
   min-height: 378px;
 }
 
 .area-card-objectives {
-  grid-area: objectives;
   min-height: 280px;
 }
 
@@ -6673,43 +6190,21 @@ td,
 }
 
 .area-card-agenda {
-  grid-area: agenda;
   min-height: 342px;
 }
 
 .area-card-nominativi {
-  grid-area: nominativi;
   min-height: 380px;
 }
 
 .area-card-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(120px, 185px);
-  gap: 12px;
   align-items: center;
-  min-height: 47px;
-  padding: 9px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.area-card-header h2 {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 1rem;
-  font-weight: 560;
-  line-height: 1.1;
 }
 
 .area-card-header .area-card-tag {
-  justify-self: end;
   max-width: 100%;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  padding: 3px 10px;
-  color: rgba(255, 255, 255, 0.94);
-  background: rgba(0, 0, 0, 1);
-  font-size: 0.74rem;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -6729,83 +6224,21 @@ td,
   grid-column: 1 / -1;
 }
 
-.area-card-body,
-.area-list-section {
-  padding: 14px;
-}
-
-.area-total {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.86rem;
-  text-align: right;
-}
-
 .census-ring {
   display: grid;
-  width: min(225px, 70vw);
-  aspect-ratio: 1;
-  margin: 24px auto 0;
   place-items: center;
   border-radius: 50%;
-  background:
-    radial-gradient(circle closest-side, #ffffff 57%, transparent 59% 65%, #ffffff 66% 68%, transparent 69%),
-    conic-gradient(rgba(255, 255, 255, 0.541) 0 72%, #cc2b2b 72% 83%, #ff6b6b 83% 96%, rgba(0, 0, 0, 1) 96% 100%);
 }
 
 .census-ring > div {
   display: grid;
-  width: 128px;
-  height: 128px;
   place-items: center;
   border-radius: 50%;
-  color: rgba(255, 255, 255, 0.94);
-  background: #08080a;
-  text-align: center;
-}
-
-.census-ring strong {
-  max-width: 110px;
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.82rem;
-  line-height: 1.2;
-}
-
-.census-ring span {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 1.45rem;
-  line-height: 1;
-}
-
-.area-empty-center {
-  display: grid;
-  min-height: 232px;
-  place-items: center;
-  padding: 20px;
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.82rem;
   text-align: center;
 }
 
 .area-list-section {
   color: rgba(255, 255, 255, 0.94);
-}
-
-.area-list-section > section + section {
-  margin-top: 18px;
-}
-
-.area-list-section h3 {
-  margin: 0 0 14px;
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-
-.area-list-section p {
-  margin: 0 0 20px;
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.84rem;
-  line-height: 1.45;
 }
 
 .area-card .area-agenda-list {
@@ -6815,8 +6248,6 @@ td,
 
 .area-card .area-agenda-list article {
   display: grid;
-  grid-template-columns: 50px minmax(0, 1fr);
-  gap: 4px 10px;
   padding: 0;
   background: transparent;
 }
@@ -6894,13 +6325,6 @@ td,
 }
 
 @media (max-width: 1180px) {
-  .area-dashboard {
-    grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1fr);
-    grid-template-areas:
-      "news objectives"
-      "agenda nominativi"
-      "recensus recensus";
-  }
 
   .area-card-census-recalls {
     max-height: none;
@@ -6918,31 +6342,9 @@ td,
     z-index: 25;
     height: auto;
   }
-
-  .workspace-content {
-    padding: 18px;
-  }
 }
 
 @media (max-width: 760px) {
-  .area-dashboard {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "news"
-      "objectives"
-      "agenda"
-      "recensus";
-    gap: 16px;
-  }
-
-  .area-card {
-    min-height: auto;
-    max-height: none;
-  }
-
-  .area-card-header {
-    grid-template-columns: 1fr;
-  }
 
   .area-contact-head,
   .area-contact-table button {
@@ -6971,8 +6373,6 @@ td,
   grid-template-columns: 220px minmax(0, 1fr) auto;
   align-items: center;
   min-height: 78px;
-  border-bottom: 1px solid rgba(0, 0, 0, 1);
-  background: rgba(0, 0, 0, 1);
   box-shadow: 0 2px 8px #08080a;
 }
 
@@ -6980,8 +6380,6 @@ td,
   display: flex;
   align-items: center;
   height: 78px;
-  padding: 0;
-  background: #ffffff;
 }
 
 .area-topbar-brand .brand-mark {
@@ -7113,9 +6511,7 @@ td,
 .workspace-content {
   width: 100%;
   max-width: none;
-  min-height: calc(100vh - 78px);
   margin: 0;
-  padding: 0 34px 42px;
   color: rgba(0, 0, 0, 1);
   background: rgba(255, 255, 255, 0.929);
 }
@@ -7125,14 +6521,9 @@ td,
 }
 
 .module-heading {
-  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
   min-height: 96px;
-  margin: 0 -34px 28px;
-  padding: 22px 34px;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.847);
   border-radius: 0;
   color: rgba(0, 0, 0, 1);
   background: #ffffff;
@@ -7140,49 +6531,11 @@ td,
 }
 
 .module-heading .system-label {
-  display: inline-flex;
-  gap: 8px;
   align-items: center;
-  color: rgba(0, 0, 0, 1);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.module-heading h1 {
-  margin: 8px 0 0;
-  color: rgba(0, 0, 0, 1);
-  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.module-heading p {
-  max-width: 62rem;
-  margin: 8px 0 0;
-  color: rgba(0, 0, 0, 1);
-  font-size: 0.9rem;
-}
-
-.module-action {
-  min-height: 34px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 3px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.629);
-  font-size: 0.78rem;
-  font-weight: 760;
 }
 
 .workspace-content > .submodule-nav {
   display: none;
-}
-
-.workspace-grid {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
 }
 
 .area-start-content {
@@ -7256,16 +6609,8 @@ td,
     display: none;
   }
 
-  .workspace-content {
-    min-height: auto;
-    padding: 0 12px 30px;
-  }
-
   .module-heading {
     grid-template-columns: 1fr;
-    gap: 14px;
-    margin: 0 -12px 16px;
-    padding: 18px 14px;
   }
 
   .workspace-content > .submodule-nav {
@@ -7278,10 +6623,6 @@ td,
 
   .route-summary > button small {
     display: none;
-  }
-
-  .quick-form {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -7313,19 +6654,11 @@ td,
 
 .area-topbar {
   min-height: 74px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background:
-    linear-gradient(90deg, rgba(204, 43, 43, 0.18), transparent 36%),
-    var(--crm-ink);
   box-shadow: 0 18px 38px #08080a;
 }
 
 .area-topbar-brand {
   height: 74px;
-  background:
-    linear-gradient(135deg, rgba(204, 43, 43, 0.18), transparent 46%),
-    rgba(0, 0, 0, 1);
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 .area-topbar-brand .brand-mark {
@@ -7422,8 +6755,6 @@ td,
 /* Layout/stati nav: tutto in workspace.css. */
 
 .workspace-content {
-  min-height: calc(100vh - 74px);
-  padding: 0 32px 44px;
   color: var(--crm-text);
   background:
     linear-gradient(180deg, #ffffff 0, #ffffff 110px, var(--crm-canvas) 110px);
@@ -7431,9 +6762,6 @@ td,
 
 .module-heading {
   min-height: 104px;
-  margin: 0 -32px 24px;
-  padding: 24px 32px;
-  border-bottom: 1px solid var(--crm-line);
   color: var(--crm-text);
   background:
     linear-gradient(90deg, rgba(204, 43, 43, 0.07), transparent 34%),
@@ -7441,59 +6769,14 @@ td,
   box-shadow: 0 1px 0 #08080a;
 }
 
-.module-heading .system-label {
-  color: var(--crm-red-dark);
-  font-size: 0.7rem;
-  font-weight: 850;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.module-heading h1 {
-  color: var(--crm-text);
-  font-size: clamp(1.72rem, 2.4vw, 2.45rem);
-  font-weight: 850;
-  line-height: 1.03;
-  letter-spacing: 0;
-}
-
-.module-heading p {
-  max-width: 58rem;
-  color: var(--crm-muted);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.module-action {
-  min-height: 40px;
-  padding: 0 18px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.8);
-  box-shadow: 0 12px 22px rgba(204, 43, 43, 0.2);
-  transition: transform 170ms ease, box-shadow 170ms ease;
-}
-
 .module-action:hover {
   transform: translateY(-1px);
   box-shadow: 0 16px 28px rgba(204, 43, 43, 0.26);
 }
 
-.workspace-grid {
-  gap: 18px;
-}
-
 .route-summary {
   overflow: hidden;
-  border: 1px solid var(--crm-line);
   border-top: 3px solid var(--crm-red);
-  border-radius: 10px;
-  background: var(--crm-card);
-  box-shadow: var(--crm-shadow-soft);
-}
-
-.route-summary > button {
-  min-height: 50px;
-  color: var(--crm-text);
 }
 
 .route-summary > button span {
@@ -7515,31 +6798,6 @@ td,
 .workspace-panel,
 .area-card {
   overflow: hidden;
-  border: 1px solid var(--crm-line);
-  border-radius: 10px;
-  color: var(--crm-text);
-  background: var(--crm-card);
-  box-shadow: var(--crm-shadow-soft);
-}
-
-.workspace-panel:hover {
-  border-color: var(--crm-line-strong);
-  box-shadow: var(--crm-shadow);
-}
-
-.workspace-panel > header {
-  min-height: 50px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--crm-line);
-  background:
-    linear-gradient(180deg, #ffffff, #ffffff);
-}
-
-.workspace-panel h2 {
-  color: var(--crm-text);
-  font-size: 0.98rem;
-  font-weight: 820;
-  letter-spacing: 0;
 }
 
 .workspace-panel > :not(header) {
@@ -7562,19 +6820,6 @@ td,
   border-color: rgba(204, 43, 43, 0.36);
   background: var(--crm-red-soft);
   transform: translateY(-1px);
-}
-
-.quick-form {
-  gap: 12px;
-}
-
-.quick-form label,
-.account-form label {
-  color: var(--crm-muted);
-  font-size: 0.68rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .quick-form input,
@@ -7633,12 +6878,6 @@ td,
   stroke-width: 2.25;
 }
 
-.table-wrap {
-  border: 1px solid var(--crm-line);
-  border-radius: 8px;
-  background: #ffffff;
-}
-
 table {
   color: var(--crm-text);
 }
@@ -7667,10 +6906,7 @@ tbody tr:hover {
 }
 
 .row-actions button {
-  min-height: 30px;
-  border-radius: 7px;
   background: var(--crm-ink-3);
-  font-size: 0.68rem;
   font-weight: 820;
   transition: background 160ms ease, transform 160ms ease;
 }
@@ -7713,13 +6949,6 @@ tbody tr:hover {
 }
 
 @media (max-width: 1320px) {
-  .area-dashboard {
-    grid-template-columns: minmax(280px, 0.9fr) minmax(340px, 1fr);
-    grid-template-areas:
-      "news objectives"
-      "agenda nominativi"
-      "recensus recensus";
-  }
 
   .area-card-census-recalls {
     max-height: none;
@@ -7768,19 +6997,7 @@ tbody tr:hover {
 
 
   .workspace-content {
-    padding: 0 12px 30px;
     background: var(--crm-canvas);
-  }
-
-  .module-heading {
-    margin: 0 -12px 16px;
-    padding: 18px 14px;
-  }
-
-  .workspace-panel,
-  .area-card,
-  .route-summary {
-    border-radius: 9px;
   }
 }
 
@@ -7814,9 +7031,7 @@ tbody tr:hover {
   padding: 10px 14px 10px 16px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 22px;
-  background: rgba(0, 0, 0, 0.86);
   box-shadow: 0 18px 48px #08080a;
-  backdrop-filter: blur(18px);
 }
 
 .area-topbar-brand,
@@ -7937,16 +7152,12 @@ tbody tr:hover {
 }
 
 .workspace-content {
-  min-width: 0;
-  padding: clamp(16px, 2vw, 28px);
   overflow: auto;
   background: rgba(0, 0, 0, 1);
   color: rgba(0, 0, 0, 1);
 }
 
 .module-heading {
-  margin: 0 0 18px;
-  padding: 0;
   color: rgba(0, 0, 0, 1);
   background: transparent;
 }
@@ -7957,39 +7168,10 @@ tbody tr:hover {
   color: rgba(0, 0, 0, 1);
 }
 
-.module-heading h1 {
-  margin: 0;
-  color: rgba(0, 0, 0, 1);
-  font-size: clamp(1.55rem, 3vw, 2.55rem);
-  line-height: 0.98;
-  letter-spacing: 0;
-}
-
-.module-heading p {
-  max-width: 62rem;
-  color: rgba(0, 0, 0, 1);
-  font-size: 0.96rem;
-  line-height: 1.65;
-}
-
-.area-dashboard {
-  display: grid;
-  grid-template-columns: minmax(300px, 0.92fr) minmax(380px, 1fr) minmax(300px, 0.92fr);
-  grid-template-areas:
-    "news objectives recensus"
-    "agenda nominativi recensus";
-  gap: 16px;
-}
-
 .area-card,
 .workspace-panel,
 .route-summary {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.888);
-  border-radius: 12px;
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-  box-shadow: 0 14px 34px #08080a;
 }
 
 .area-card-header,
@@ -8057,9 +7239,6 @@ tbody tr:hover {
 
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.888);
-  border-radius: 10px;
-  background: #ffffff;
 }
 
 .table-wrap table {
@@ -8082,14 +7261,6 @@ tbody tr:hover {
 @media (max-width: 1180px) {
   .area-topbar {
     grid-template-columns: minmax(190px, 0.4fr) minmax(300px, 1fr) auto;
-  }
-
-  .area-dashboard {
-    grid-template-columns: minmax(280px, 0.95fr) minmax(340px, 1fr);
-    grid-template-areas:
-      "news objectives"
-      "agenda nominativi"
-      "recensus recensus";
   }
 }
 
@@ -8186,58 +7357,19 @@ tbody tr:hover {
   }
 
   .workspace-content {
-    padding: 12px 10px 28px;
     overflow: visible;
     background: rgba(0, 0, 0, 1);
   }
 
   .module-heading {
-    margin: 0 0 12px;
-    padding: 16px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
     color: #ffffff;
-    background:
-      linear-gradient(135deg, rgba(204, 43, 43, 0.14), transparent 46%),
-      rgba(0, 0, 0, 0.94);
-    box-shadow: 0 16px 34px #08080a;
-  }
-
-  .module-heading h1 {
-    color: #ffffff;
-    font-size: clamp(1.7rem, 10vw, 2.45rem);
-    line-height: 1;
-  }
-
-  .module-heading p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.55;
-  }
-
-  .module-heading .system-label {
-    color: var(--red);
-  }
-
-  .area-dashboard {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas:
-      "news"
-      "objectives"
-      "recensus"
-      "agenda"
-      "nominativi" !important;
-    gap: 12px;
   }
 
   .area-card,
   .workspace-panel,
   .route-summary {
     max-width: 100%;
-    min-height: 0;
     max-height: none !important;
-    border-radius: 14px;
-    box-shadow: 0 10px 24px #08080a;
   }
 
   .area-card-header,
@@ -8259,14 +7391,11 @@ tbody tr:hover {
   .area-card-body,
   .workspace-panel > :not(header) {
     margin: 12px;
-    padding: 0;
     font-size: 0.9rem;
   }
 
   .census-ring {
-    width: min(70vw, 238px);
     height: min(70vw, 238px);
-    margin: 10px auto 0;
   }
 
   .quick-form,
@@ -8332,10 +7461,6 @@ tbody tr:hover {
   .workspace-content {
     padding-inline: 8px;
   }
-
-  .module-heading {
-    padding: 14px 12px;
-  }
 }
 
 /* CRM mobile AREA-like correction: one menu, compact header, white workspace */
@@ -8369,9 +7494,7 @@ tbody tr:hover {
     margin: 0 !important;
     padding: 6px 72px 6px 12px !important;
     border: 0 !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 0 !important;
-    background: rgba(0, 0, 0, 1) !important;
     box-shadow: none !important;
   }
 
@@ -8391,10 +7514,7 @@ tbody tr:hover {
     max-width: calc(100vw - 150px) !important;
     height: 40px !important;
     min-height: 40px !important;
-    padding: 0 !important;
-    border: 0 !important;
     border-radius: 0 !important;
-    background: transparent !important;
   }
 
   .workspace-shell .area-topbar-brand .brand-mark {
@@ -8472,30 +7592,17 @@ tbody tr:hover {
 
   .workspace-shell .workspace-content {
     width: 100% !important;
-    min-width: 0 !important;
-    padding: 0 10px 28px !important;
     overflow: visible !important;
     background: rgba(0, 0, 0, 1) !important;
     color: rgba(255, 255, 255, 0.94) !important;
   }
 
   .workspace-shell .area-dashboard {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas:
-      "news"
-      "objectives"
-      "recensus"
-      "agenda"
-      "nominativi" !important;
-    gap: 14px !important;
     padding-top: 10px !important;
   }
 
   .workspace-shell .census-ring {
-    width: min(76vw, 330px) !important;
     height: min(76vw, 330px) !important;
-    margin: 22px auto 6px !important;
   }
 
   .workspace-shell .area-card-census-news .area-card-body {
@@ -8565,8 +7672,6 @@ tbody tr:hover {
     min-height: 72px !important;
     height: 72px !important;
     padding: 10px 86px 10px 18px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.96)) !important;
   }
 
   .workspace-shell .area-topbar-brand {
@@ -8574,12 +7679,7 @@ tbody tr:hover {
     width: min(100%, 220px) !important;
     max-width: calc(100vw - 128px) !important;
     height: 52px !important;
-    padding: 6px 12px !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
     border-radius: 18px !important;
-    background:
-      linear-gradient(135deg, rgba(204, 43, 43, 0.12), transparent 48%),
-      rgba(255, 255, 255, 0.045) !important;
   }
 
   .workspace-shell .area-topbar-brand .brand-mark {
@@ -8614,7 +7714,6 @@ tbody tr:hover {
   }
 
   .workspace-shell .workspace-content {
-    padding: 16px 14px 32px !important;
     background:
       radial-gradient(circle at 18% 0, rgba(204, 43, 43, 0.16), transparent 260px),
       rgba(0, 0, 0, 1) !important;
@@ -8623,7 +7722,6 @@ tbody tr:hover {
 
   .workspace-shell .area-dashboard {
     padding-top: 0 !important;
-    gap: 16px !important;
   }
 
   .workspace-shell .area-card-body strong,
@@ -8676,7 +7774,6 @@ tbody tr:hover {
     width: min(100%, 224px) !important;
     height: 46px !important;
     gap: 10px !important;
-    padding: 5px 13px 5px 9px !important;
     border-radius: 16px !important;
   }
 
@@ -8734,18 +7831,6 @@ tbody tr:hover {
 
   .workspace-shell .app-sidebar {
     top: 64px !important;
-  }
-
-  .workspace-shell .workspace-content {
-    padding: 12px 12px 30px !important;
-  }
-
-  .workspace-shell .area-dashboard {
-    gap: 14px !important;
-  }
-
-  .workspace-shell .tool-grid {
-    gap: 12px !important;
   }
 
   .workspace-shell .tool-button svg:last-child {
@@ -8865,28 +7950,18 @@ tbody tr:hover {
 .workspace-shell .census-ring {
   position: relative !important;
   display: grid !important;
-  width: min(250px, 72vw) !important;
-  aspect-ratio: 1 !important;
-  margin: 22px auto 12px !important;
   place-items: center !important;
   border-radius: 50% !important;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 58%),
-    rgba(255, 255, 255, 0.02) !important;
-  box-shadow: 0 22px 44px #08080a !important;
 }
 
 .workspace-shell .census-ring svg {
   position: absolute !important;
   inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
   overflow: visible !important;
   pointer-events: none !important;
 }
 
 .workspace-shell .census-ring path {
-  filter: drop-shadow(0 8px 10px #08080a) !important;
   outline: none !important;
   pointer-events: none !important;
   transition: stroke-width 0.18s ease, filter 0.18s ease, opacity 0.18s ease !important;
@@ -8900,8 +7975,6 @@ tbody tr:hover {
 
 .workspace-shell .census-ring-track {
   fill: none !important;
-  stroke: rgba(255, 255, 255, 0.08) !important;
-  stroke-width: 28 !important;
   pointer-events: none !important;
 }
 
@@ -8909,17 +7982,10 @@ tbody tr:hover {
   position: relative !important;
   z-index: 1 !important;
   display: grid !important;
-  width: 128px !important;
-  height: 128px !important;
   place-items: center !important;
   align-content: center !important;
-  gap: 6px !important;
-  border: 3px solid rgba(255, 255, 255, 0.86) !important;
   border-radius: 50% !important;
-  color: rgba(0, 0, 0, 1) !important;
-  background: rgba(255, 255, 255, 0.967) !important;
   text-align: center !important;
-  box-shadow: 0 18px 30px #08080a !important;
   pointer-events: none !important;
 }
 
@@ -8959,38 +8025,14 @@ tbody tr:hover {
   left: 0 !important;
 }
 
-.workspace-shell .census-ring small {
-  color: rgba(0, 0, 0, 0.56) !important;
-  font-size: 0.54rem !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-}
-
 .workspace-shell .dashboard-link-row {
   display: flex !important;
   flex-wrap: wrap !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  margin-top: 12px !important;
 }
 
 .workspace-shell .dashboard-link-row button,
 .workspace-shell .dashboard-panel-link {
-  min-height: 34px !important;
-  border: 1px solid rgba(204, 43, 43, 0.34) !important;
-  border-radius: 999px !important;
-  color: #ffffff !important;
-  background: rgba(204, 43, 43, 0.12) !important;
-  font-size: 0.64rem !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
   cursor: pointer !important;
-}
-
-.workspace-shell .dashboard-link-row button {
-  padding: 0 12px !important;
 }
 
 .workspace-shell .dashboard-panel-link {
@@ -8999,14 +8041,6 @@ tbody tr:hover {
   justify-content: center !important;
   width: max-content !important;
   max-width: 100% !important;
-  margin-top: 12px !important;
-  padding: 0 14px !important;
-}
-
-.workspace-shell .dashboard-link-row button:hover,
-.workspace-shell .dashboard-panel-link:hover {
-  border-color: rgba(204, 43, 43, 0.72) !important;
-  background: rgba(204, 43, 43, 0.22) !important;
 }
 
 .workspace-shell .area-contact-table button:hover,
@@ -9015,21 +8049,9 @@ tbody tr:hover {
   background: rgba(204, 43, 43, 0.1) !important;
 }
 
-@media (max-width: 760px) {
-  .workspace-shell .census-ring {
-    width: min(292px, 82vw) !important;
-  }
-
-  .workspace-shell .census-ring > div {
-    width: 118px !important;
-    height: 118px !important;
-  }
-}
-
 @media (max-width: 420px) {
   .workspace-shell .area-topbar-brand {
     width: 178px !important;
-    max-width: calc(100vw - 116px) !important;
   }
 
   .workspace-shell .area-brand-copy strong {
@@ -9075,12 +8097,8 @@ tbody tr:hover {
   min-height: 76px !important;
   padding: 12px clamp(18px, 3vw, 38px) !important;
   border: 0 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 0 !important;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.97), rgba(0, 0, 0, 0.97)) !important;
   box-shadow: 0 18px 44px #08080a !important;
-  backdrop-filter: blur(18px) !important;
   margin-bottom: 0 !important;
 }
 }
@@ -9098,13 +8116,8 @@ tbody tr:hover {
   max-width: min(320px, calc(100vw - 132px)) !important;
   height: 52px !important;
   gap: 12px !important;
-  padding: 6px 16px 6px 10px !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   border-radius: 18px !important;
   color: #ffffff !important;
-  background:
-    linear-gradient(135deg, rgba(204, 43, 43, 0.14), transparent 52%),
-    rgba(255, 255, 255, 0.045) !important;
 }
 
 .workspace-shell .area-topbar-brand .brand-mark {
@@ -9206,14 +8219,9 @@ tbody tr:hover {
   display: none !important;
 }
 
-@media (max-width: 1024px) {
-}
-
 .workspace-shell .workspace-content {
   width: 100% !important;
   max-width: none !important;
-  min-height: calc(100vh - 142px) !important;
-  padding: 20px clamp(18px, 4vw, 72px) 52px !important;
   background:
     radial-gradient(circle at 16% 0, rgba(204, 43, 43, 0.18), transparent 320px),
     rgba(0, 0, 0, 1) !important;
@@ -9238,13 +8246,6 @@ tbody tr:hover {
 }
 
 .workspace-shell .area-dashboard {
-  display: grid !important;
-  grid-template-columns: minmax(320px, 0.95fr) minmax(420px, 1.1fr) minmax(320px, 0.95fr) !important;
-  grid-template-areas:
-    "news objectives recensus"
-    "agenda agenda recensus" !important;
-  align-items: start !important;
-  gap: 18px !important;
   padding-top: 0 !important;
 }
 
@@ -9262,27 +8263,11 @@ tbody tr:hover {
   color: rgba(0, 0, 0, 1) !important;
 }
 
-@media (max-width: 1180px) {
-  .workspace-shell .area-dashboard {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    grid-template-areas:
-      "news objectives"
-      "agenda agenda"
-      "recensus recensus" !important;
-  }
-}
-
 @media (max-width: 760px) {
-  .workspace-shell .area-topbar {
-    height: 64px !important;
-    min-height: 64px !important;
-    padding: 9px 82px 9px 14px !important;
-  }
 
   .workspace-shell .area-topbar-brand {
     height: 46px !important;
     max-width: calc(100vw - 116px) !important;
-    padding: 5px 13px 5px 9px !important;
     border-radius: 16px !important;
   }
 
@@ -9302,9 +8287,6 @@ tbody tr:hover {
   }
 
   .workspace-shell .area-topbar-logout {
-    position: absolute !important;
-    top: 12px !important;
-    right: 14px !important;
     height: 40px !important;
     min-height: 40px !important;
     min-width: 62px !important;
@@ -9318,29 +8300,9 @@ tbody tr:hover {
   .workspace-shell .app-sidebar {
     top: auto !important;
   }
-
-  .workspace-shell .workspace-content {
-    min-height: calc(100vh - 126px) !important;
-    padding: 12px 12px 30px !important;
-  }
-
-  .workspace-shell .area-dashboard {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas:
-      "news"
-      "objectives"
-      "recensus"
-      "agenda"
-      "nominativi" !important;
-    gap: 14px !important;
-  }
 }
 
 /* Program shortcuts remain separate from CRM navigation. */
-
-@media (max-width: 1024px) {
-/* Compact module navigation; labels appear on hover and keyboard focus. */
-}
 
 /* Documenti legali (privacy, termini, note legali) */
 .legal-page {
@@ -9519,15 +8481,7 @@ tbody tr:hover {
   gap: 9px !important;
   height: 44px !important;
   padding: 0 10px 0 13px !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 14px !important;
   color: rgba(255, 255, 255, 0.586) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-}
-
-.workspace-shell .global-search-input:focus-within {
-  border-color: rgba(204, 43, 43, 0.55) !important;
-  background: rgba(255, 255, 255, 0.09) !important;
 }
 
 .workspace-shell .global-search-input input {
@@ -9711,21 +8665,7 @@ tbody tr:hover {
 }
 
 .workspace-shell .module-filter-chip {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
   width: max-content !important;
-  min-height: 30px !important;
-  margin-top: 10px !important;
-  padding: 0 12px !important;
-  border: 1px solid rgba(204, 43, 43, 0.42) !important;
-  border-radius: 999px !important;
-  color: #ffffff !important;
-  background: rgba(204, 43, 43, 0.16) !important;
-  font-size: 0.62rem !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.05em !important;
-  text-transform: uppercase !important;
   cursor: pointer !important;
 }
 
@@ -9753,21 +8693,12 @@ tbody tr:hover {
 
 @media (max-width: 760px) {
   .workspace-shell .area-topbar {
-    flex-wrap: wrap !important;
-    height: auto !important;
-    min-height: 64px !important;
-    padding: 9px 14px !important;
     justify-content: flex-start !important;
-    gap: 8px !important;
   }
 
   .workspace-shell .area-topbar-brand {
     order: 0 !important;
     margin-right: auto !important;
-  }
-
-  .workspace-shell .area-topbar-logout {
-    order: 1 !important;
   }
 
   .workspace-shell .global-search {
@@ -10219,7 +9150,6 @@ tbody tr:hover {
    Dashboard: un solo riquadro "Da ricontattare"
    ------------------------------------------------------------------ */
 .workspace-shell .area-card-recall {
-  grid-area: recensus !important;
   display: flex !important;
   flex-direction: column !important;
   min-height: 420px !important;
@@ -10250,16 +9180,6 @@ tbody tr:hover {
   text-align: left;
 }
 
-.area-recall-head {
-  padding: 6px 4px 9px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.488);
-  font-size: 0.61rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .area-recall-list button {
   width: 100%;
   padding: 9px 4px;
@@ -10282,29 +9202,10 @@ tbody tr:hover {
 
 .area-recall-list strong {
   color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 760;
-}
-
-.area-recall-list small {
-  color: rgba(255, 255, 255, 0.43);
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.area-recall-list b {
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 640;
 }
 
 .area-recall-list em {
-  color: rgba(255, 255, 255, 0.586);
-  font-size: 0.72rem;
   font-style: normal;
-  line-height: 1.35;
 }
 
 @media (max-width: 520px) {
@@ -10316,17 +9217,6 @@ tbody tr:hover {
   .area-recall-head span:last-child,
   .area-recall-list em {
     display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .workspace-shell .area-dashboard {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas:
-      "news"
-      "objectives"
-      "agenda"
-      "recensus" !important;
   }
 }
 
@@ -10353,6 +9243,3 @@ tbody tr:hover {
 
 /* Le schede della dashboard si fermavano alla loro altezza naturale e
    lasciavano un vuoto sotto la colonna di destra: qui riempiono la loro area. */
-.workspace-shell .area-dashboard {
-  align-items: stretch !important;
-}

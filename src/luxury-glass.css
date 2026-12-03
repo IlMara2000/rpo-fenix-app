@@ -26,7 +26,8 @@
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-highlight: rgba(255, 255, 255, 0.22);
   --glass-blur: blur(22px) saturate(150%);
-  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  /* Un solo carattere in tutta l'app: niente famiglie display separate. */
+  --font-display: Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* ---- Fondali: luce calda d'ambiente invece di nero piatto ----
@@ -134,7 +135,7 @@
   pointer-events: none;
 }
 
-/* ---- Tipografia da display: serif elegante sui titoli grandi ---- */
+/* ---- Titoli grandi: stesso carattere sans del resto dell'app ---- */
 .hero-copy h1,
 .section-heading h2,
 .process-copy h2,
