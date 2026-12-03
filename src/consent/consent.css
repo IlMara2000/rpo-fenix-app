@@ -153,6 +153,7 @@ body:has(.fcb-page) {
   font-size: 0.86rem;
 }
 .fcb-table code {
+  font-family: inherit;
   overflow-wrap: anywhere;
 }
 .fcb-note {
