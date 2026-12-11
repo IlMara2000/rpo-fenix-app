@@ -21,7 +21,47 @@ const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 const ITALY_CENTER: [number, number] = [12.5, 42.5];
 const ITALY_ZOOM = 5.2;
 
+/** Formati dati supportati per dati catastali/mappa RealMaps */
+export type CadastralFields = {
+  sheet?: string;   // Foglio catastale
+  parcel?: string;  // Particella
+  subaltern?: string; // Subalterno
+  // Campo opzionale per RealMaps-specific data
+  realMapId?: string;
+};
+
 export type PlacedCoordinates = { id: string; lat: number; lng: number };
+
+// Campo opzionale: valore di fallback quando mancano i dati catastali tradizionali
+function cadastrialFallback(property: MapSourceProperty): string {
+  return "Catasto da inserire";
+}
+
+/** Estrae i campi catastali da una property, supportando entrambi i formati */
+function extractCadastralFields(property: MapSourceProperty): CadastralFields {
+  // Formato tradizionale (già usato nel codice)
+  const traditional = {
+    sheet: property.sheet,
+    parcel: property.parcel,
+    subaltern: property.subaltern,
+  };
+
+  // Formato RealMaps (campi che il portalerealmaps.it potrebbe usare)
+  const realMaps = {
+    sheet: property.realMap?.sheet || property.sheet,
+    parcel: property.realMap?.parcel || property.parcel,
+    subaltern: property.realMap?.subaltern || property.subaltern,
+  };
+
+  // Unisce i due formati, dando priorità a RealMaps se presente
+  const merged: CadastralFields = {
+    sheet: realMaps.sheet ?? traditional.sheet,
+    parcel: realMaps.parcel ?? traditional.parcel,
+    subaltern: realMaps.subaltern ?? traditional.subaltern,
+  };
+
+  return merged;
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -89,13 +129,30 @@ export function PropertyMap({
     [onCoordinatesChange],
   );
 
+  // Normalizza la property: supporta sia formato tradizionale che RealMaps
+  const normalized = useMemo(() =>
+    properties.map((prop) => {
+      const cadFields = extractCadastralFields(prop);
+      return {
+        ...prop,
+        // Aggiunge i campi estratti per l'uso nei template sottostanti
+        sheet: cadFields.sheet,
+        parcel: cadFields.parcel,
+        subaltern: cadFields.subaltern,
+        // Mantiene realMap per eventuale uso futuro
+        realMap: prop.realMap,
+      };
+    }),
+    [properties],
+  );
+
   const enriched = useMemo(
     () =>
-      properties.map((property) => {
+      normalized.map((property) => {
         const placed = coordinatesOf(property) ?? legacyCoordinates[property.id] ?? null;
         return { ...property, ...(placed ?? {}) };
       }),
-    [properties, legacyCoordinates],
+    [normalized, legacyCoordinates],
   );
   const { markers, missing } = useMemo(() => splitMappable(enriched), [enriched]);
 
