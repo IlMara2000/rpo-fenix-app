@@ -1843,13 +1843,11 @@ a.access-card {
   gap: 3px;
 }
 
-.login-brand strong,
 .app-brand strong {
   font-size: 0.95rem;
   font-weight: 850;
 }
 
-.login-brand small,
 .app-brand small {
   color: var(--muted);
   font-size: 0.62rem;
