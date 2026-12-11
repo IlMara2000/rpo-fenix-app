@@ -1816,6 +1816,27 @@ a.access-card {
   border-radius: 18px;
 }
 
+/* Logo in testata alla card: occupa tutta la larghezza utile, sta sulla
+   stessa linea del titolo e lascia respiro ai campi sottostanti. */
+/* La testata del logo non deve allontanare i campi: riga più stretta della colonna. */
+.login-panel {
+  row-gap: clamp(16px, 2.6vh, 28px);
+}
+
+.login-brand-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding-bottom: clamp(14px, 2vh, 22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.login-brand-row .fenix-official-logo {
+  width: min(176px, 55vw);
+  height: auto;
+}
+
 .login-brand > span:last-child,
 .app-brand span {
   display: grid;
@@ -3331,6 +3352,10 @@ td {
   .login-panel {
     padding: 20px;
     border-radius: 24px;
+  }
+
+  .login-brand-row .fenix-official-logo {
+    width: min(150px, 62vw);
   }
 
   .login-copy h1 {

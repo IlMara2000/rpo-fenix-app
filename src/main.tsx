@@ -2347,14 +2347,10 @@ function LoginScreen({
         Torna al sito
       </button>}
       <section className="login-panel" aria-label="Accesso Fenix Suite">
+        <div className="login-brand-row">
+          <BrandMark />
+        </div>
         <div className="login-copy">
-          <div className="login-brand">
-            <BrandMark />
-            <span>
-              <strong>Fenix Suite</strong>
-              <small>Area interna gestionale</small>
-            </span>
-          </div>
           <span className="system-label">Accesso riservato</span>
           <h1>Entra nel gestionale operativo.</h1>
           <p>
