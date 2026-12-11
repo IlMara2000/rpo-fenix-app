@@ -47,6 +47,7 @@ export const pagePaths: Record<string, string> = {
     "locazioni-nuova": "/locazioni/nuova",
     "locazioni-incassi": "/locazioni/incassi",
     "obiettivi-elenco": "/obiettivi",
+    "confronto-elenco": "/recensioni",
     "account-ruoli": "/account/ruoli",
     "utilita-preferenze": "/preferenze",
     "utilita-backup": "/utilita/copie-sicurezza",

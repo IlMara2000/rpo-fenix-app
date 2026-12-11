@@ -35,6 +35,7 @@ import {
 import { portalExport } from "./crm/portalExport";
 import { PortalMatrixPanel } from "./crm/PortalMatrixPanel";
 import { pageForPath } from "./crm/routes";
+import { isModuleOpenToRole, isPageOpenToRole } from "./crm/access";
 import { ConsentProvider } from "./consent/ConsentProvider";
 import { CookiePage } from "./consent/CookiePage";
 import { CookieSettingsLink } from "./consent/CookieSettingsLink";
@@ -42,7 +43,7 @@ import { LEGAL_ENTITY, LegalPage, legalDocumentFor } from "./legal";
 import { privateStorage, setStorageOwner, clearPrivateStorage } from "./lib/privateStorage";
 import { isCaptchaEnabled, mountCaptcha, readCaptchaToken, resetCaptcha } from "./lib/captcha";
 import { isRecoveryGrantActive, recoveryGrantMs } from "./lib/recoveryGrant";
-import { StrictMode, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { StrictMode, Suspense, lazy, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { createRoot, type Root } from "react-dom/client";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -110,12 +111,12 @@ import "./styles.css";
 import "./presentation.css";
 import "./workspace.css";
 import "./luxury-glass.css";
-import { PlanimetrieTool } from "./PlanimetrieTool";
-import { RpoTool } from "./RpoTool";
+const PlanimetrieTool = lazy(() => import("./PlanimetrieTool").then((m) => ({ default: m.PlanimetrieTool })));
+const RpoTool = lazy(() => import("./RpoTool").then((m) => ({ default: m.RpoTool })));
+const TelefonistaTool = lazy(() => import("./TelefonistaTool").then((m) => ({ default: m.TelefonistaTool })));
+const PwsTool = lazy(() => import("./PwsTool").then((m) => ({ default: m.PwsTool })));
 import { rendersForGuest, requiresSession } from "./routePolicy";
 import { SessionProvider } from "./session";
-import { TelefonistaTool } from "./TelefonistaTool";
-import { PwsTool } from "./PwsTool";
 import {
   AcquisitionView,
   DealsView,
@@ -126,6 +127,7 @@ import {
 } from "./crm/operationsViews";
 import { backfillDealCommissions, migrateOperationsData } from "./crm/operations";
 import { Area159ImportPanel } from "./crm/Area159ImportPanel";
+import { MarketFeedbackView } from "./crm/MarketFeedbackView";
 import { applyArea159Import, importSnapshot, previewArea159Import } from "./crm/area159Import";
 import {
   InformationArchivePanel,
@@ -178,6 +180,7 @@ type ModuleKey =
   | "trattative"
   | "locazioni"
   | "obiettivi"
+  | "confronto"
   | "utilita"
   | "impostazioni";
 
@@ -444,6 +447,12 @@ const modules: ModuleItem[] = [
     Icon: Target,
   },
   {
+    key: "confronto",
+    label: "Recensioni",
+    description: "Problemi segnalati sui gestionali immobiliari e come Fenix li risolve.",
+    Icon: MessageSquareText,
+  },
+  {
     key: "utilita",
     label: "Account",
     description: "Utenti, ruoli, permessi e orari di accesso.",
@@ -462,7 +471,7 @@ const navigationModuleKeys: ModuleKey[] = [
   "censimento", "immobili", "proprietari", "nominativi",
   "acquisizione", "trattative", "locazioni", "richieste",
   "pubblicita", "contattiPubblicita",
-  "obiettivi", "utilita", "impostazioni",
+  "obiettivi", "confronto", "utilita", "impostazioni",
 ];
 
 /** Gruppi di navigazione: rendono leggibile dove sta ogni funzione. */
@@ -490,7 +499,7 @@ const moduleGroups: { title: string; hint: string; keys: ModuleKey[] }[] = [
   {
     title: "Sistema",
     hint: "Numeri, utenti e regole",
-    keys: ["obiettivi", "utilita", "impostazioni"],
+    keys: ["obiettivi", "confronto", "utilita", "impostazioni"],
   },
 ];
 const modulePages: Record<ModuleKey, ModulePage[]> = {
@@ -768,6 +777,14 @@ const modulePages: Record<ModuleKey, ModulePage[]> = {
       Icon: Target,
     },
   ],
+  confronto: [
+    {
+      key: "confronto-elenco",
+      label: "Recensioni",
+      description: "Problemi segnalati sui gestionali immobiliari e come Fenix li risolve.",
+      Icon: MessageSquareText,
+    },
+  ],
   utilita: [
     {
       key: "account-ruoli",
@@ -1043,35 +1060,14 @@ function canUseDeveloperTools(user: SessionUser) {
   return hasOwnerOverride(user) || user.role === "TITOLARE" || user.role === "SVILUPPATORE";
 }
 
-function canAccessUtilityPage(user: SessionUser, pageKey: string) {
-  if (hasOwnerOverride(user) || user.role === "TITOLARE") {
-    return true;
-  }
-
-  return pageKey === "account-ruoli" && (canManageAccounts(user) || canUseDeveloperTools(user));
-}
-
-function canAccessModule(user: SessionUser, moduleKey: ModuleKey) {
-  if (moduleKey === "utilita") {
-    return canManageAccounts(user) || canUseDeveloperTools(user);
-  }
-
-  if (moduleKey === "impostazioni") {
-    return hasOwnerOverride(user) || user.role === "TITOLARE" || user.role === "SVILUPPATORE";
-  }
-
-  return true;
-}
-
 function getVisibleModules(user: SessionUser) {
-  return modules.filter((module) => canAccessModule(user, module.key));
+  return modules.filter((module) => isModuleOpenToRole(user.role, module.key));
 }
 
 function getVisibleModulePages(moduleKey: ModuleKey, user: SessionUser) {
-  const pages = modulePages[moduleKey];
-  return moduleKey === "utilita"
-    ? pages.filter((page) => canAccessUtilityPage(user, page.key))
-    : pages;
+  return modulePages[moduleKey].filter((page) =>
+    isPageOpenToRole(user.role, moduleKey, page.key),
+  );
 }
 
 function getAssignableRoles(user: SessionUser) {
@@ -1484,11 +1480,19 @@ function AppRouter() {
   if (/^\/imposta-password\/?$/i.test(path)) return <ResetPasswordScreen navigate={navigate} />;
 
   let content: ReactNode = <CrmApp />;
-  if (/^\/pws(?:\/|$)/i.test(path)) content = <PwsTool onNavigate={navigate} />;
-  else if (/^\/planimetrie(?:\/|$)/.test(path)) content = <PlanimetrieTool onNavigate={navigate} />;
-  else if (/^\/rpo(?:\/|$)/.test(path)) content = <RpoTool onNavigate={navigate} />;
-  else if (/^\/telefonista(?:\/|$)/.test(path)) content = <TelefonistaTool onNavigate={navigate} />;
+  if (/^\/pws(?:\/|$)/i.test(path)) content = <Suspense fallback={<ToolLoading />}><PwsTool onNavigate={navigate} /></Suspense>;
+  else if (/^\/planimetrie(?:\/|$)/.test(path)) content = <Suspense fallback={<ToolLoading />}><PlanimetrieTool onNavigate={navigate} /></Suspense>;
+  else if (/^\/rpo(?:\/|$)/.test(path)) content = <Suspense fallback={<ToolLoading />}><RpoTool onNavigate={navigate} /></Suspense>;
+  else if (/^\/telefonista(?:\/|$)/.test(path)) content = <Suspense fallback={<ToolLoading />}><TelefonistaTool onNavigate={navigate} /></Suspense>;
   return <AuthBoundary path={path} navigate={navigate}>{content}</AuthBoundary>;
+}
+
+function ToolLoading() {
+  return (
+    <div className="tool-loading" role="status" aria-live="polite">
+      <span>Caricamento modulo…</span>
+    </div>
+  );
 }
 
 function CrmApp() {
@@ -2652,6 +2656,7 @@ function Workspace({
     localStorage.setItem("fenix-suite-active-module", moduleKey);
     localStorage.setItem("fenix-suite-active-page", page.key);
     writeWorkspaceRoute(moduleKey, page.key);
+    window.scrollTo({ top: 0, behavior: "auto" });
     setNotice(`${module?.label ?? "Modulo"} / ${page.label}: pronto.`);
   }
 
@@ -2732,6 +2737,7 @@ function Workspace({
                       localStorage.setItem("fenix-suite-active-module", safeActiveModule);
                       localStorage.setItem("fenix-suite-active-page", key);
                       writeWorkspaceRoute(safeActiveModule, key);
+                      window.scrollTo({ top: 0, behavior: "auto" });
                       setNotice(`${currentModule.label} / ${label}: pronto.`);
                     }}
                   >
@@ -3298,6 +3304,15 @@ function ModuleView({
   if (moduleKey === "obiettivi") {
     return <GoalsView query={query} data={data} onCommit={onCommit} />;
   }
+  if (moduleKey === "confronto") {
+    return (
+      <MarketFeedbackView
+        onOpenModule={(moduleKey, targetPage) =>
+          onOpenModule(moduleKey as ModuleKey, targetPage)
+        }
+      />
+    );
+  }
   if (moduleKey === "utilita") {
     if (pageKey === "account-ruoli") {
       return (
@@ -3318,7 +3333,7 @@ function ModuleView({
     if (pageKey.startsWith("impostazioni-")) {
       return <SettingsView pageKey={pageKey} query={query} onCommit={onCommit} />;
     }
-    return <UtilitiesView pageKey={pageKey} query={query} data={data} onCommit={onCommit} onAction={onAction} />;
+    return <UtilitiesView pageKey={pageKey} query={query} data={data} onCommit={onCommit} onAction={onAction} currentUser={currentUser} />;
   }
   if (moduleKey === "impostazioni") {
     if (pageKey === "impostazioni-sedi") {
@@ -5765,12 +5780,14 @@ function UtilitiesView({
   data,
   onCommit,
   onAction,
+  currentUser,
 }: {
   pageKey: string;
   query: string;
   data: CrmData;
   onCommit: CrmCommit;
   onAction: (message: string) => void;
+  currentUser: SessionUser;
 }) {
   const logRows = useFilteredRows(data.activityLog, query, (item) => item);
   const archiveRecords = useMemo<ArchiveCandidate[]>(() => {
@@ -5900,6 +5917,30 @@ function UtilitiesView({
           <ToolButton label="Log attivita" Icon={ClipboardCheck} onClick={() => onAction(`${data.activityLog.length} operazioni presenti nello storico locale.`)} />
         </div>
       </Panel>
+      {pageKey === "utilita-preferenze" ? (
+        <Panel className="span-6" title="Sicurezza accesso">
+          <div className="tool-grid">
+            <ToolButton
+              label="Cambia password"
+              Icon={KeyRound}
+              onClick={async () => {
+                if (!supabase) {
+                  onAction("Cambio password non disponibile: l'accesso locale non usa Supabase.");
+                  return;
+                }
+                const { error } = await supabase.auth.resetPasswordForEmail(currentUser.email.toLowerCase(), {
+                  redirectTo: `${window.location.origin}/imposta-password`,
+                });
+                onAction(
+                  error
+                    ? italianAuthMessage(error.message)
+                    : `Link per cambiare password inviato a ${currentUser.email}.`,
+                );
+              }}
+            />
+          </div>
+        </Panel>
+      ) : null}
       <Panel className="span-12" title="Procedure rapide">
         <Checklist
           items={
