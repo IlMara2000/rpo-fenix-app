@@ -1838,7 +1838,6 @@ a.access-card {
   height: auto;
 }
 
-.login-brand > span:last-child,
 .app-brand span {
   display: grid;
   gap: 3px;
