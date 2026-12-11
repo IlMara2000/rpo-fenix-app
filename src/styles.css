@@ -1827,6 +1827,7 @@ a.access-card {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 42px;
   padding-bottom: clamp(14px, 2vh, 22px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
