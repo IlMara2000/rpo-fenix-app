@@ -7,14 +7,6 @@ export interface MapSourceProperty {
   subaltern?: string;
   lat?: number;
   lng?: number;
-  // Dati opzionali per RealMaps integration
-  realMap?: {
-    sheet?: string;
-    parcel?: string;
-    subaltern?: string;
-    // Altri campi RealMaps-specific
-    [key: string]: unknown;
-  };
 }
 
 export interface MapMarker {
