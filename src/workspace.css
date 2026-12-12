@@ -215,7 +215,7 @@
 .workspace-shell .property-map-canvas.is-placing, .workspace-shell .property-map-canvas.is-placing .maplibregl-canvas { cursor: crosshair; }
 .workspace-shell .property-map-hint { margin: 0; font-size: 12px; color: #ff6b6b; }
 .workspace-shell .maplibregl-ctrl-attrib { font-size: 10px; }
-.workspace-shell .maplibregl-popup-content { font: inherit; font-size: 12px; padding: 8px 10px; }
+.workspace-shell .maplibregl-popup-content { font: inherit; font-size: 12px; padding: 8px 10px; color: #1a1a1a; background: #ffffff; }
 .workspace-shell .maplibregl-ctrl-group button { min-height: 0; }
 
 /* Su finestre strette la barra in alto aveva un'altezza fissa: ricerca e
