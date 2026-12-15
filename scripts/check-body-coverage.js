@@ -35,6 +35,24 @@ import { existsSync } from "node:fs";
 
 const ROUTES = ["/suite", "/crm#start/start-dashboard"];
 const BROWSERLESS_ENDPOINT_DEFAULT = "wss://production-sfo.browserless.io";
+
+function browserlessUrl(token) {
+  const raw = String(process.env.BROWSERLESS_ENDPOINT || "").trim() || BROWSERLESS_ENDPOINT_DEFAULT;
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error("BROWSERLESS_ENDPOINT non è un indirizzo valido.");
+  }
+  url.searchParams.set("token", token);
+  return url;
+}
+
+function redactToken(message, token) {
+  return token
+    ? message.split(encodeURIComponent(token)).join("***").split(token).join("***")
+    : message;
+}
 const SHELL_SELECTORS = [
   ".workspace-shell",
   ".suite-selector-shell",
@@ -254,9 +272,9 @@ async function main() {
   let browser;
   let browserLabel;
   if (token) {
-    const endpoint = String(process.env.BROWSERLESS_ENDPOINT || BROWSERLESS_ENDPOINT_DEFAULT).trim();
-    browser = await chromium.connectOverCDP(`${endpoint}?token=${encodeURIComponent(token)}`);
-    browserLabel = `Browserless (${endpoint})`;
+    const endpoint = browserlessUrl(token);
+    browser = await chromium.connectOverCDP(endpoint.href);
+    browserLabel = `Browserless (${endpoint.href.replace(/[?#].*$/, "")})`;
   } else {
     browserLabel = findBrowser(options.browser);
     browser = await chromium.launch({ executablePath: browserLabel, headless: true });
@@ -269,7 +287,6 @@ async function main() {
     const page = await context.newPage();
     await page.setViewportSize({ width: 1280, height: 860 });
     const scratchPage = await context.newPage();
-    await scratchPage.goto("about:blank");
 
     loginInfo = await login(page, options.baseUrl, email, password);
     if (loginInfo.ok) {
@@ -277,9 +294,8 @@ async function main() {
         results.push(await measureRoute(page, scratchPage, options.baseUrl, route));
       }
     }
-    await context.close();
   } finally {
-    await browser.close();
+    await browser.close().catch(() => {});
   }
 
   const covered = results.filter((item) => item.diff === 0 && !item.loggedOut);
@@ -323,6 +339,6 @@ async function main() {
 main().catch((error) => {
   const message = error instanceof Error ? error.message : String(error);
   const token = String(process.env.BROWSERLESS_TOKEN || "").trim();
-  console.error(`Errore: ${token ? message.split(token).join("***") : message}`);
+  console.error(`Errore: ${redactToken(message, token)}`);
   process.exitCode = 1;
 });

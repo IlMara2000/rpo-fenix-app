@@ -23,10 +23,11 @@ Apre `https://example.com/` in un browser Browserless e stampa il titolo:
 node scripts/browserless-example.js
 ```
 
-Variabili facoltative:
+Variabile facoltativa (uguale per entrambi gli script):
 
 - `BROWSERLESS_ENDPOINT`: endpoint da usare (default `wss://production-sfo.browserless.io`,
-  per l'Europa `wss://production-ams.browserless.io`).
+  per l'Europa `wss://production-ams.browserless.io`). Può avere un percorso o parametri
+  (per esempio `/chromium`); lo script aggiunge `token` da solo e non lo stampa.
 
 ## `scripts/check-body-coverage.js`
 
