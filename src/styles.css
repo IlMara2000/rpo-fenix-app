@@ -3,20 +3,7 @@
   font-family:
     Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
---bg: rgba(20, 20, 20, 1);
-  --bg-red: #7f1d1d;
-  --surface: rgba(0, 0, 0, 0.86);
-  --surface-strong: rgba(0, 0, 0, 0.94);
-  --surface-soft: rgba(255, 255, 255, 0.055);
-  --line: rgba(255, 255, 255, 0.12);
-  --line-red: rgba(204, 43, 43, 0.34);
-  --text: rgba(255, 255, 255, 0.976);
-  --muted: rgba(255, 255, 255, 0.714);
-  --muted-2: rgba(255, 255, 255, 0.52);
-  --red: #cc2b2b;
-  --red-dark: #7f1d1d;
-  --red-soft: rgba(204, 43, 43, 0.12);
-  --shadow: 0 1px 2px #08080a, 0 8px 24px #08080a;
+  /* Palette e superfici: unica fonte in glass.css. */
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 12px;
@@ -809,9 +796,7 @@ button:disabled {
   padding: 12px 14px 12px 18px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 22px;
-  background: rgba(0, 0, 0, 0.82);
   box-shadow: 0 1px 2px #08080a, 0 8px 24px #08080a;
-  backdrop-filter: blur(18px);
 }
 
 .brand {
@@ -910,15 +895,8 @@ button:disabled {
     transform 180ms ease;
 }
 
-.desktop-nav a:hover,
-.login-link:hover {
-  color: #ffffff;
-  background: rgba(204, 43, 43, 0.12);
-}
-
 .login-link {
   border: 1px solid var(--line-red);
-  background: rgba(0, 0, 0, 0.72);
 }
 
 .hero {
@@ -1566,11 +1544,8 @@ input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   outline: 0;
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
   font-size: 0.96rem;
   letter-spacing: 0;
   line-height: 1.5;
@@ -1591,19 +1566,6 @@ textarea {
   min-height: 142px;
   padding: 15px 16px;
   resize: vertical;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: rgba(0, 0, 0, 1);
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: rgba(204, 43, 43, 0.58);
-  background: rgba(255, 255, 255, 0.075);
-  box-shadow: 0 0 0 4px rgba(204, 43, 43, 0.12);
 }
 
 .privacy-check {
@@ -1669,8 +1631,6 @@ textarea:focus {
   align-items: center;
   justify-content: space-between;
   padding: 28px 0 34px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.5);
   font-size: 0.64rem;
   font-weight: 750;
   letter-spacing: 0.16em;
@@ -1907,7 +1867,6 @@ a.access-card {
   padding: clamp(22px, 3vw, 34px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-lg);
-  background: rgba(0, 0, 0, 0.62);
 }
 
 /* Il riquadro anti-bot resta fuori dal flusso finché non ha qualcosa da mostrare. */
@@ -3481,9 +3440,6 @@ td {
   padding: 0 clamp(28px, 5vw, 58px);
   border: 1px solid rgba(204, 43, 43, 0.42);
   border-radius: 15px;
-  color: #ff6b6b;
-  background: #08080a;
-  box-shadow: 0 1px 2px #08080a, 0 8px 24px #08080a;
   font-size: clamp(0.72rem, 1.4vw, 0.92rem);
   font-weight: 880;
   letter-spacing: 0.42em;
@@ -3525,11 +3481,9 @@ td {
 }
 
 .suite-program-card:hover {
-  border-color: rgba(255, 107, 107, 0.92);
   background:
     radial-gradient(circle at 50% 0%, rgba(204, 43, 43, 0.18), transparent 58%),
     #08080a;
-  box-shadow: 0 28px 90px rgba(127, 29, 29, 0.34);
   transform: translateY(-2px);
 }
 
@@ -3541,8 +3495,6 @@ td {
   margin-bottom: 28px;
   border-radius: 18px;
   color: #ffffff;
-  background: #cc2b2b;
-  box-shadow: 0 18px 42px rgba(204, 43, 43, 0.28);
 }
 
 .suite-program-card strong {
@@ -4897,14 +4849,11 @@ td {
   min-height: 600px;
   place-items: center;
   padding: 28px;
-  background: rgba(255, 255, 255, 0.943);
 }
 
 .plan-render-empty span {
   max-width: 22rem;
-  color: rgba(0, 0, 0, 1);
   font-size: 0.86rem;
-  font-weight: 850;
   letter-spacing: 0.08em;
   line-height: 1.5;
   text-align: center;
@@ -6045,10 +5994,6 @@ td,
 
 @media (max-width: 640px) {
 
-  .workspace-status {
-    display: none;
-  }
-
   .module-heading p {
     display: block;
   }
@@ -6183,17 +6128,10 @@ td,
   display: none;
 }
 
-.workspace-content {
-  color: rgba(255, 255, 255, 0.94);
-  background: rgba(0, 0, 0, 1);
-}
-
 .area-start-content {
   padding-top: 30px;
 }
 
-.area-start-content .workspace-status,
-.area-start-content .module-heading,
 .area-start-content > .submodule-nav {
   display: none;
 }
@@ -6472,7 +6410,6 @@ td,
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   min-height: calc(100vh - 78px);
-  background: rgba(255, 255, 255, 0.929);
 }
 
 .app-sidebar {
@@ -6482,9 +6419,6 @@ td,
   align-self: start;
   height: calc(100vh - 78px);
   overflow-y: auto;
-  color: #ffffff;
-  background: rgba(0, 0, 0, 1);
-  box-shadow: none;
 }
 
 .area-user-card {
@@ -6496,10 +6430,6 @@ td,
   min-height: 116px;
   padding: 14px 18px;
   border: 0;
-  color: rgba(0, 0, 0, 1);
-  background:
-    rgba(0, 0, 0, 0.4),
-    rgba(255, 255, 255, 0.647);
   text-align: left;
 }
 
@@ -6509,8 +6439,6 @@ td,
   height: 48px;
   padding: 9px;
   border-radius: 999px;
-  color: #ffffff;
-  background: rgba(0, 0, 0, 1);
 }
 
 .area-user-card strong,
@@ -6523,14 +6451,12 @@ td,
 }
 
 .area-user-card strong {
-  color: rgba(0, 0, 0, 1);
   font-size: 0.82rem;
   font-weight: 760;
 }
 
 .area-user-card small {
   margin-top: 4px;
-  color: rgba(0, 0, 0, 1);
   font-size: 0.72rem;
   font-weight: 650;
 }
@@ -6539,22 +6465,11 @@ td,
   width: 100%;
   max-width: none;
   margin: 0;
-  color: rgba(0, 0, 0, 1);
-  background: rgba(255, 255, 255, 0.929);
-}
-
-.workspace-status {
-  display: none;
 }
 
 .module-heading {
   grid-template-columns: minmax(0, 1fr) auto;
   min-height: 96px;
-  border: 0;
-  border-radius: 0;
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-  box-shadow: 0 2px 7px #08080a;
 }
 
 .module-heading .system-label {
@@ -6567,11 +6482,6 @@ td,
 
 .area-start-content {
   padding-top: 30px;
-}
-
-.area-start-content .module-heading,
-.area-start-content > .submodule-nav {
-  display: none;
 }
 
 .area-dashboard {
@@ -6653,31 +6563,7 @@ td,
   }
 }
 
-/* CRM RPO-inspired professional redesign */
-:root {
-  --crm-ink: rgba(0, 0, 0, 1);
-  --crm-ink-2: rgba(0, 0, 0, 1);
-  --crm-ink-3: rgba(0, 0, 0, 1);
-  --crm-red: #cc2b2b;
-  --crm-red-dark: #cc2b2b;
-  --crm-red-soft: rgba(204, 43, 43, 0.12);
-  --crm-white: #ffffff;
-  --crm-canvas: rgba(255, 255, 255, 0.967);
-  --crm-card: #ffffff;
-  --crm-line: rgba(255, 255, 255, 0.896);
-  --crm-line-strong: rgba(255, 255, 255, 0.818);
-  --crm-text: rgba(0, 0, 0, 1);
-  --crm-muted: rgba(0, 0, 0, 1);
-  --crm-shadow: 0 18px 45px #08080a;
-  --crm-shadow-soft: 0 8px 22px #08080a;
-}
-
-.workspace-shell,
-.app-main {
-  background:
-    radial-gradient(circle at 18% 0%, rgba(204, 43, 43, 0.16), transparent 31rem),
-    linear-gradient(180deg, #7f1d1d 0, rgba(0, 0, 0, 1) 78px, var(--crm-canvas) 78px);
-}
+/* CRM: pelle scura e base layout vivono in workspace.css e glass.css. */
 
 .area-topbar {
   min-height: 74px;
@@ -6735,14 +6621,13 @@ td,
   background:
     linear-gradient(180deg, rgba(204, 43, 43, 0.22), rgba(204, 43, 43, 0.06));
   box-shadow:
-    inset 0 -3px 0 var(--crm-red),
+    inset 0 -3px 0 var(--red),
     0 12px 26px rgba(204, 43, 43, 0.12);
 }
 
 .area-workspace-frame {
   grid-template-columns: 224px minmax(0, 1fr);
   min-height: calc(100vh - 74px);
-  background: var(--crm-canvas);
 }
 
 .app-sidebar {
@@ -6781,19 +6666,8 @@ td,
 
 /* Layout/stati nav: tutto in workspace.css. */
 
-.workspace-content {
-  color: var(--crm-text);
-  background:
-    linear-gradient(180deg, #ffffff 0, #ffffff 110px, var(--crm-canvas) 110px);
-}
-
 .module-heading {
   min-height: 104px;
-  color: var(--crm-text);
-  background:
-    linear-gradient(90deg, rgba(204, 43, 43, 0.07), transparent 34%),
-    #ffffff;
-  box-shadow: 0 1px 0 #08080a;
 }
 
 .module-action:hover {
@@ -6803,23 +6677,10 @@ td,
 
 .route-summary {
   overflow: hidden;
-  border-top: 3px solid var(--crm-red);
 }
 
 .route-summary > button span {
   font-weight: 780;
-}
-
-.route-summary > button small {
-  color: var(--crm-muted);
-}
-
-.route-summary > div span {
-  border: 1px solid rgba(204, 43, 43, 0.18);
-  border-radius: 999px;
-  color: #7f1d1d;
-  background: var(--crm-red-soft);
-  font-weight: 740;
 }
 
 .workspace-panel,
@@ -6834,18 +6695,10 @@ td,
 .workspace-panel header button,
 .panel-action-label {
   min-height: 34px;
-  border: 1px solid var(--crm-line);
-  border-radius: 8px;
-  color: var(--crm-text);
-  background: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 820;
   transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
 .workspace-panel header button:hover {
-  border-color: rgba(204, 43, 43, 0.36);
-  background: var(--crm-red-soft);
   transform: translateY(-1px);
 }
 
@@ -6855,24 +6708,10 @@ td,
 .account-form select,
 .account-row select {
   min-height: 42px;
-  border: 1px solid var(--crm-line);
   border-radius: 8px;
-  color: var(--crm-text);
-  background: #ffffff;
   font-size: 0.88rem;
   font-weight: 650;
   transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
-}
-
-.quick-form input:focus,
-.quick-form select:focus,
-.account-form input:focus,
-.account-form select:focus,
-.account-row select:focus {
-  border-color: rgba(204, 43, 43, 0.55);
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(204, 43, 43, 0.1);
-  outline: none;
 }
 
 .quick-form button,
@@ -6880,12 +6719,10 @@ td,
 .account-form button {
   min-height: 42px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--crm-red), var(--crm-red-dark));
   font-size: 0.75rem;
   font-weight: 880;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 12px 24px rgba(204, 43, 43, 0.18);
   transition: transform 170ms ease, box-shadow 170ms ease, filter 170ms ease;
 }
 
@@ -6893,7 +6730,6 @@ td,
 .tool-button:hover,
 .account-form button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 16px 30px rgba(204, 43, 43, 0.24);
   filter: saturate(1.05);
 }
 
@@ -6905,74 +6741,23 @@ td,
   stroke-width: 2.25;
 }
 
-table {
-  color: var(--crm-text);
-}
-
-th {
-  color: var(--crm-muted);
-  background: rgba(255, 255, 255, 0.98);
-  font-size: 0.68rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-td {
-  color: var(--crm-text);
-  border-top: 1px solid rgba(255, 255, 255, 0.945);
-  font-size: 0.86rem;
-}
-
 tbody tr {
   transition: background 150ms ease, transform 150ms ease;
 }
 
-tbody tr:hover {
-  background: #ff6b6b;
-}
-
 .row-actions button {
-  background: var(--crm-ink-3);
   font-weight: 820;
   transition: background 160ms ease, transform 160ms ease;
 }
 
 .row-actions button:hover {
-  background: var(--crm-red);
   transform: translateY(-1px);
-}
-
-.kpi-card,
-.pipeline > div,
-.month-board article,
-.compact-list > div,
-.scope-strip span,
-.census-phase-grid article {
-  border-color: var(--crm-line);
-  background: linear-gradient(180deg, #ffffff, #ffffff);
-  box-shadow: 0 8px 18px #08080a;
-}
-
-.kpi-card strong,
-.pipeline strong,
-.month-board strong {
-  color: var(--crm-text);
 }
 
 .kpi-card svg,
 .scope-strip svg,
 .empty-state svg {
-  color: var(--crm-red);
-}
-
-.area-start-content {
-  background: var(--crm-canvas);
-}
-
-.area-start-content .workspace-panel,
-.area-start-content .area-card {
-  border-radius: 10px;
+  color: var(--red);
 }
 
 @media (max-width: 1320px) {
@@ -7022,11 +6807,9 @@ tbody tr:hover {
   }
 
 
-
-  .workspace-content {
-    background: var(--crm-canvas);
-  }
 }
+
+
 
 /* CRM definitive login-aligned layout override */
 .workspace-shell {
@@ -7180,46 +6963,12 @@ tbody tr:hover {
 
 .workspace-content {
   overflow: auto;
-  background: rgba(0, 0, 0, 1);
-  color: rgba(0, 0, 0, 1);
-}
-
-.module-heading {
-  color: rgba(0, 0, 0, 1);
-  background: transparent;
-}
-
-.module-heading .system-label,
-.workspace-panel header small,
-.area-card-header small {
-  color: rgba(0, 0, 0, 1);
 }
 
 .area-card,
 .workspace-panel,
 .route-summary {
   overflow: hidden;
-}
-
-.area-card-header,
-.workspace-panel header {
-  min-height: 48px;
-  padding: 13px 15px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.916);
-  background: #ffffff;
-}
-
-.area-card-header h3,
-.workspace-panel h3,
-.workspace-panel h2,
-.route-summary h2,
-.kpi-card strong {
-  color: rgba(0, 0, 0, 1);
-}
-
-.area-card-body,
-.workspace-panel > :not(header) {
-  color: rgba(0, 0, 0, 1);
 }
 
 .area-card-header select,
@@ -7232,36 +6981,14 @@ tbody tr:hover {
 .contact-form select,
 .contact-form textarea {
   min-height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.875);
   border-radius: 9px;
-  color: rgba(0, 0, 0, 1);
-  background: #ffffff;
-}
-
-.area-card-header select:focus,
-.quick-form input:focus,
-.quick-form select:focus,
-.account-form input:focus,
-.account-form select:focus,
-.account-row select:focus,
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  border-color: rgba(204, 43, 43, 0.55);
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(204, 43, 43, 0.1);
-  outline: none;
 }
 
 .quick-form button,
 .tool-button,
 .account-form button {
   min-height: 42px;
-  border: 1px solid rgba(204, 43, 43, 0.28);
   border-radius: 9px;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--red), var(--red-dark));
-  box-shadow: 0 12px 24px rgba(204, 43, 43, 0.2);
 }
 
 .table-wrap {
@@ -7270,19 +6997,6 @@ tbody tr:hover {
 
 .table-wrap table {
   min-width: 720px;
-  color: rgba(0, 0, 0, 1);
-}
-
-.kpi-card,
-.pipeline > div,
-.month-board article,
-.compact-list > div,
-.scope-strip span,
-.census-phase-grid article {
-  border-color: rgba(255, 255, 255, 0.888);
-  color: rgba(0, 0, 0, 1);
-  background: linear-gradient(180deg, #ffffff, #ffffff);
-  box-shadow: 0 8px 18px #08080a;
 }
 
 @media (max-width: 1180px) {
@@ -7385,7 +7099,6 @@ tbody tr:hover {
 
   .workspace-content {
     overflow: visible;
-    background: rgba(0, 0, 0, 1);
   }
 
   .module-heading {
@@ -7620,8 +7333,6 @@ tbody tr:hover {
   .workspace-shell .workspace-content {
     width: 100% !important;
     overflow: visible !important;
-    background: rgba(0, 0, 0, 1) !important;
-    color: rgba(255, 255, 255, 0.94) !important;
   }
 
   .workspace-shell .area-dashboard {
@@ -7659,30 +7370,11 @@ tbody tr:hover {
 /* CRM readability pass: layout invariato, tono Fenix */
 @media (max-width: 1024px) {
   .workspace-shell .workspace-content {
-    background:
-      linear-gradient(180deg, rgba(204, 43, 43, 0.05), transparent 180px),
-      rgba(255, 255, 255, 0.967);
-    color: rgba(255, 255, 255, 0.94);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  .workspace-shell .area-card-header small,
-  .workspace-shell .workspace-panel header small,
-  .workspace-shell .system-label {
-    color: #ff8b8b !important;
-    font-size: 0.68rem !important;
-    font-weight: 850 !important;
-    letter-spacing: 0.08em !important;
-    text-transform: uppercase !important;
-  }
-
-  .workspace-shell .area-card-body strong,
-  .workspace-shell .workspace-panel strong,
-  .workspace-shell .kpi-card strong,
-  .workspace-shell .pipeline strong,
-  .workspace-shell .month-board strong {
-    color: rgba(255, 255, 255, 0.94) !important;
+  .workspace-shell .area-card-body strong {
     font-weight: 820 !important;
   }
 }
@@ -7740,12 +7432,7 @@ tbody tr:hover {
     box-shadow: 0 18px 38px #08080a !important;
   }
 
-  .workspace-shell .workspace-content {
-    background:
-      radial-gradient(circle at 18% 0, rgba(204, 43, 43, 0.16), transparent 260px),
-      rgba(0, 0, 0, 1) !important;
-    color: rgba(255, 255, 255, 0.976) !important;
-  }
+
 
   .workspace-shell .area-dashboard {
     padding-top: 0 !important;
@@ -7757,16 +7444,6 @@ tbody tr:hover {
   .workspace-shell .pipeline strong,
   .workspace-shell .month-board strong {
     color: #ffffff !important;
-  }
-
-  .workspace-shell .area-card-header select option,
-  .workspace-shell .quick-form select option,
-  .workspace-shell .account-form select option {
-    color: rgba(0, 0, 0, 1);
-  }
-
-  .workspace-shell .route-summary small {
-    color: rgba(255, 255, 255, 0.566) !important;
   }
 
   .workspace-shell .form-feedback {
@@ -8249,10 +7926,6 @@ tbody tr:hover {
 .workspace-shell .workspace-content {
   width: 100% !important;
   max-width: none !important;
-  background:
-    radial-gradient(circle at 16% 0, rgba(204, 43, 43, 0.18), transparent 320px),
-    rgba(0, 0, 0, 1) !important;
-  color: rgba(255, 255, 255, 0.976) !important;
   overflow: visible !important;
 }
 
@@ -8264,10 +7937,8 @@ tbody tr:hover {
 .workspace-shell .module-heading h2,
 .workspace-shell .module-heading h3 {
   color: #ffffff !important;
-  letter-spacing: 0 !important;
 }
 
-.workspace-shell .module-heading p,
 .workspace-shell .module-heading small {
   color: rgba(255, 255, 255, 0.625) !important;
 }
@@ -8284,10 +7955,6 @@ tbody tr:hover {
 .workspace-shell .pipeline strong,
 .workspace-shell .month-board strong {
   color: rgba(255, 255, 255, 0.898) !important;
-}
-
-.workspace-shell select option {
-  color: rgba(0, 0, 0, 1) !important;
 }
 
 @media (max-width: 760px) {

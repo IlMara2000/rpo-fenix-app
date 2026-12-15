@@ -93,21 +93,6 @@
   background: rgba(0, 0, 0, 1) !important;
 }
 
-.workspace-shell .census-ring > div {
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  color: rgba(255, 255, 255, 0.976) !important;
-  background: rgba(0, 0, 0, 1) !important;
-}
-
-.workspace-shell .census-ring strong,
-.workspace-shell .census-ring span {
-  color: rgba(255, 255, 255, 0.976) !important;
-}
-
-.workspace-shell .census-ring small {
-  color: rgba(255, 255, 255, 0.605) !important;
-}
-
 @media (max-width: 720px) {
   .pws-header {
     margin-bottom: 28px;
