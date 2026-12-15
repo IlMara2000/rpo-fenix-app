@@ -2798,26 +2798,6 @@ function Workspace({
             ) : null}
           </section>
 
-          {safeActiveModule === "start" ? (
-            <MigrationPanel
-              data={crmData}
-              pending={crmData.operationsModel !== 1 && !migrationDismissed}
-              backupAvailable={migrationBackup}
-              onApply={applyDataMigration}
-              onUndo={undoDataMigration}
-              onDismiss={() => setMigrationDismissed(true)}
-            />
-          ) : null}
-
-          {safeActiveModule === "start" ? (
-            <Area159ImportPanel
-              data={crmData}
-              backupAvailable={importBackup}
-              onApply={applyArea159Data}
-              onUndo={undoArea159Data}
-            />
-          ) : null}
-
           <AnimatePresence mode="wait">
             <motion.div
               key={`${safeActiveModule}-${currentPage.key}`}
@@ -2842,6 +2822,27 @@ function Workspace({
               />
             </motion.div>
           </AnimatePresence>
+
+          {/* Pannelli di servizio in fondo: il cruscotto resta la prima cosa che si vede. */}
+          {safeActiveModule === "start" ? (
+            <MigrationPanel
+              data={crmData}
+              pending={crmData.operationsModel !== 1 && !migrationDismissed}
+              backupAvailable={migrationBackup}
+              onApply={applyDataMigration}
+              onUndo={undoDataMigration}
+              onDismiss={() => setMigrationDismissed(true)}
+            />
+          ) : null}
+
+          {safeActiveModule === "start" ? (
+            <Area159ImportPanel
+              data={crmData}
+              backupAvailable={importBackup}
+              onApply={applyArea159Data}
+              onUndo={undoArea159Data}
+            />
+          ) : null}
         </motion.section>
         </div>
       </section>
