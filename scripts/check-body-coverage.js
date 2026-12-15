@@ -19,14 +19,22 @@
  *   --browser <percorso>  eseguibile Chromium (default: primo trovato fra Brave/Chrome/Chromium/Edge)
  *   --help                questo testo
  *
- * Variabili accettate: FENIX_TEST_EMAIL, FENIX_TEST_PASSWORD, BASE_URL, BROWSER_PATH.
+ * Variabili accettate: FENIX_TEST_EMAIL, FENIX_TEST_PASSWORD, BASE_URL, BROWSER_PATH,
+ * BROWSERLESS_TOKEN, BROWSERLESS_ENDPOINT.
  *
- * Richiede il dev server già avviato (`npm run dev`) e `playwright-core` (devDependency).
+ * Con BROWSERLESS_TOKEN nell'ambiente lo script si collega a un browser gestito da Browserless
+ * (endpoint di default wss://production-sfo.browserless.io, vedi docs/BROWSERLESS.md) invece
+ * di avviare un Chromium locale: in quel caso --base-url deve puntare a un indirizzo pubblico.
+ * Senza token resta il browser locale come prima.
+ *
+ * Richiede il dev server già avviato (`npm run dev`) oppure un --base-url pubblico,
+ * e `playwright-core` (devDependency).
  * Codice di uscita: 0 se tutte le rotte restano coperte, 1 se una no o se qualcosa va storto.
  */
 import { existsSync } from "node:fs";
 
 const ROUTES = ["/suite", "/crm#start/start-dashboard"];
+const BROWSERLESS_ENDPOINT_DEFAULT = "wss://production-sfo.browserless.io";
 const SHELL_SELECTORS = [
   ".workspace-shell",
   ".suite-selector-shell",
@@ -53,6 +61,7 @@ function usage() {
   console.log("  --base-url <url>      dev server (default http://127.0.0.1:5173)");
   console.log("  --browser <percorso>  eseguibile Chromium (default: Brave/Chrome/Chromium/Edge)");
   console.log("Le credenziali restano nell'ambiente: lo script non le stampa né le salva.");
+  console.log("Con BROWSERLESS_TOKEN si collega a Browserless invece del browser locale (docs/BROWSERLESS.md).");
 }
 
 function readOptions(argv) {
@@ -234,21 +243,32 @@ async function main() {
     );
   }
 
-  const browserPath = findBrowser(options.browser);
+  const token = String(process.env.BROWSERLESS_TOKEN || "").trim();
   let chromium;
   try {
     ({ chromium } = await import("playwright-core"));
   } catch {
-    throw new Error("playwright-core non è installato: esegui `npm install` (è fra le devDependencies).");
+    throw new Error("playwright-core non è installato: eseguilo con npm (è fra le devDependencies).");
   }
 
-  const browser = await chromium.launch({ executablePath: browserPath, headless: true });
+  let browser;
+  let browserLabel;
+  if (token) {
+    const endpoint = String(process.env.BROWSERLESS_ENDPOINT || BROWSERLESS_ENDPOINT_DEFAULT).trim();
+    browser = await chromium.connectOverCDP(`${endpoint}?token=${encodeURIComponent(token)}`);
+    browserLabel = `Browserless (${endpoint})`;
+  } else {
+    browserLabel = findBrowser(options.browser);
+    browser = await chromium.launch({ executablePath: browserLabel, headless: true });
+  }
   const results = [];
   let loginInfo = { ok: false, reason: "login non tentato" };
   try {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    const context =
+      browser.contexts()[0] || (await browser.newContext({ viewport: { width: 1280, height: 860 } }));
     const page = await context.newPage();
-    const scratchPage = await browser.newPage();
+    await page.setViewportSize({ width: 1280, height: 860 });
+    const scratchPage = await context.newPage();
     await scratchPage.goto("about:blank");
 
     loginInfo = await login(page, options.baseUrl, email, password);
@@ -266,7 +286,7 @@ async function main() {
 
   console.log("Copertura del body sulle pagine autenticate");
   console.log(`Dev server: ${options.baseUrl}`);
-  console.log(`Browser: ${browserPath}`);
+  console.log(`Browser: ${browserLabel}`);
   console.log("");
   if (!loginInfo.ok) {
     console.log(`LOGIN FALLITO: ${loginInfo.reason}`);
@@ -301,6 +321,8 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(`Errore: ${error instanceof Error ? error.message : String(error)}`);
+  const message = error instanceof Error ? error.message : String(error);
+  const token = String(process.env.BROWSERLESS_TOKEN || "").trim();
+  console.error(`Errore: ${token ? message.split(token).join("***") : message}`);
   process.exitCode = 1;
 });
