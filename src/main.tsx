@@ -110,7 +110,6 @@ import "@fontsource/nunito/900.css";
 import "./styles.css";
 import "./presentation.css";
 import "./workspace.css";
-import "./luxury-glass.css";
 import "./glass.css";
 import { DashboardOverview } from "./dashboard/DashboardOverview";
 const PlanimetrieTool = lazy(() => import("./PlanimetrieTool").then((m) => ({ default: m.PlanimetrieTool })));
