@@ -111,6 +111,8 @@ import "./styles.css";
 import "./presentation.css";
 import "./workspace.css";
 import "./luxury-glass.css";
+import "./glass.css";
+import { DashboardOverview } from "./dashboard/DashboardOverview";
 const PlanimetrieTool = lazy(() => import("./PlanimetrieTool").then((m) => ({ default: m.PlanimetrieTool })));
 const RpoTool = lazy(() => import("./RpoTool").then((m) => ({ default: m.RpoTool })));
 const TelefonistaTool = lazy(() => import("./TelefonistaTool").then((m) => ({ default: m.TelefonistaTool })));
@@ -3447,6 +3449,7 @@ function StartView({
 
   return (
     <>
+    <DashboardOverview data={data} accounts={accountScope.accounts} scopeLabel={accountScope.label} />
     <NextActionsPanel data={data} onOpenModule={onOpenModule} />
     <div className="area-dashboard">
       <section className="area-card area-card-news">

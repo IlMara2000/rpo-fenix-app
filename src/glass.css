@@ -1,0 +1,840 @@
+/* Glass Dashboard — nuova pelle visiva della piattaforma.
+   Ultimo foglio caricato (dopo luxury-glass.css): vince sul layout con pari specificità.
+   Palette invariata: nero, rosso #cc2b2b, #ff6b6b, #7f1d1d, bianco.
+   Solo forma, profondità e vetro cambiano. */
+
+:root {
+  --glass-bg: rgb(255 255 255 / 0.06);
+  --glass-bg-strong: rgb(255 255 255 / 0.09);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-line-strong: rgb(255 255 255 / 0.18);
+  --glass-blur-soft: blur(18px) saturate(140%);
+  --glass-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --ink-0: #07070a;
+  --ink-1: #0b0b0f;
+  --glow-red: radial-gradient(60% 60% at 50% 50%, rgb(204 43 43 / 0.55), transparent 70%);
+  --glow-rose: radial-gradient(60% 60% at 50% 50%, rgb(255 107 107 / 0.45), transparent 70%);
+  --glow-wine: radial-gradient(60% 60% at 50% 50%, rgb(127 29 29 / 0.6), transparent 70%);
+  --glow-ash: radial-gradient(60% 60% at 50% 50%, rgb(255 255 255 / 0.22), transparent 70%);
+}
+
+html,
+body {
+  background: var(--ink-0);
+}
+
+/* ---------- Superficie di vetro riutilizzabile ---------- */
+.glass-card {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--glass-line);
+  background: var(--glass-bg);
+  padding: 1.5rem;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+}
+
+/* ---------- Fondale: nero quasi pieno, con aloni rossi sfumati ---------- */
+.workspace-shell {
+  background:
+    radial-gradient(820px 420px at 10% -12%, rgb(204 43 43 / 0.3), transparent 62%),
+    radial-gradient(720px 460px at 92% 0%, rgb(255 107 107 / 0.14), transparent 58%),
+    radial-gradient(760px 520px at 74% 96%, rgb(127 29 29 / 0.32), transparent 64%),
+    var(--ink-0) !important;
+  overflow-x: clip;
+}
+
+.login-screen,
+.suite-selector-shell,
+.pws-shell,
+.rpo-shell,
+.telefonista-shell,
+.plan-shell {
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgb(204 43 43 / 0.28), transparent 60%),
+    radial-gradient(760px 480px at 88% 6%, rgb(255 107 107 / 0.12), transparent 56%),
+    var(--ink-0) !important;
+}
+
+/* ---------- Barra in alto e colonna laterale: vetro ---------- */
+.workspace-shell .area-topbar {
+  border-bottom: 1px solid var(--glass-line) !important;
+  background: rgb(9 9 12 / 0.72) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow: 0 18px 40px -32px rgb(0 0 0 / 0.9) !important;
+}
+
+.workspace-shell .app-sidebar {
+  border-right: 1px solid rgb(255 255 255 / 0.07) !important;
+  background: rgb(10 10 13 / 0.6) !important;
+  -webkit-backdrop-filter: var(--glass-blur-soft) !important;
+  backdrop-filter: var(--glass-blur-soft) !important;
+}
+
+.workspace-shell .module-nav button {
+  border: 1px solid transparent !important;
+  border-radius: 0.65rem !important;
+  color: rgb(255 255 255 / 0.66) !important;
+  background: transparent !important;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.workspace-shell .module-nav button:hover {
+  border-color: var(--glass-line) !important;
+  background: var(--glass-bg) !important;
+  color: #ffffff !important;
+}
+
+.workspace-shell .module-nav button.active {
+  border-color: rgb(255 107 107 / 0.42) !important;
+  background: linear-gradient(135deg, rgb(255 107 107 / 0.18), rgb(127 29 29 / 0.28)) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 10px 26px -18px rgb(204 43 43 / 0.9) !important;
+}
+
+.workspace-shell .module-group-label span {
+  color: rgb(255 255 255 / 0.44) !important;
+}
+
+.workspace-shell .area-side-pages button {
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: rgb(255 255 255 / 0.6) !important;
+  background: transparent !important;
+}
+
+.workspace-shell .area-side-pages button:hover {
+  border-color: var(--glass-line) !important;
+  background: var(--glass-bg) !important;
+  color: #ffffff !important;
+}
+
+.workspace-shell .area-side-pages button.active {
+  border-color: rgb(255 107 107 / 0.4) !important;
+  background: rgb(204 43 43 / 0.16) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Intestazione della pagina: vetro, testo bianco/60 ---------- */
+.workspace-shell .module-heading {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 1rem !important;
+  background: var(--glass-bg) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur-soft) !important;
+  backdrop-filter: var(--glass-blur-soft) !important;
+}
+
+.workspace-shell .module-heading h1 {
+  color: #ffffff !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.workspace-shell .module-heading p {
+  color: rgb(255 255 255 / 0.6) !important;
+}
+
+.workspace-shell .system-label {
+  color: rgb(255 107 107 / 0.9) !important;
+  letter-spacing: 0.14em !important;
+}
+
+/* Barra di stato: pillola di vetro */
+.workspace-shell .workspace-status {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 999px !important;
+  background: var(--glass-bg) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: var(--glass-blur-soft) !important;
+  backdrop-filter: var(--glass-blur-soft) !important;
+}
+
+.workspace-shell .workspace-status span {
+  color: rgb(255 255 255 / 0.78) !important;
+}
+
+.workspace-shell .workspace-status span svg {
+  color: #ff6b6b !important;
+}
+
+.workspace-shell .workspace-status small {
+  color: rgb(255 255 255 / 0.45) !important;
+}
+
+/* ---------- Pannelli: tutte le card della piattaforma passano al vetro ---------- */
+.workspace-shell .workspace-panel,
+.workspace-shell .area-card,
+.workspace-shell .census-site-panel,
+.workspace-shell .crm-form-panel,
+.workspace-shell .dashboard-preview,
+.workspace-shell .profile-card,
+.workspace-shell .kpi-card {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 1rem !important;
+  background: var(--glass-bg) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur-soft) !important;
+  backdrop-filter: var(--glass-blur-soft) !important;
+}
+
+.workspace-shell .workspace-panel > header {
+  border-bottom: 1px solid rgb(255 255 255 / 0.07) !important;
+  padding-bottom: 0.85rem !important;
+}
+
+.workspace-shell .workspace-panel > header h2 {
+  color: rgb(255 255 255 / 0.6) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.workspace-shell .workspace-panel header button,
+.workspace-shell .panel-action-label,
+.workspace-shell .dashboard-panel-link {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 999px !important;
+  background: var(--glass-bg) !important;
+  color: rgb(255 255 255 / 0.72) !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+.workspace-shell .workspace-panel header button:hover,
+.workspace-shell .dashboard-panel-link:hover {
+  border-color: rgb(255 107 107 / 0.5) !important;
+  background: rgb(255 107 107 / 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Tabella: vetro, righe leggere, hover rosso tenue ---------- */
+.workspace-shell table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.workspace-shell thead th {
+  border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
+  color: rgb(255 255 255 / 0.5) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+}
+
+.workspace-shell tbody td {
+  border-bottom: 1px solid rgb(255 255 255 / 0.05) !important;
+  color: rgb(255 255 255 / 0.82) !important;
+}
+
+.workspace-shell tbody tr:hover td {
+  background: rgb(255 255 255 / 0.04) !important;
+}
+
+/* ---------- Campi e bottoni: stessa finitura ovunque ---------- */
+.workspace-shell input,
+.workspace-shell select,
+.workspace-shell textarea,
+.workspace-shell .filter-content input {
+  border-radius: 0.7rem !important;
+}
+
+.workspace-shell .module-action,
+.workspace-shell .primary-action {
+  border-radius: 0.75rem !important;
+}
+
+/* ---------- Cruscotto: griglia statistiche ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat-slot {
+  position: relative;
+  min-width: 0;
+}
+
+.stat-glow {
+  position: absolute;
+  inset: -0.5rem;
+  z-index: 0;
+  border-radius: 1.5rem;
+  opacity: 0.22;
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+.stat-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+
+.stat-body {
+  min-width: 0;
+}
+
+.stat-title {
+  margin: 0;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.stat-value {
+  margin: 0.4rem 0 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.stat-change {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.stat-change .stat-change-note {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.stat-change.is-up {
+  color: #ff6b6b;
+}
+
+.stat-change.is-down {
+  color: rgb(255 255 255 / 0.55);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+/* Tinte della palette: niente colori nuovi, solo il rosso in tre densità */
+.stat-icon[data-gradient="wine"],
+.stat-glow[data-gradient="wine"] {
+  background-image: linear-gradient(140deg, #cc2b2b, #7f1d1d);
+}
+
+.stat-icon[data-gradient="crimson"],
+.stat-glow[data-gradient="crimson"] {
+  background-image: linear-gradient(140deg, #ff6b6b, #cc2b2b);
+}
+
+.stat-icon[data-gradient="ember"],
+.stat-glow[data-gradient="ember"] {
+  background-image: linear-gradient(140deg, #ff8b8b, #8f1d1d);
+}
+
+.stat-icon[data-gradient="ash"],
+.stat-glow[data-gradient="ash"] {
+  background-image: linear-gradient(140deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.08));
+}
+
+/* ---------- Cruscotto: grafico e lista ---------- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.dash-panel {
+  min-width: 0;
+}
+
+.dash-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.dash-panel-title {
+  margin: 0;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dash-panel-value {
+  margin: 0.25rem 0 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.dash-panel-tag {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgb(255 107 107 / 0.34);
+  border-radius: 999px;
+  background: rgb(255 107 107 / 0.1);
+  color: #ff8b8b;
+  font-size: 0.72rem;
+}
+
+.dash-panel-empty {
+  margin: 0;
+  padding: 1.5rem 0;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.chart-wrap {
+  min-width: 0;
+}
+
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: clamp(9.5rem, 24vh, 14rem);
+}
+
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 0.4);
+  font-size: 0.72rem;
+}
+
+/* ---------- Lista recente ---------- */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.recent-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.recent-main {
+  min-width: 0;
+}
+
+.recent-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-detail {
+  margin: 0.15rem 0 0;
+  color: rgb(255 255 255 / 0.4);
+  font-size: 0.72rem;
+}
+
+.recent-end {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.recent-value {
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-status {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.recent-status[data-state="ok"] {
+  border-color: rgb(255 107 107 / 0.32);
+  background: rgb(255 107 107 / 0.12);
+  color: #ff8b8b;
+}
+
+.recent-status[data-state="open"] {
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.07);
+  color: rgb(255 255 255 / 0.78);
+}
+
+.recent-status[data-state="lost"] {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.03);
+  color: rgb(255 255 255 / 0.45);
+}
+
+/* ---------- Cruscotto: la pagina Oggi respira ---------- */
+.workspace-shell .area-start-content .area-dashboard {
+  gap: 1rem;
+}
+
+.workspace-shell .area-start-content .area-card + .area-card {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .glass-card,
+  .workspace-shell .module-heading {
+    padding: 1.1rem !important;
+  }
+
+  .stat-value {
+    font-size: 1.35rem;
+  }
+}
+
+/* ---------- Programmi: PWS, RPO, Telefonista, Planimetrie ---------- */
+/* Stessa pelle della piattaforma: vetro, bordo bianco/10, ombra morbida. */
+.pws-panel,
+.pws-auth,
+.rpo-card,
+.telefonista-card,
+.telefonista-history,
+.plan-ai-panel,
+.plan-ai-preview {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 1rem !important;
+  background: var(--glass-bg) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur-soft) !important;
+  backdrop-filter: var(--glass-blur-soft) !important;
+}
+
+/* Card piccole dentro i programmi: finitura più leggera, senza secondo blur. */
+.pws-summary > *,
+.pws-suggestion,
+.pws-task,
+.pws-goals,
+.pws-review,
+.telefonista-timer,
+.telefonista-notice,
+.telefonista-call-list article,
+.telefonista-script-lines article,
+.plan-upload-card,
+.plan-file-summary,
+.plan-ai-message,
+.plan-3d-viewer-shell {
+  border: 1px solid rgb(255 255 255 / 0.08) !important;
+  border-radius: 0.85rem !important;
+  background: rgb(255 255 255 / 0.045) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08) !important;
+}
+
+/* Barre in alto e pillole: vetro con il bordo che si accende al passaggio. */
+.pws-header button,
+.pws-header > span,
+.pws-hero label,
+.rpo-back-button,
+.rpo-header-actions button,
+.rpo-status,
+.plan-header button,
+.telefonista-ghost-button,
+.telefonista-contact-search-input {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 999px !important;
+  background: var(--glass-bg) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12) !important;
+  color: rgb(255 255 255 / 0.8) !important;
+  -webkit-backdrop-filter: var(--glass-blur-soft) !important;
+  backdrop-filter: var(--glass-blur-soft) !important;
+}
+
+.pws-header button:hover,
+.rpo-back-button:hover,
+.rpo-header-actions button:hover,
+.telefonista-ghost-button:hover,
+.plan-header button:hover {
+  border-color: rgb(255 107 107 / 0.5) !important;
+  background: rgb(255 107 107 / 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Scelte e checklist: piccoli riquadri di vetro. */
+.telefonista-mode-switch button,
+.telefonista-phase-nav button,
+.telefonista-checklist button {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 0.65rem !important;
+  background: rgb(255 255 255 / 0.05) !important;
+  color: rgb(255 255 255 / 0.78) !important;
+}
+
+.telefonista-mode-switch button.active,
+.telefonista-phase-nav button.active,
+.telefonista-checklist button.checked {
+  border-color: rgb(255 107 107 / 0.42) !important;
+  background: linear-gradient(135deg, rgb(255 107 107 / 0.16), rgb(127 29 29 / 0.26)) !important;
+  color: #ffffff !important;
+}
+
+/* Titoli e testi: bianco pieno per i titoli, bianco/60 per le etichette. */
+.pws-hero h1,
+.telefonista-hero h1,
+.plan-hero h1 {
+  color: #ffffff !important;
+  letter-spacing: -0.02em !important;
+}
+
+.pws-hero > div > span,
+.telefonista-hero span,
+.telefonista-section-title span,
+.telefonista-script-head span,
+.telefonista-history span,
+.system-label {
+  color: #ff6b6b !important;
+}
+
+.pws-empty,
+.pws-warning,
+.telefonista-contact-hint,
+.plan-upload-empty,
+.plan-ai-message,
+.plan-ai-loading {
+  color: rgb(255 255 255 / 0.5) !important;
+}
+
+.pws-shell input,
+.pws-shell select,
+.pws-shell textarea,
+.rpo-shell input,
+.rpo-shell select,
+.rpo-shell textarea,
+.telefonista-shell input,
+.telefonista-shell select,
+.telefonista-shell textarea,
+.plan-shell input,
+.plan-shell select,
+.plan-shell textarea {
+  border-radius: 0.7rem !important;
+}
+
+.pws-suggestion button,
+.pws-form button,
+.pws-auth button,
+.rpo-primary,
+.rpo-secondary,
+.plan-ai-generate,
+.telefonista-actions button,
+.telefonista-history button {
+  border-radius: 0.75rem !important;
+}
+
+/* ---------- Cruscotto: filtri di periodo e account ---------- */
+.dash-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.dash-period {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.22rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+}
+
+.dash-period button {
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.6);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.dash-period button:hover {
+  color: #ffffff;
+}
+
+.dash-period button[data-active="true"] {
+  background: linear-gradient(135deg, #cc2b2b, #7f1d1d);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+.dash-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.78rem;
+}
+
+.dash-account select {
+  max-width: 14rem;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.78rem;
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+}
+
+.dash-account-static {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.75rem;
+}
+
+/* Entrate in tre parti: incassato, scaduto, in arrivo. */
+.dash-panel-note {
+  margin: 0.25rem 0 0;
+  color: rgb(255 255 255 / 0.4);
+  font-size: 0.75rem;
+}
+
+.dash-money {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.dash-money-item {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 0.045);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.dash-money-label {
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.72rem;
+}
+
+.dash-money-value {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.dash-money-item[data-tone="in"] .dash-money-value {
+  color: #ff8b8b;
+}
+
+.dash-money-item[data-tone="late"] {
+  border-color: rgb(255 107 107 / 0.3);
+  background: rgb(255 107 107 / 0.08);
+}
+
+/* ---------- Movimento ridotto: niente scorrimenti, niente ritardi ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .workspace-shell *,
+  .pws-shell *,
+  .rpo-shell *,
+  .telefonista-shell *,
+  .plan-shell *,
+  .stats-grid *,
+  .dash-grid *,
+  .dash-filters * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Senza backdrop-filter il vetro diventa più opaco ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card,
+  .workspace-shell .workspace-panel,
+  .workspace-shell .area-card,
+  .workspace-shell .module-heading,
+  .workspace-shell .workspace-status,
+  .dash-period,
+  .dash-account select,
+  .pws-panel,
+  .pws-auth,
+  .rpo-card,
+  .telefonista-card,
+  .telefonista-history,
+  .plan-ai-panel,
+  .plan-ai-preview {
+    background: rgb(14 14 17 / 0.94) !important;
+  }
+}
