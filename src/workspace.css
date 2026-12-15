@@ -5,6 +5,27 @@
 .login-brand .fenix-official-logo { width: min(180px, 100%); }
 .workspace-shell, .workspace-shell .app-main { overflow: clip; }
 .workspace-shell .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; }
+
+/* Base di struttura del gestionale: prima viveva nei layer legacy di styles.css. */
+.workspace-shell { display: block; max-width: 100%; min-height: 100vh; }
+.workspace-shell .app-main { display: block; min-width: 0; min-height: 100vh; padding: 0; }
+.workspace-shell .area-workspace-frame { display: block; min-width: 0; }
+.workspace-shell .area-user-card { display: none; }
+.workspace-shell .area-topbar-brand { display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex: 0 0 auto; width: auto; min-width: 0; height: 52px; min-height: 40px; max-width: min(320px, calc(100vw - 132px)); border-radius: 18px; }
+.workspace-shell .area-topbar-logout { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 82px; height: 44px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(204, 43, 43, 0.42); border-radius: 999px; color: #ffffff; background: rgba(255, 255, 255, 0.045); font-size: 0.7rem; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+
+@media (max-width: 1024px) {
+  .workspace-shell .area-topbar { position: sticky; top: 0; z-index: 70; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 76px; min-height: 76px; margin-bottom: 0; padding: 12px clamp(18px, 3vw, 38px); border: 0; border-radius: 0; box-shadow: 0 18px 44px #08080a; }
+  .workspace-shell .area-workspace-frame { width: 100%; min-height: calc(100vh - 76px); margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .workspace-shell .app-sidebar { position: relative; top: auto; z-index: 60; display: block; width: 100%; height: auto; min-height: 0; max-height: none; padding: 0; border: 0; border-bottom: 1px solid rgba(204, 43, 43, 0.22); background: rgba(0, 0, 0, 0.96); box-shadow: 0 18px 38px #08080a; overflow: hidden; }
+  .workspace-shell .workspace-content { width: 100%; max-width: none; overflow: visible; }
+}
+
+@media (max-width: 760px) {
+  .workspace-shell .area-workspace-frame { min-height: calc(100vh - 64px); }
+  .workspace-shell .area-topbar-brand { border-radius: 16px; }
+}
+
 /* Navigazione: desktop = colonna fissa a sinistra, mobile = due strisce orizzontali.
    Il contenitore unico (.workspace-navigation) si scioglie nella griglia: topbar in alto,
    elenco moduli a sinistra, contenuto a destra. */
@@ -51,12 +72,15 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    z-index: 20;
+    gap: 8px;
     width: auto;
     height: calc(100dvh - 62px);
     max-height: calc(100dvh - 62px);
     min-height: 0;
     padding: 10px 10px 16px;
     border: 0;
+    box-shadow: 6px 0 18px #08080a;
     overflow: hidden;
     overscroll-behavior: contain;
   }
@@ -743,6 +767,13 @@
   justify-content: flex-end;
 }
 
+/* Su telefono la pillola di stato resta solo quando c'è un avviso da mostrare. */
+@media (max-width: 600px) {
+  .workspace-shell .workspace-status.is-quiet {
+    display: none;
+  }
+}
+
 .workspace-shell .workspace-status small {
   font-size: 10px;
   font-weight: 650;
@@ -754,6 +785,7 @@
   display: flex;
   align-items: flex-end;
   gap: 20px;
+  min-height: 104px;
   margin: 0 0 18px;
   padding: 0 0 14px;
 }
@@ -803,6 +835,8 @@
 .workspace-shell .route-summary {
   min-width: 0;
   min-height: 0;
+  max-width: 100%;
+  max-height: none;
   padding: 0;
   color: var(--ui-text);
   overflow: hidden;
@@ -830,6 +864,15 @@
   padding: 10px 16px;
   border-bottom: 1px solid var(--ui-line);
   background: rgba(255, 255, 255, 0.018);
+}
+
+.workspace-shell .area-card-header {
+  display: grid;
+  align-items: center;
+}
+
+.workspace-shell .area-card-header h2:only-child {
+  grid-column: 1 / -1;
 }
 
 .workspace-shell .workspace-panel > header button {
@@ -1401,6 +1444,8 @@
 
 .workspace-shell .area-card-header .area-card-tag {
   justify-self: end;
+  max-width: 100%;
+  overflow: hidden;
   padding: 3px 9px;
   border: 1px solid var(--ui-line);
   border-radius: 999px;
@@ -1408,6 +1453,9 @@
   color: var(--ui-text-soft);
   font-size: 10.5px;
   font-weight: 550;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .workspace-shell .area-total {
@@ -1459,8 +1507,11 @@
 }
 
 .workspace-shell .area-card .area-agenda-list article {
+  display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
   gap: 2px 10px;
+  padding: 0;
+  background: transparent;
   font-size: 12px;
 }
 
@@ -2004,6 +2055,17 @@
     padding: 14px;
   }
 
+  .workspace-shell .workspace-panel > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .workspace-shell .workspace-panel > button.tool-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
   .workspace-shell .module-heading > div {
     flex: 1 1 auto;
     width: auto;
@@ -2025,6 +2087,20 @@
   .workspace-shell .module-nav button,
   .workspace-shell .area-side-pages button {
     border-radius: 10px;
+  }
+}
+
+/* Messaggio di esito dei form del gestionale. */
+@media (max-width: 1024px) {
+  .workspace-shell .form-feedback {
+    margin: 0 16px 16px;
+    padding: 12px 14px !important;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.925);
+    background: rgba(0, 0, 0, 0.1);
+    font-size: 0.86rem;
+    font-weight: 760;
   }
 }
 
