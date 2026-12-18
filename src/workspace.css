@@ -365,8 +365,8 @@
 
 /* Etichette di gruppo e pagine del modulo: valgono a ogni larghezza. */
 .workspace-shell .module-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.workspace-shell .module-group-label { display: block; margin: 0 0 3px; padding: 0 10px; color: rgba(255, 255, 255, 0.66); font-size: 10px; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
-.workspace-shell .module-group-label small { display: block; margin-top: 1px; color: rgba(255, 255, 255, 0.45); font-size: 9.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
+.workspace-shell .module-group-label { display: block; margin: 0 0 3px; padding: 0 10px; color: rgba(255, 255, 255, 0.82); font-size: 10px; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+.workspace-shell .module-group-label small { display: block; margin-top: 1px; color: rgba(255, 255, 255, 0.68); font-size: 10px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; }
 
 @media (min-width: 1025px) {
   .workspace-shell .module-nav button { display: flex; align-items: center; justify-content: flex-start !important; gap: 10px; width: 100%; min-width: 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: rgba(255, 255, 255, 0.82); font-size: 13px; font-weight: 650; letter-spacing: 0; text-align: left; }

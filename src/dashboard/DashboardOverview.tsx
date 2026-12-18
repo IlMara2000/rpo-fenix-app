@@ -130,11 +130,15 @@ export function DashboardOverview({
           </div>
 
           {!hasMoney ? (
-                          <p className="dash-panel-empty">Nessuna entrata registrata.</p>
+            <p className="dash-panel-empty">
+              Nessuna entrata registrata: aggiungi canoni da Locazioni o provvigioni da Trattative.
+            </p>
           ) : collected > 0 ? (
             <RevenueChart data={dashboard.series} />
           ) : (
-            <p className="dash-panel-empty">Nessun incasso nel periodo scelto.</p>
+            <p className="dash-panel-empty">
+              Nessun incasso negli ultimi {days} giorni: prova un periodo più lungo.
+            </p>
           )}
         </article>
 

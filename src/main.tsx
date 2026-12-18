@@ -1,4 +1,4 @@
-import { supabase } from "./lib/supabase";
+import { isSupabaseConfigured, supabase } from "./lib/supabase";
 import { CensusView } from "./censimento/CensusView";
 import { Panel, DataTable, EmptyState, QuickForm } from "./ui/primitives";
 import {
@@ -258,6 +258,9 @@ const noticeAutoHideMs = 6000;
 const migrationBackupKey = "fenix-suite-crm-pre-migration-v1";
 /** Copia integrale scritta prima di un import da Area159. */
 const importBackupKey = "fenix-suite-crm-pre-import-v1";
+/** Messaggio unico quando il servizio di accesso non è configurato in questa installazione. */
+const accessUnavailableMessage =
+  "Accesso non disponibile in questa installazione: manca la configurazione del servizio di accesso. Contatta il referente tecnico.";
 
 const roleOptions: UserRole[] = [
   "TITOLARE",
@@ -272,7 +275,7 @@ const roleDescriptions: Record<UserRole, string> = {
   TITOLARE: "Gestisce account, dati, impostazioni e ogni area del CRM.",
   ASSOCIATO: "Gestisce gli altri account e usa le funzioni operative del CRM.",
   "COORDINATORE/TRICE": "Usa il CRM e gestisce solo gli account delle telefoniste.",
-  AGENTE: "Usa le funzioni base: clienti, immobili, agenda e attivita operative.",
+  AGENTE: "Usa le funzioni base: clienti, immobili, agenda e attività operative.",
   TELEFONISTA: "Usa le funzioni base per chiamate, note, clienti e agenda.",
   SVILUPPATORE: "Usa il CRM e interviene su problemi tecnici di account e sito.",
 };
@@ -298,28 +301,28 @@ const externalTools = [
   {
     title: "PWS",
     description:
-      "Organizza il piano giornaliero personale a partire dalle priorita suggerite dal CRM.",
+      "Piano giornaliero personale con le priorità proposte dai dati del CRM.",
     href: "/PWS",
     Icon: ListChecks,
   },
   {
-    title: "TELEFONISTA",
+    title: "Telefonista",
     description:
-      "Apri lo script operativo per chiamate, note ed esiti dell'attivita telefonica.",
+      "Script guidato per chiamate, note ed esiti dell'attività telefonica.",
     href: "/telefonista",
     Icon: MessageSquareText,
   },
   {
     title: "RPO",
     description:
-      "Accedi al modulo Registro Pubblico delle Opposizioni per bonifica e gestione liste.",
+      "Bonifica, taglio e gestione delle liste per il Registro Pubblico delle Opposizioni.",
     href: "/rpo",
     Icon: ShieldCheck,
   },
   {
-    title: "PLANIMETRIE",
+    title: "Planimetrie",
     description:
-      "Apri il modulo planimetrie per consultare e gestire elaborati grafici e documentazione.",
+      "Genera planimetrie arredate da un'immagine e scarica l'anteprima in JPG.",
     href: "/planimetrie",
     Icon: PanelsTopLeft,
   },
@@ -327,36 +330,36 @@ const externalTools = [
 
 const selectorPrograms: ProgramCard[] = [
   {
-    title: "PROGRAMMA CRM",
+    title: "CRM",
     description:
-      "Gestionale operativo per clienti, immobili, agenda, censimento e attivita di agenzia.",
+      "Gestionale operativo per clienti, immobili, agenda, censimento e attività di agenzia.",
     path: "/crm",
     Icon: Gauge,
   },
   {
     title: "PWS",
-    description: "Piano giornaliero personale alimentato dal GPS lavorativo del CRM.",
+    description: "Piano giornaliero personale con le priorità proposte dai dati del CRM.",
     path: "/PWS",
     Icon: ListChecks,
   },
   {
-    title: "PROGRAMMA RPO",
+    title: "RPO",
     description:
-      "Suite completa per l'estrazione, il taglio e la bonifica dei numeri di telefono con il portale del Registro Pubblico delle Opposizioni.",
+      "Bonifica, taglio e gestione delle liste telefoniche per il Registro Pubblico delle Opposizioni.",
     path: "/rpo",
     Icon: PhoneCall,
   },
   {
-    title: "PROGRAMMA TELEFONISTA",
+    title: "Telefonista",
     description:
       "Script guidato per chiamare proprietari censiti, raccogliere note e fissare perizie immobiliari.",
     path: "/telefonista",
     Icon: MessageSquareText,
   },
   {
-    title: "PLANIMETRIE",
+    title: "Planimetrie",
     description:
-      "Modulo per generare e gestire planimetrie arredate partendo da immagini, schizzi o documentazione grafica.",
+      "Genera e gestisci planimetrie arredate a partire da un'immagine o da una descrizione.",
     path: "/planimetrie",
     Icon: PanelsTopLeft,
   },
@@ -377,7 +380,7 @@ const modules: ModuleItem[] = [
   },
   {
     key: "attivita",
-    label: "Attivita",
+    label: "Attività",
     description: "Telefonate, esiti, follow-up, note e storico operativo.",
     Icon: ClipboardCheck,
   },
@@ -426,19 +429,19 @@ const modules: ModuleItem[] = [
   {
     key: "richieste",
     label: "Richieste",
-    description: "Richieste clienti, matching e proposta immobili.",
+    description: "Richieste clienti, incroci con gli immobili e proposta.",
     Icon: BriefcaseBusiness,
   },
   {
     key: "pubblicita",
-    label: "Pubblicita",
+    label: "Pubblicità",
     description: "Portali, campagne, vetrina e canali pubblicitari.",
     Icon: Globe2,
   },
   {
     key: "contattiPubblicita",
-    label: "+ Contatto P.",
-    description: "Lead pubblicitari da portali, sito e campagne.",
+    label: "Contatti Pubblicitari",
+    description: "Contatti da portali, sito e campagne da qualificare.",
     Icon: Bell,
   },
   {
@@ -450,7 +453,7 @@ const modules: ModuleItem[] = [
   {
     key: "confronto",
     label: "Recensioni",
-    description: "Problemi segnalati sui gestionali immobiliari e come Fenix li risolve.",
+    description: "Problemi segnalati sui gestionali immobiliari e come Fenix li affronta.",
     Icon: MessageSquareText,
   },
   {
@@ -528,7 +531,7 @@ const modulePages: Record<ModuleKey, ModulePage[]> = {
     {
       key: "immobili-vendite",
       label: "Vendite",
-      description: "Elenco vendite con incarichi, prezzo, stato commerciale e sincronizzazione.",
+      description: "Elenco vendite con incarichi, prezzo e stato commerciale.",
       Icon: Home,
     },
     {
@@ -539,13 +542,13 @@ const modulePages: Record<ModuleKey, ModulePage[]> = {
     },
     {
       key: "immobili-ricerca-op",
-      label: "Ricerca Op.",
-      description: "Ricerca proprietari e opportunita collegate alle schede immobiliari.",
+      label: "Ricerca proprietari",
+      description: "Ricerca proprietari e opportunità collegate alle schede immobiliari.",
       Icon: Search,
     },
     {
       key: "immobili-ricerca-cli",
-      label: "Ricerca C.",
+      label: "Ricerca clienti",
       description: "Ricerca clienti compatibili con immobili, zone e caratteristiche.",
       Icon: UsersRound,
     },
@@ -560,13 +563,13 @@ const modulePages: Record<ModuleKey, ModulePage[]> = {
     {
       key: "richieste-nuova",
       label: "Nuova",
-      description: "Creazione richiesta cliente con budget, zone, tipologie e matching.",
+      description: "Creazione richiesta cliente con budget, zone e tipologie.",
       Icon: Plus,
     },
     {
       key: "richieste-matching",
-      label: "Matching",
-      description: "Abbinamento automatico fra richieste e immobili attivi.",
+      label: "Incroci",
+      description: "Incrocio fra richieste e immobili attivi, con stato e proposta.",
       Icon: RefreshCcwDot,
     },
   ],
@@ -641,7 +644,7 @@ const modulePages: Record<ModuleKey, ModulePage[]> = {
   pubblicita: [
     {
       key: "pubblicita-portali",
-      label: "Pubblicita",
+      label: "Pubblicità",
       description: "Pubblicazioni, portali, campagne, vetrina e materiali marketing.",
       Icon: Globe2,
     },
@@ -656,7 +659,7 @@ const modulePages: Record<ModuleKey, ModulePage[]> = {
     {
       key: "contatti-p-elenco",
       label: "Elenco",
-      description: "Lista contatti pubblicitari da qualificare e convertire in nominativi.",
+      description: "Contatti pubblicitari da qualificare e convertire in nominativi.",
       Icon: ListChecks,
     },
   ],
@@ -1171,7 +1174,7 @@ function accountOfflineMessage(account: AccountRecord, date = new Date()) {
   if (account.status !== "Attivo") {
     return "Account sospeso: contatta un responsabile.";
   }
-  return `Account offline: operativo dalle ${accountAccessLabel(account)}. Ora Roma: ${romeTime}.`;
+  return `Fuori orario di accesso: l'account è attivo dalle ${accountAccessLabel(account)}. Ora a Roma: ${romeTime}.`;
 }
 
 function normalizeAccount(input: Partial<AccountRecord>, index: number): AccountRecord | null {
@@ -1271,112 +1274,94 @@ function safeJsonParse(value: string) {
 
 const features: Feature[] = [
   {
-    title: "Ricerca Cloud C.S.E.",
+    title: "Cruscotto",
     description:
-      "Motore di ricerca interno per intercettare opportunita immobiliari, confrontare schede e proporre risultati piu pertinenti ai clienti.",
-    Icon: Cloud,
-  },
-  {
-    title: "Affitti turistici",
-    description:
-      "Planning periodi, listini e disponibilita in una vista unica pensata per stagionalita, prenotazioni e gestione rapida degli immobili.",
-    Icon: CalendarDays,
-  },
-  {
-    title: "Censimento",
-    description:
-      "Mappa zone, contatti e ricontatti per costruire nuove acquisizioni con attivita ordinate per zona e avanzamento.",
-    Icon: MapPinned,
-  },
-  {
-    title: "Layout responsive",
-    description:
-      "Interfaccia ottimizzata per tablet e smartphone, utile quando agenti e collaboratori lavorano fuori ufficio.",
-    Icon: Smartphone,
-  },
-  {
-    title: "Multi sito",
-    description:
-      "Gestione coordinata di piu siti web, schede ottimizzate e pubblicazioni coerenti per ogni canale proprietario.",
-    Icon: Globe2,
-  },
-  {
-    title: "Plugin WordPress",
-    description:
-      "Sincronizzazione veloce con siti WordPress tramite flussi guidati per mantenere gli annunci sempre aggiornati.",
-    Icon: PanelsTopLeft,
-  },
-  {
-    title: "Contratti",
-    description:
-      "Modelli personalizzati per vendita e locazione, compilazione assistita e archivio documentale collegato alle pratiche.",
-    Icon: FileBadge,
-  },
-  {
-    title: "SMS WhatsApp Email",
-    description:
-      "Contatti immediati, promemoria appuntamenti e invio schede tramite i canali piu comodi per cliente e agenzia.",
-    Icon: MessageSquareText,
-  },
-  {
-    title: "Cartelli vetrina",
-    description:
-      "Schede stampabili, QR code e materiali di vetrina pronti per presentare gli immobili con grafica coerente.",
-    Icon: GalleryVerticalEnd,
-  },
-  {
-    title: "Agenda",
-    description:
-      "Appuntamenti, collaboratori e storico attivita in un calendario operativo sincronizzabile con strumenti esterni.",
-    Icon: CalendarDays,
-  },
-  {
-    title: "Backup sicurezza",
-    description:
-      "Archivio scaricabile e dati protetti da copie automatiche, con permessi e procedure pensate per continuita operativa.",
-    Icon: ShieldCheck,
-  },
-  {
-    title: "Ruoli permessi",
-    description:
-      "Accessi personalizzabili per collaboratori, uffici e funzioni sensibili, cosi ogni profilo vede solo cio che serve.",
-    Icon: LockKeyhole,
-  },
-  {
-    title: "Web marketing",
-    description:
-      "Strumenti commerciali per promuovere immobili, seguire lead e misurare le azioni piu utili alla vendita.",
-    Icon: ChartNoAxesCombined,
-  },
-  {
-    title: "Incroci automatici",
-    description:
-      "Matching fra clienti e immobili con compatibilita, suggerimenti di contatto ed esclusioni dalle ricerche future.",
-    Icon: RefreshCcwDot,
-  },
-  {
-    title: "Sincronizzazione portali",
-    description:
-      "Pubblicazione rapida sui portali immobiliari, con schede coerenti e aggiornamenti controllati da un unico pannello.",
-    Icon: MousePointerClick,
-  },
-  {
-    title: "Pannello cruscotto",
-    description:
-      "Dashboard iniziale con scadenze, appuntamenti, andamento agenzia e lavori recenti sempre sotto controllo.",
+      "Numeri aggiornati da immobili, contatti, trattative e attività, con entrate e immobili recenti.",
     Icon: LayoutDashboard,
   },
   {
-    title: "Anagrafiche",
+    title: "Ricerca unica",
     description:
-      "Schede complete per clienti, proprietari ed esigenze, con contatti veloci e storico comunicazioni integrato.",
-    Icon: UsersRound,
+      "Una barra cerca persone, telefoni, immobili e richieste in tutto il gestionale.",
+    Icon: Search,
   },
   {
     title: "Immobili",
     description:
-      "Archivio annunci, media, caratteristiche e pubblicazione: ogni scheda puo essere catalogata secondo le esigenze.",
+      "Schede complete con proprietario, prezzi, stato commerciale e dati catastali.",
     Icon: Home,
+  },
+  {
+    title: "Rubrica e proprietari",
+    description:
+      "Clienti e proprietari collegati agli immobili, con recapiti e prossimo contatto.",
+    Icon: UsersRound,
+  },
+  {
+    title: "Censimento",
+    description:
+      "Zone, vie, palazzi e immobili censiti in ordine, con contatti e ricontatti per zona.",
+    Icon: MapPinned,
+  },
+  {
+    title: "Agenda e attività",
+    description:
+      "Appuntamenti, telefonate, esiti e promemoria in un unico storico operativo.",
+    Icon: CalendarDays,
+  },
+  {
+    title: "Acquisizione e trattative",
+    description:
+      "Incarichi, proposte e scadenze con importi, caparre e stato della pratica.",
+    Icon: Handshake,
+  },
+  {
+    title: "Locazioni e incassi",
+    description:
+      "Contratti di affitto, canoni, scadenze e incassi da seguire in un unico elenco.",
+    Icon: ReceiptText,
+  },
+  {
+    title: "PWS",
+    description:
+      "Piano giornaliero personale con le priorità proposte dai dati del CRM.",
+    Icon: ListChecks,
+  },
+  {
+    title: "Telefonista",
+    description:
+      "Script guidato per chiamate, note ed esiti, con storico salvato su questo dispositivo.",
+    Icon: MessageSquareText,
+  },
+  {
+    title: "RPO",
+    description:
+      "Converter, divisore, zipper e pulizia delle liste per il Registro Pubblico delle Opposizioni.",
+    Icon: ShieldCheck,
+  },
+  {
+    title: "Planimetrie",
+    description:
+      "Generazione di planimetrie arredate da un'immagine o da una descrizione, con download JPG.",
+    Icon: PanelsTopLeft,
+  },
+  {
+    title: "Ruoli e permessi",
+    description:
+      "Accessi differenziati per ruolo, così ogni profilo vede solo le sezioni che gli servono.",
+    Icon: LockKeyhole,
+  },
+  {
+    title: "Copie di sicurezza",
+    description:
+      "Copia locale dell'archivio scaricabile e ripristinabile dalla scheda Copie sicurezza.",
+    Icon: DatabaseBackup,
+  },
+  {
+    title: "Layout responsive",
+    description:
+      "Interfaccia per desktop, tablet e smartphone, utile anche fuori ufficio.",
+    Icon: Smartphone,
   },
 ];
 
@@ -1450,7 +1435,7 @@ function AuthBoundary({ children, path, navigate }: {
   }, [checking, user, path, returnTo]);
   if (checking || (user && (path === "/login" || path === "/"))) return <main className="login-screen">Verifica accesso…</main>;
   if (!user && rendersForGuest(path)) return <SessionProvider hasSession={false}>{children}</SessionProvider>;
-  if (!user) return <LoginScreen notice="Accedi per usare Fenix Suite."
+  if (!user) return <LoginScreen notice="Inserisci email e password per accedere."
     onSuccess={() => setRevision(value => value + 1)} />;
   return <div key={`${user.id}:${user.role}`}><SessionProvider hasSession>{children}</SessionProvider></div>;
 }
@@ -1520,7 +1505,7 @@ function CrmApp() {
     if (sessionUser.source !== "supabase" && (!currentAccount || !isAccountOnline(currentAccount, clock))) {
       clearSessionUser();
       setSessionUser(null);
-      setLoginNotice(currentAccount ? accountOfflineMessage(currentAccount, clock) : "Account non disponibile.");
+      setLoginNotice(currentAccount ? accountOfflineMessage(currentAccount, clock) : "Account non trovato o non attivo: contatta un responsabile.");
       setScreen("login");
     }
   }, [clock, screen, sessionUser]);
@@ -1543,7 +1528,7 @@ function CrmApp() {
     if (user.source !== "supabase" && (!account || !isAccountOnline(account))) {
       clearSessionUser();
       setSessionUser(null);
-      setLoginNotice(account ? accountOfflineMessage(account) : "Account non disponibile.");
+      setLoginNotice(account ? accountOfflineMessage(account) : "Account non trovato o non attivo: contatta un responsabile.");
       setScreen("login");
       return;
     }
@@ -1665,7 +1650,7 @@ function AccessSection({ onLogin }: { onLogin: () => void }) {
             <ShieldCheck size={26} strokeWidth={1.8} />
           </span>
           <span>
-            <strong>RPO TOOL</strong>
+            <strong>RPO</strong>
           </span>
         </a>
         <button
@@ -1743,12 +1728,12 @@ function ProcessBand() {
         <div>
           <BadgeCheck size={22} />
           <strong>Pubblica</strong>
-          <span>Marketing, vetrina, sincronizzazioni</span>
+          <span>Marketing, vetrina, esportazioni</span>
         </div>
         <div>
           <Blocks size={22} />
           <strong>Misura</strong>
-          <span>Cruscotto, agenda, sicurezza</span>
+          <span>Cruscotto, agenda, ruoli</span>
         </div>
       </div>
     </section>
@@ -1782,7 +1767,7 @@ function ContactSection() {
     <section className="contact-section" id="richiedi">
       <div className="contact-copy">
         <span className="system-label">Richiedi informazioni</span>
-        <h2>Parla con un nostro tecnico</h2>
+        <h2>Parla con il nostro team</h2>
         <p>
           Compila il modulo per ricevere dettagli, assistenza o una presentazione del gestionale
           e valutare come adattarlo al flusso operativo della tua agenzia.
@@ -1883,7 +1868,7 @@ function italianAuthMessage(raw: string) {
   if (message.includes("different from the old")) {
     return "La nuova password deve essere diversa da quella precedente.";
   }
-  return raw || "Accesso non riuscito: controlla i dati o contatta un responsabile.";
+  return "Accesso non riuscito: controlla email e password o contatta un responsabile.";
 }
 
 // Allo scadere non basta togliere il permesso: si chiude anche la sessione nata dal link,
@@ -1912,7 +1897,7 @@ function ResetPasswordScreen({ navigate }: { navigate: (path: string, replace?: 
       const { isSupabaseConfigured, supabase } = await import("./lib/supabase");
       if (cancelled) return;
       if (!isSupabaseConfigured || !supabase) {
-        setError("Accesso non disponibile: configura Supabase.");
+        setError(accessUnavailableMessage);
         setState("negata");
         return;
       }
@@ -2003,7 +1988,7 @@ function ResetPasswordScreen({ navigate }: { navigate: (path: string, replace?: 
     const { supabase } = await import("./lib/supabase");
     if (!supabase) {
       setLoading(false);
-      setError("Accesso non disponibile: configura Supabase.");
+      setError(accessUnavailableMessage);
       return;
     }
     if (!isRecoveryGrantActive(recoveryUntil, Date.now())) {
@@ -2097,7 +2082,7 @@ function ResetPasswordScreen({ navigate }: { navigate: (path: string, replace?: 
                 </p>
               ) : null}
               <button className="primary-action form-button" type="submit" disabled={loading}>
-                {loading ? "Salvataggio..." : "Salva la nuova password"}
+                {loading ? "Salvataggio in corso…" : "Salva la nuova password"}
               </button>
               {needsCurrentPassword ? (
                 <button className="login-switch button-reset" type="button" onClick={backToRecovery}>
@@ -2164,7 +2149,7 @@ function PasswordRecovery({ onBack }: { onBack: () => void }) {
     const { isSupabaseConfigured, supabase } = await import("./lib/supabase");
     if (!isSupabaseConfigured || !supabase) {
       setLoading(false);
-      setError("Accesso non disponibile: configura Supabase.");
+      setError(accessUnavailableMessage);
       return;
     }
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
@@ -2223,7 +2208,7 @@ function PasswordRecovery({ onBack }: { onBack: () => void }) {
         </p>
       ) : null}
       <button className="primary-action form-button" type="submit" disabled={loading}>
-        {loading ? "Invio..." : "Invia il link di recupero"}
+        {loading ? "Invio in corso…" : "Invia il link di recupero"}
       </button>
       <button className="login-switch button-reset" type="button" onClick={onBack}>
         Torna all'accesso
@@ -2241,13 +2226,14 @@ function LoginScreen({
   onBack?: () => void;
   onSuccess: (user: SessionUser) => void;
 }) {
-  const [error, setError] = useState(notice);
+  const [error, setError] = useState("");
+  const [info, setInfo] = useState(notice);
   const [loading, setLoading] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
   const captchaSlot = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setError(notice);
+    setInfo(notice);
   }, [notice]);
 
   useEffect(() => {
@@ -2258,6 +2244,7 @@ function LoginScreen({
   async function submitLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setInfo("");
     setLoading(true);
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
@@ -2300,7 +2287,7 @@ function LoginScreen({
       if (profileLookupError) {
         await supabase.auth.signOut();
         setLoading(false);
-        setError("Impossibile verificare il profilo.");
+        setError("Non è stato possibile verificare il profilo. Riprova tra poco.");
         return;
       }
       const safeRole = isValidRole(String(profile?.role || "")) ? profile!.role as UserRole : "AGENTE";
@@ -2322,7 +2309,7 @@ function LoginScreen({
         if (profileError) {
           await supabase.auth.signOut();
           setLoading(false);
-          setError(`Profilo non inizializzato: ${profileError.message}`);
+          setError("Profilo non disponibile: contatta un responsabile.");
           return;
         }
       } else if (profile.status !== "Attivo") {
@@ -2338,7 +2325,7 @@ function LoginScreen({
     }
 
     setLoading(false);
-    setError("Accesso non disponibile: configura Supabase.");
+    setError(accessUnavailableMessage);
   }
 
   return (
@@ -2353,19 +2340,18 @@ function LoginScreen({
         </div>
         <div className="login-copy">
           <span className="system-label">Accesso riservato</span>
-          <h1>Entra nel gestionale operativo.</h1>
+          <h1>Accedi al gestionale.</h1>
           <p>
-            La suite interna raccoglie cruscotto, immobili, clienti, censimento,
-            agenda e strumenti collegati in un unico ambiente.
+            Immobili, clienti, agenda e strumenti di agenzia in un unico posto.
           </p>
           <div className="login-highlights">
             <span>
               <ShieldCheck size={18} />
-              Accesso protetto con Supabase Auth
+              Accesso con email e password
             </span>
             <span>
               <DatabaseBackup size={18} />
-              Copia di lavoro sul dispositivo, non cifrata
+              Dati locali non cifrati su questo dispositivo
             </span>
           </div>
         </div>
@@ -2373,11 +2359,18 @@ function LoginScreen({
           <PasswordRecovery
             onBack={() => {
               setError("");
+              setInfo("");
               setShowRecovery(false);
             }}
           />
         ) : (
           <form className="login-form" onSubmit={submitLogin}>
+            {!isSupabaseConfigured ? (
+              <p className="login-limit" role="note">
+                Questa installazione non ha la configurazione del servizio di accesso:
+                il login non è disponibile. Contatta il referente tecnico.
+              </p>
+            ) : null}
             <label>
               Email
               <input
@@ -2401,26 +2394,32 @@ function LoginScreen({
             {isCaptchaEnabled ? (
               <div className="login-captcha" ref={captchaSlot} aria-label="Verifica anti-bot" />
             ) : null}
+            {info ? (
+              <p className="login-info" role="status">
+                {info}
+              </p>
+            ) : null}
             {error ? (
               <p className="login-error" role="alert">
                 {error}
               </p>
             ) : null}
             <button className="primary-action form-button" type="submit" disabled={loading}>
-              {loading ? "Verifica..." : "Accedi a Fenix Suite"}
+              {loading ? "Accesso in corso…" : "Accedi a Fenix Suite"}
             </button>
             <button
               className="login-switch button-reset"
               type="button"
               onClick={() => {
                 setError("");
+                setInfo("");
                 setShowRecovery(true);
               }}
             >
               Password dimenticata?
             </button>
             <p className="login-note">
-              Le credenziali sono gestite da Supabase Auth: la password non è memorizzata in
+              Le credenziali sono gestite dal servizio di accesso: la password non è salvata in
               chiaro nell'applicazione.
             </p>
             <p className="login-legal">
@@ -2436,7 +2435,7 @@ function LoginScreen({
         )}
         <a className="rpo-entry-link" href="/rpo">
           <ShieldCheck size={18} />
-          RPO TOOL
+          RPO
           <span>si apre senza account</span>
         </a>
       </section>
@@ -4022,17 +4021,17 @@ function PropertiesView({
               ...currentData.activities,
             ],
           }), "Modello contratto preparato.")} />
-          <ToolButton label="Sincronizza" Icon={RefreshCcwDot} onClick={() => onCommit((currentData) => ({
+          <ToolButton label="Segna pubblicato" Icon={RefreshCcwDot} onClick={() => onCommit((currentData) => ({
             ...currentData,
             properties: currentData.properties.map((item) =>
               item.portals === "Privato" ? item : { ...item, portals: "7/7", status: "In pubblicazione", updatedAt: nowLabel() },
             ),
             marketingChannels: currentData.marketingChannels.map((channel) =>
               channel.name === "Portali immobiliari"
-                ? { ...channel, status: "Portali sincronizzati ora", progress: 100, updatedAt: nowLabel() }
+                ? { ...channel, status: "Portali aggiornati ora", progress: 100, updatedAt: nowLabel() }
                 : channel,
             ),
-          }), "Sincronizzazione portali completata.")} />
+          }), "Stato portali aggiornato: 7/7, scheda in pubblicazione.")} />
         </div>
       </Panel>
     </div>

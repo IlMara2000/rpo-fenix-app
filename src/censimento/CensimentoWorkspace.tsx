@@ -131,10 +131,9 @@ export function CensimentoWorkspace({
                 <ShieldAlert size={22} aria-hidden="true" className="census-site-blocked-icon" />
                 <strong>{activeSite.label} non può essere mostrata dentro una pagina</strong>
                 <p>
-                  {activeSite.label} rimanda al portale dell'Agenzia delle Entrate, che dichiara{" "}
-                  <code>frame-ancestors 'none'</code>: per sua scelta nessun sito può mostrarlo al proprio
-                  interno. Il riquadro è qui e, appena l'Agenzia lo permettesse, si caricherebbe da solo; per
-                  ora serve una scheda.
+                  {activeSite.label} rimanda al portale dell'Agenzia delle Entrate, che non permette di
+                  essere mostrato dentro un'altra pagina. Apri il collegamento in una nuova scheda: il
+                  pannello CYBORG CENS resta qui.
                 </p>
                 <a href={activeSite.url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink size={14} aria-hidden="true" />

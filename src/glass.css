@@ -618,7 +618,7 @@ body {
 }
 
 .workspace-shell .module-group-label span {
-  color: rgb(255 255 255 / 0.44) !important;
+  color: rgb(255 255 255 / 0.8) !important;
 }
 
 .workspace-shell .area-side-pages button {
@@ -1293,7 +1293,7 @@ body {
 /* Entrate in tre parti: incassato, scaduto, in arrivo. */
 .dash-panel-note {
   margin: 0.25rem 0 0;
-  color: rgb(255 255 255 / 0.4);
+  color: rgb(255 255 255 / 0.68);
   font-size: 0.75rem;
 }
 

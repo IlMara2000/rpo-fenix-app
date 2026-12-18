@@ -85,7 +85,7 @@ export function Plan3DGenerator() {
     }
 
     setLoading(true);
-    setMessage("Lettura JPG e generazione layout 3D in corso...");
+    setMessage("Lettura dell'immagine e generazione della planimetria in corso…");
 
     try {
       const imagePayload = imageFile ? await prepareImagePayload(imageFile) : null;
@@ -121,10 +121,8 @@ export function Plan3DGenerator() {
       setMeta(data.meta ?? { mode: normalizedPlan.source });
       setMessage(
         data.renderImage
-          ? "JPG finale AI pronto: controlla e scarica l'immagine."
-          : data.meta?.renderError?.toLowerCase().includes("depleted")
-            ? "Crediti Hugging Face esauriti: ho generato gratis una planimetria arredata locale scaricabile in JPG."
-            : "Ho generato gratis una planimetria arredata locale scaricabile in JPG.",
+          ? "Planimetria pronta: controlla l'anteprima e scarica il JPG."
+          : "Il servizio di generazione non è disponibile: ho preparato una planimetria locale di base scaricabile in JPG.",
       );
     } catch (error) {
       const fallbackPlan = createFallbackFloorPlan(
@@ -137,8 +135,8 @@ export function Plan3DGenerator() {
       setPlan(fallbackPlan);
       setFinalImageUrl(null);
       setHasGenerated(true);
-      setMeta({ mode: "browser-fallback", error: error instanceof Error ? error.message : "Errore sconosciuto" });
-      setMessage("Ho generato un layout locale di continuita': puoi comunque scaricare il JPG finale.");
+      setMeta({ mode: "browser-fallback" });
+      setMessage("Generazione non riuscita: ho preparato una planimetria locale di base, puoi comunque scaricare il JPG.");
     } finally {
       setLoading(false);
     }

@@ -529,7 +529,7 @@ export function FloorPlan3DViewer({ plan, baseImageUrl, finalImageUrl, fallbackL
       ) : generated ? (
         <div className="plan-local-render" aria-label="Planimetria arredata generata localmente">
           <canvas ref={canvasRef} />
-          <span>{fallbackLabel || "Render locale gratuito"}</span>
+          <span>{fallbackLabel || "Anteprima locale"}</span>
         </div>
       ) : (
         <div className="plan-render-empty" aria-label="Anteprima vuota">

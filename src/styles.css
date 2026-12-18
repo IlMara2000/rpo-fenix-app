@@ -1817,9 +1817,9 @@ a.access-card {
 }
 
 .login-copy h1 {
-  max-width: 10ch;
+  max-width: 13ch;
   margin-top: 0;
-  font-size: clamp(3rem, 6.8vw, 5.6rem);
+  font-size: clamp(2.7rem, 5.6vw, 4.7rem);
   font-weight: 700;
 }
 
@@ -1921,10 +1921,32 @@ a.access-card {
 }
 
 .login-note {
-  color: var(--muted-2);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.78rem;
   line-height: 1.55;
   text-align: center;
+}
+
+.login-info {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  color: #e6e6ee;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.login-limit {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  border-radius: 14px;
+  color: #ffd98a;
+  background: rgba(120, 80, 0, 0.18);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .access-locked-panel {
@@ -6462,7 +6484,7 @@ td,
 
 .login-legal {
   margin: 0;
-  color: var(--muted-2);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.74rem;
   line-height: 1.6;
   text-align: center;

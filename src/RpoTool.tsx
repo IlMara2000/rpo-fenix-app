@@ -32,9 +32,21 @@ async function responseError(response: Response): Promise<string> {
       return parsed.error;
     }
   } catch {
-    // risposta non JSON: si usa il testo originale
+    // risposta non JSON: si usa un messaggio leggibile, mai il codice grezzo
   }
-  return text.trim() || `Errore ${response.status}.`;
+  if (response.status === 401 || response.status === 403) {
+    return "Sessione non valida o scaduta: accedi di nuovo e riprova.";
+  }
+  if (response.status === 413) {
+    return "File troppo grande per il caricamento.";
+  }
+  if (response.status === 429) {
+    return "Troppe richieste: attendi qualche minuto e riprova.";
+  }
+  if (response.status >= 500) {
+    return "Servizio non disponibile in questo momento: riprova tra poco.";
+  }
+  return "Operazione non riuscita: controlla il file e riprova.";
 }
 
 type ToolStatus = {

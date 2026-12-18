@@ -28,7 +28,7 @@ export function PwsTool({ onNavigate }: { onNavigate: (path: string) => void }) 
   useEffect(() => { if (plan) savePlan(plan); }, [plan]);
 
   if (!session || !plan) {
-    return <main className="pws-shell"><section className="pws-auth"><UserRound size={36}/><h1>PWS personale</h1><p>Accedi prima al CRM: il PWS usa lo stesso account autenticato.</p><button onClick={() => onNavigate("/crm")}>Vai all'accesso CRM</button></section></main>;
+    return <main className="pws-shell"><section className="pws-auth"><UserRound size={36}/><h1>PWS personale</h1><p>Accedi prima al CRM: il PWS usa lo stesso account.</p><button onClick={() => onNavigate("/crm")}>Vai all'accesso</button></section></main>;
   }
 
   const existingSourceIds = new Set(plan.tasks.map((task) => task.sourceId).filter(Boolean));
@@ -73,7 +73,7 @@ export function PwsTool({ onNavigate }: { onNavigate: (path: string) => void }) 
     <section className="pws-grid">
       <aside className="pws-panel"><div className="pws-title"><RefreshCcw size={19}/><div><span>GPS lavorativo CRM</span><h2>Attività essenziali</h2></div></div>
         {available.length ? available.map((task) => <article className="pws-suggestion" key={task.id}><span className={`priority ${task.priority}`}>{task.priority}</span><h3>{task.title}</h3><p>{task.note || "Nessuna nota disponibile."}</p><div className="pws-suggestion-actions"><button onClick={() => accept(task)}>Accetta</button><button className="secondary" onClick={() => reject(task)}>Rifiuta</button></div></article>) : <p className="pws-empty">Nessuna nuova attività rilevata nei dati CRM per questa data.</p>}
-        <p className="pws-warning">I log /telefonista sono locali e privi di accountId: non vengono attribuiti automaticamente per evitare collegamenti inventati.</p>
+        <p className="pws-warning">Le note del modulo Telefonista sono salvate solo su questo dispositivo e non vengono collegate automaticamente a un account.</p>
         <div className="pws-goals"><h3>Obiettivi mensili</h3>{goals.length ? goals.map((goal) => <div key={String(goal.id)}><span>{String(goal.label)}</span><b>{String(goal.current || 0)}/{String(goal.target || 0)}</b></div>) : <p>Nessun obiettivo mensile registrato.</p>}</div>
       </aside>
       <section className="pws-panel pws-day"><div className="pws-title"><Clock3 size={19}/><div><span>Timeline personale</span><h2>Piano del giorno</h2></div></div>

@@ -2,7 +2,11 @@ import type { RecentRow } from "./data";
 
 export function RecentList({ rows }: { rows: RecentRow[] }) {
   if (!rows.length) {
-    return <p className="dash-panel-empty">Nessun immobile in archivio.</p>;
+    return (
+      <p className="dash-panel-empty">
+        Nessun immobile in archivio. Aggiungi la prima scheda da Immobili → Nuovo.
+      </p>
+    );
   }
 
   return (

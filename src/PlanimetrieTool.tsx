@@ -47,7 +47,7 @@ export function PlanimetrieTool({ onNavigate }: PlanimetrieToolProps) {
         fallback={
           <section className="plan-ai-loading">
             <Loader2 className="spin" size={22} />
-            Caricamento motore planimetrie...
+            Caricamento del modulo Planimetrie…
           </section>
         }
       >
