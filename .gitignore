@@ -34,3 +34,6 @@ tests/__pycache__/
 # Script di verifica temporanei (non parte del prodotto)
 scripts/check-authenticated-shells.js
 scripts/verifica-suite-crm.html
+
+# File di sistema macOS (ignora .DS_Store ovunque)
+.DS_Store
